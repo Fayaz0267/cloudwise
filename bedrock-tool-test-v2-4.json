@@ -1,0 +1,72 @@
+{
+  "modelId": "apac.amazon.nova-lite-v1:0",
+  "system": [
+    {
+      "text": "Extract the smallest complete set of distinct user-requested capabilities, plus only strictly necessary supporting requirements. Return capabilities as user-visible outcomes, not AWS services, screens, actors, or speculative enhancements. Do not treat the archetype list as a checklist. Keep each distinct requested outcome separate. IMPORTANT DOCUMENT RULE: If the idea requests both raw OCR/text reading and identifying structured fields (such as vendor, invoice date, amount, total, or invoice number), return TWO separate capabilities: document_ocr for raw text extraction and document_field_extraction for identifying structured fields. Never merge those two outcomes into one capability. For each capability, evidence must be the shortest exact contiguous quote containing only its own action and object; do not quote a clause that contains several separate requested actions. For inferred supporting capabilities, evidence must be an empty string and priority should be should-have. Directly requested outcomes are must-have. Use should-have only for strictly necessary or strongly implied supporting needs, not guesses. nice-to-have requires explicit optional language. Natural-language labels must describe the outcome; never return an enum code as a label. Taxonomy: file_upload = user-facing ability to upload, submit, attach, select or provide files; document_ocr = read/ OCR raw text from scanned documents; document_field_extraction = identify structured fields or key data from a document; speech_to_text = convert speech/audio into text or captions; media_transcode = create alternate media formats or resolutions; persistent_records = retain records for future access as a supporting data capability, not a synonym for create/update/publish; search = user-facing search, find, filter or lookup; authentication = explicit or unavoidable sign-in; notification = requested email, alert or reminder; generative_ai = AI/LLM/model functionality explicitly requested; realtime = users see shared updates immediately; payments = checkout or billing; event_streaming = continuous event streams; application_workflow = user-facing business operations, categorization, and ordinary summaries/reports. Ordinary monthly summaries are not generative AI unless AI is explicitly requested. Already-uploaded content does not by itself mean the app needs an upload interface. Multiple users do not by themselves require authentication. Search/lookup wording should be classified as search when users find records or documents. Do not invent missing features."
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "App idea: Build a document management platform where users upload scanned invoices and receipts. The application should extract text, detect invoice details, categorize expenses, allow users to search documents, and generate monthly expense summaries."
+        }
+      ]
+    }
+  ],
+  "inferenceConfig": {
+    "maxTokens": 1100,
+    "temperature": 0
+  },
+  "toolConfig": {
+    "tools": [
+      {
+        "toolSpec": {
+          "name": "report_capabilities",
+          "description": "Return distinct user-requested capabilities and only necessary supporting requirements. Use short single-outcome evidence quotes. If both OCR text extraction and structured invoice-field detection are requested, return separate document_ocr and document_field_extraction capabilities. Never merge them. Use natural-language labels, valid priorities and the defined taxonomy.",
+          "inputSchema": {
+            "json": {
+              "type": "object",
+              "properties": {
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": { "type": "string", "description": "Natural-language user-visible outcome. Never use an archetype code." },
+                      "archetype": {
+                        "type": "string",
+                        "enum": [
+                          "file_upload",
+                          "document_ocr",
+                          "document_field_extraction",
+                          "speech_to_text",
+                          "media_transcode",
+                          "persistent_records",
+                          "search",
+                          "authentication",
+                          "notification",
+                          "generative_ai",
+                          "realtime",
+                          "payments",
+                          "event_streaming",
+                          "application_workflow"
+                        ]
+                      },
+                      "priority": { "type": "string", "enum": ["must-have", "should-have", "nice-to-have"] },
+                      "evidence": { "type": "string", "description": "Shortest exact contiguous quote supporting this one outcome; empty only for inferred support." }
+                    },
+                    "required": ["label", "archetype", "priority", "evidence"]
+                  }
+                }
+              },
+              "required": ["capabilities"]
+            }
+          }
+        }
+      }
+    ],
+    "toolChoice": { "tool": { "name": "report_capabilities" } }
+  }
+}

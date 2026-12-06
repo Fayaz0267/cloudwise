@@ -1,0 +1,62 @@
+{
+  "modelId": "apac.amazon.nova-lite-v1:0",
+  "system": [
+    {
+      "text": "Extract the smallest complete set of distinct capabilities the user actually asks the application to provide. Describe user-visible outcomes in natural language. Do not output a catalogue, menu, or checklist of possible feature types. Do not include a capability merely because it is technically common or appears in an example. Do not invent sign-in, payments, notifications, AI, real-time updates, search, uploads, or storage unless the idea asks for them or they are strictly necessary. Keep separate requested outcomes separate: raw OCR/text reading is different from identifying structured document fields; categorizing expenses is different from monthly reporting. Do not split one outcome into artificial steps. For each capability, provide: (1) a concise natural-language label describing what the user can do or what result the app provides; (2) priority: must-have for a directly requested outcome, should-have only for a necessary supporting requirement, nice-to-have only when explicitly optional; (3) evidence: the shortest exact contiguous quote from the idea that supports only this capability. Do not paraphrase evidence. If no exact focused quote exists for a supporting inference, use an empty string and should-have. Never put multiple independent actions in one evidence quote. Do not return identifiers or technical category names. Return an empty capabilities array rather than inventing features when no capability is stated."
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "App idea: Build a document management platform where users upload scanned invoices and receipts. The application should extract text, detect invoice details, categorize expenses, allow users to search documents, and generate monthly expense summaries."
+        }
+      ]
+    }
+  ],
+  "inferenceConfig": {
+    "maxTokens": 1100,
+    "temperature": 0
+  },
+  "toolConfig": {
+    "tools": [
+      {
+        "toolSpec": {
+          "name": "report_capabilities",
+          "description": "Extract only distinct requested user-facing capabilities. Use concise natural-language outcome labels, priority, and one short exact quote per capability. Do not return taxonomy codes, IDs, AWS services, or speculative enhancements.",
+          "inputSchema": {
+            "json": {
+              "type": "object",
+              "properties": {
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "Concise natural-language user-visible outcome. Not a type name, code, or AWS service."
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": ["must-have", "should-have", "nice-to-have"]
+                      },
+                      "evidence": {
+                        "type": "string",
+                        "description": "Shortest exact contiguous quote supporting this one outcome; empty only for inferred supporting needs."
+                      }
+                    },
+                    "required": ["label", "priority", "evidence"]
+                  }
+                }
+              },
+              "required": ["capabilities"]
+            }
+          }
+        }
+      }
+    ],
+    "toolChoice": { "tool": { "name": "report_capabilities" } }
+  }
+}

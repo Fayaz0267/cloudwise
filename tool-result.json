@@ -1,0 +1,112 @@
+﻿{
+    "output": {
+        "message": {
+            "role": "assistant",
+            "content": [
+                {
+                    "toolUse": {
+                        "toolUseId": "tooluse_61tkRG0OcIXyleje7Aphab",
+                        "name": "report_capabilities",
+                        "input": {
+                            "capabilities": [
+                                {
+                                    "id": "1",
+                                    "label": "File Upload",
+                                    "archetype": "file_upload",
+                                    "source": "explicit",
+                                    "evidence": "Users will upload scanned invoices and receipts."
+                                },
+                                {
+                                    "id": "2",
+                                    "label": "Document Extraction",
+                                    "archetype": "document_extraction",
+                                    "source": "inferred",
+                                    "evidence": "Extract text from scanned invoices and receipts."
+                                },
+                                {
+                                    "id": "3",
+                                    "label": "Monthly Expense Summaries",
+                                    "archetype": "application_logic",
+                                    "source": "inferred",
+                                    "evidence": "Generate monthly expense summaries from extracted text."
+                                },
+                                {
+                                    "id": "4",
+                                    "label": "Persistent Records",
+                                    "archetype": "persistent_records",
+                                    "source": "inferred",
+                                    "evidence": "Store uploaded documents and summaries for future reference."
+                                },
+                                {
+                                    "id": "5",
+                                    "label": "Search",
+                                    "archetype": "search",
+                                    "source": "inferred",
+                                    "evidence": "Enable users to search for specific documents or summaries."
+                                },
+                                {
+                                    "id": "6",
+                                    "label": "Authentication",
+                                    "archetype": "authentication",
+                                    "source": "inferred",
+                                    "evidence": "Secure user accounts and data."
+                                },
+                                {
+                                    "id": "7",
+                                    "label": "Notification",
+                                    "archetype": "notification",
+                                    "source": "inferred",
+                                    "evidence": "Notify users of new summaries or other important information."
+                                },
+                                {
+                                    "id": "8",
+                                    "label": "Generative AI",
+                                    "archetype": "generative_ai",
+                                    "source": "inferred",
+                                    "evidence": "Use AI to assist in text extraction and summarization."
+                                },
+                                {
+                                    "id": "9",
+                                    "label": "Realtime Processing",
+                                    "archetype": "realtime",
+                                    "source": "inferred",
+                                    "evidence": "Process and summarize documents in real-time."
+                                },
+                                {
+                                    "id": "10",
+                                    "label": "Application Logic",
+                                    "archetype": "application_logic",
+                                    "source": "inferred",
+                                    "evidence": "Implement the core logic of the application."
+                                },
+                                {
+                                    "id": "11",
+                                    "label": "Payments",
+                                    "archetype": "payments",
+                                    "source": "inferred",
+                                    "evidence": "Integrate with payment systems for expense tracking."
+                                },
+                                {
+                                    "id": "12",
+                                    "label": "Other",
+                                    "archetype": "other",
+                                    "source": "inferred",
+                                    "evidence": "Other capabilities as needed."
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    "stopReason": "tool_use",
+    "usage": {
+        "inputTokens": 567,
+        "outputTokens": 520,
+        "totalTokens": 1087
+    },
+    "metrics": {
+        "latencyMs": 2492
+    }
+}

@@ -1,0 +1,1251 @@
+{
+  "generatedAt": "2026-12-06T05:21:12.711Z",
+  "experiment": "tool-schema-v2.1",
+  "productionCodeChanged": false,
+  "prompts": [
+    {
+      "id": "invoice-documents",
+      "idea": "Build a document platform where users upload scanned invoices and receipts, extract text, and generate monthly expense summaries."
+    },
+    {
+      "id": "video-learning",
+      "idea": "Build a video learning platform where instructors upload lesson videos, students receive automatically generated captions, and videos are available in low, medium, and high resolutions."
+    },
+    {
+      "id": "appointment-booking",
+      "idea": "Build an appointment booking app where customers choose available time slots, book or reschedule appointments, and receive an email confirmation."
+    },
+    {
+      "id": "inventory-alerts",
+      "idea": "Build an inventory app where store staff add products, update stock quantities, and receive an email when an item falls below its reorder threshold."
+    },
+    {
+      "id": "recipe-directory",
+      "idea": "Build a recipe website where cooks publish recipes with ingredients and instructions, and visitors search recipes by ingredient."
+    },
+    {
+      "id": "team-task-manager",
+      "idea": "Build a task manager where team members create tasks, assign them to colleagues, set due dates, and receive a reminder one day before a task is due."
+    },
+    {
+      "id": "knowledge-support-assistant",
+      "idea": "Build a customer support assistant that uses a generative AI model to answer questions using uploaded help articles and lets users rate each answer."
+    },
+    {
+      "id": "collaborative-whiteboard",
+      "idea": "Build a shared whiteboard where multiple users draw together and see each other's changes instantly, and save each board for later."
+    }
+  ],
+  "summary": {
+    "modelId": "apac.amazon.nova-lite-v1:0",
+    "region": "ap-south-1",
+    "temperature": 0,
+    "maxTokens": 1000,
+    "attempted": 8,
+    "apiSuccesses": 8,
+    "apiErrors": 0,
+    "toolCallRate": "8/8",
+    "validStructuredPayloadRate": "8/8",
+    "totalCapabilities": 32,
+    "averageCapabilitiesPerPrompt": 4,
+    "minimumCapabilitiesInPrompt": 3,
+    "maximumCapabilitiesInPrompt": 5,
+    "evidence": {
+      "explicitVerified": 25,
+      "inferredNoQuote": 7,
+      "unverifiableEvidence": 0,
+      "explicitRate": 0.7813
+    },
+    "priorities": {
+      "mustHave": 23,
+      "shouldHave": 9,
+      "niceToHave": 0,
+      "invalidPriority": 0,
+      "explicitPriorityNotMustHave": 2,
+      "inferredMustHave": 0,
+      "repairEligiblePreview": 23
+    },
+    "duplicateLabelCount": 2,
+    "manualReference": {
+      "expectedCoreArchetypeSlots": 18,
+      "matchedCoreArchetypeSlots": 16,
+      "missingCoreArchetypeSlots": 2,
+      "note": "Compares explicit must-have archetype counts only, so inferred supporting items cannot mask missing core categories. This remains a rough triage signal, not semantic precision/recall; review labels manually."
+    },
+    "totalInputTokens": 8546,
+    "totalOutputTokens": 1205,
+    "averageLatencyMs": 1296,
+    "perPrompt": [
+      {
+        "id": "invoice-documents",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "explicitVerified": 3,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "referenceMatchedCoreSlots": 2,
+        "referenceExpectedCoreSlots": 3,
+        "latencyMs": 1354,
+        "inputTokens": 1064,
+        "outputTokens": 156,
+        "error": null
+      },
+      {
+        "id": "video-learning",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 3,
+        "explicitVerified": 3,
+        "inferredNoQuote": 0,
+        "unverifiableEvidence": 0,
+        "referenceMatchedCoreSlots": 3,
+        "referenceExpectedCoreSlots": 3,
+        "latencyMs": 1351,
+        "inputTokens": 1073,
+        "outputTokens": 132,
+        "error": null
+      },
+      {
+        "id": "appointment-booking",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "explicitVerified": 3,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "referenceMatchedCoreSlots": 2,
+        "referenceExpectedCoreSlots": 2,
+        "latencyMs": 1085,
+        "inputTokens": 1066,
+        "outputTokens": 146,
+        "error": null
+      },
+      {
+        "id": "inventory-alerts",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 5,
+        "explicitVerified": 4,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "referenceMatchedCoreSlots": 1,
+        "referenceExpectedCoreSlots": 2,
+        "latencyMs": 1235,
+        "inputTokens": 1070,
+        "outputTokens": 174,
+        "error": null
+      },
+      {
+        "id": "recipe-directory",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 3,
+        "explicitVerified": 2,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "referenceMatchedCoreSlots": 2,
+        "referenceExpectedCoreSlots": 2,
+        "latencyMs": 1589,
+        "inputTokens": 1063,
+        "outputTokens": 114,
+        "error": null
+      },
+      {
+        "id": "team-task-manager",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 5,
+        "explicitVerified": 4,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "referenceMatchedCoreSlots": 2,
+        "referenceExpectedCoreSlots": 2,
+        "latencyMs": 1368,
+        "inputTokens": 1074,
+        "outputTokens": 181,
+        "error": null
+      },
+      {
+        "id": "knowledge-support-assistant",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "explicitVerified": 3,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "referenceMatchedCoreSlots": 2,
+        "referenceExpectedCoreSlots": 2,
+        "latencyMs": 1034,
+        "inputTokens": 1068,
+        "outputTokens": 148,
+        "error": null
+      },
+      {
+        "id": "collaborative-whiteboard",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "explicitVerified": 3,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "referenceMatchedCoreSlots": 2,
+        "referenceExpectedCoreSlots": 2,
+        "latencyMs": 1355,
+        "inputTokens": 1068,
+        "outputTokens": 154,
+        "error": null
+      }
+    ],
+    "note": "Source is derived locally: an exact normalized substring is explicit at the text-verification level; empty or unverifiable evidence is inferred. A substring match does not prove the quote semantically supports the label, so inspect every capability manually. IDs are generated locally. repairEligiblePreview is informational only, does not check recipe availability, and never invokes production repair.",
+    "baselineComparison": {
+      "baselineTotalCapabilities": 34,
+      "v2_1TotalCapabilities": 32,
+      "capabilityCountDelta": -2,
+      "baselineAverageLatencyMs": 2067,
+      "v2_1AverageLatencyMs": 1296,
+      "baselineInputTokens": 8658,
+      "v2_1InputTokens": 8546,
+      "inputTokenDelta": -112,
+      "baselineOutputTokens": 1338,
+      "v2_1OutputTokens": 1205,
+      "outputTokenDelta": -133
+    }
+  },
+  "results": [
+    {
+      "id": "invoice-documents",
+      "idea": "Build a document platform where users upload scanned invoices and receipts, extract text, and generate monthly expense summaries.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "upload scanned invoices and receipts"
+        },
+        {
+          "label": "Extract text from documents",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "evidence": "extract text"
+        },
+        {
+          "label": "Generate monthly expense summaries",
+          "archetype": "generative_ai",
+          "priority": "must-have",
+          "evidence": "generate monthly expense summaries"
+        },
+        {
+          "label": "Durable storage of uploaded documents",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-scanned-invoices-and-receipts",
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "upload scanned invoices and receipts",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "extract-text-from-documents",
+          "label": "Extract text from documents",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "extract text",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "generate-monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "archetype": "generative_ai",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "generate monthly expense summaries",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "durable-storage-of-uploaded-documents",
+          "label": "Durable storage of uploaded documents",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceVerified": false,
+          "evidenceStatus": "inferred-no-quote",
+          "repairEligiblePreview": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 4,
+        "explicitVerified": 3,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "mustHave": 3,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "explicitPriorityNotMustHave": 0,
+        "inferredMustHave": 0,
+        "repairEligiblePreview": 3,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "invoice-documents",
+        "expectedCore": [
+          {
+            "label": "Upload invoices and receipts",
+            "archetype": "file_upload"
+          },
+          {
+            "label": "Extract text from scanned documents",
+            "archetype": "document_extraction"
+          },
+          {
+            "label": "Generate monthly expense summaries",
+            "archetype": "application_workflow"
+          }
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ],
+        "note": "Uploaded document retention and extracted expense records may be necessary support; keep them distinct from the three requested outcomes."
+      },
+      "referenceAssessment": {
+        "expectedCoreCount": 3,
+        "comparedCoreCapabilities": 3,
+        "matchedCoreArchetypeSlots": 2,
+        "missingCoreArchetypeSlots": 1,
+        "excessByArchetype": {
+          "generative_ai": 1
+        },
+        "note": "Compares explicit must-have archetype counts when provenance is available, so inferred support cannot mask a missing core category. This is still only a rough triage signal, not semantic precision/recall; review labels manually."
+      },
+      "latencyMs": 1354,
+      "usage": {
+        "inputTokens": 1064,
+        "outputTokens": 156,
+        "totalTokens": 1220
+      },
+      "error": null
+    },
+    {
+      "id": "video-learning",
+      "idea": "Build a video learning platform where instructors upload lesson videos, students receive automatically generated captions, and videos are available in low, medium, and high resolutions.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "file_upload",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "instructors upload lesson videos"
+        },
+        {
+          "label": "speech_to_text",
+          "archetype": "speech_to_text",
+          "priority": "must-have",
+          "evidence": "automatically generated captions"
+        },
+        {
+          "label": "media_transcode",
+          "archetype": "media_transcode",
+          "priority": "must-have",
+          "evidence": "videos are available in low, medium, and high resolutions"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "file-upload",
+          "label": "file_upload",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "instructors upload lesson videos",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "speech-to-text",
+          "label": "speech_to_text",
+          "archetype": "speech_to_text",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "automatically generated captions",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "media-transcode",
+          "label": "media_transcode",
+          "archetype": "media_transcode",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "videos are available in low, medium, and high resolutions",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        }
+      ],
+      "capabilityQuality": {
+        "count": 3,
+        "explicitVerified": 3,
+        "inferredNoQuote": 0,
+        "unverifiableEvidence": 0,
+        "mustHave": 3,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "explicitPriorityNotMustHave": 0,
+        "inferredMustHave": 0,
+        "repairEligiblePreview": 3,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "video-learning",
+        "expectedCore": [
+          {
+            "label": "Upload lesson videos",
+            "archetype": "file_upload"
+          },
+          {
+            "label": "Generate captions from speech",
+            "archetype": "speech_to_text"
+          },
+          {
+            "label": "Produce multiple video resolutions",
+            "archetype": "media_transcode"
+          }
+        ],
+        "supportingToReview": [],
+        "note": "The phrase about automatically generated captions is explicit evidence for speech-to-text."
+      },
+      "referenceAssessment": {
+        "expectedCoreCount": 3,
+        "comparedCoreCapabilities": 3,
+        "matchedCoreArchetypeSlots": 3,
+        "missingCoreArchetypeSlots": 0,
+        "excessByArchetype": {},
+        "note": "Compares explicit must-have archetype counts when provenance is available, so inferred support cannot mask a missing core category. This is still only a rough triage signal, not semantic precision/recall; review labels manually."
+      },
+      "latencyMs": 1351,
+      "usage": {
+        "inputTokens": 1073,
+        "outputTokens": 132,
+        "totalTokens": 1205
+      },
+      "error": null
+    },
+    {
+      "id": "appointment-booking",
+      "idea": "Build an appointment booking app where customers choose available time slots, book or reschedule appointments, and receive an email confirmation.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "appointment booking",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "book or reschedule appointments"
+        },
+        {
+          "label": "email confirmation",
+          "archetype": "notification",
+          "priority": "must-have",
+          "evidence": "receive an email confirmation"
+        },
+        {
+          "label": "time slot selection",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "customers choose available time slots"
+        },
+        {
+          "label": "persistent records",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "appointment-booking",
+          "label": "appointment booking",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "book or reschedule appointments",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "email-confirmation",
+          "label": "email confirmation",
+          "archetype": "notification",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "receive an email confirmation",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "time-slot-selection",
+          "label": "time slot selection",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "customers choose available time slots",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "persistent-records",
+          "label": "persistent records",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceVerified": false,
+          "evidenceStatus": "inferred-no-quote",
+          "repairEligiblePreview": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 4,
+        "explicitVerified": 3,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "mustHave": 3,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "explicitPriorityNotMustHave": 0,
+        "inferredMustHave": 0,
+        "repairEligiblePreview": 3,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "appointment-booking",
+        "expectedCore": [
+          {
+            "label": "Choose available slots and book/reschedule appointments",
+            "archetype": "application_workflow"
+          },
+          {
+            "label": "Send email confirmations",
+            "archetype": "notification"
+          }
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ],
+        "note": "Choosing a slot and booking/rescheduling are related parts of one appointment workflow; do not penalize sensible grouping."
+      },
+      "referenceAssessment": {
+        "expectedCoreCount": 2,
+        "comparedCoreCapabilities": 3,
+        "matchedCoreArchetypeSlots": 2,
+        "missingCoreArchetypeSlots": 0,
+        "excessByArchetype": {
+          "application_workflow": 1
+        },
+        "note": "Compares explicit must-have archetype counts when provenance is available, so inferred support cannot mask a missing core category. This is still only a rough triage signal, not semantic precision/recall; review labels manually."
+      },
+      "latencyMs": 1085,
+      "usage": {
+        "inputTokens": 1066,
+        "outputTokens": 146,
+        "totalTokens": 1212
+      },
+      "error": null
+    },
+    {
+      "id": "inventory-alerts",
+      "idea": "Build an inventory app where store staff add products, update stock quantities, and receive an email when an item falls below its reorder threshold.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Add products",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "add products"
+        },
+        {
+          "label": "Update stock quantities",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "update stock quantities"
+        },
+        {
+          "label": "Receive email notifications",
+          "archetype": "notification",
+          "priority": "should-have",
+          "evidence": "receive an email"
+        },
+        {
+          "label": "Set reorder thresholds",
+          "archetype": "application_workflow",
+          "priority": "should-have",
+          "evidence": "reorder threshold"
+        },
+        {
+          "label": "Persistent records",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "add-products",
+          "label": "Add products",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "add products",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "update-stock-quantities",
+          "label": "Update stock quantities",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "update stock quantities",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "receive-email-notifications",
+          "label": "Receive email notifications",
+          "archetype": "notification",
+          "priority": "should-have",
+          "source": "explicit",
+          "evidence": "receive an email",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": false
+        },
+        {
+          "id": "set-reorder-thresholds",
+          "label": "Set reorder thresholds",
+          "archetype": "application_workflow",
+          "priority": "should-have",
+          "source": "explicit",
+          "evidence": "reorder threshold",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": false
+        },
+        {
+          "id": "persistent-records",
+          "label": "Persistent records",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceVerified": false,
+          "evidenceStatus": "inferred-no-quote",
+          "repairEligiblePreview": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 5,
+        "explicitVerified": 4,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "mustHave": 2,
+        "shouldHave": 3,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "explicitPriorityNotMustHave": 2,
+        "inferredMustHave": 0,
+        "repairEligiblePreview": 2,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "inventory-alerts",
+        "expectedCore": [
+          {
+            "label": "Manage products and stock quantities",
+            "archetype": "application_workflow"
+          },
+          {
+            "label": "Send low-stock email alerts",
+            "archetype": "notification"
+          }
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ],
+        "note": "Adding products and updating stock are user-facing inventory workflows; persistent inventory records are supporting storage."
+      },
+      "referenceAssessment": {
+        "expectedCoreCount": 2,
+        "comparedCoreCapabilities": 2,
+        "matchedCoreArchetypeSlots": 1,
+        "missingCoreArchetypeSlots": 1,
+        "excessByArchetype": {
+          "application_workflow": 1
+        },
+        "note": "Compares explicit must-have archetype counts when provenance is available, so inferred support cannot mask a missing core category. This is still only a rough triage signal, not semantic precision/recall; review labels manually."
+      },
+      "latencyMs": 1235,
+      "usage": {
+        "inputTokens": 1070,
+        "outputTokens": 174,
+        "totalTokens": 1244
+      },
+      "error": null
+    },
+    {
+      "id": "recipe-directory",
+      "idea": "Build a recipe website where cooks publish recipes with ingredients and instructions, and visitors search recipes by ingredient.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Publish recipes",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "cooks publish recipes"
+        },
+        {
+          "label": "Search recipes by ingredient",
+          "archetype": "search",
+          "priority": "must-have",
+          "evidence": "visitors search recipes by ingredient"
+        },
+        {
+          "label": "Store recipes",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "publish-recipes",
+          "label": "Publish recipes",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "cooks publish recipes",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "search-recipes-by-ingredient",
+          "label": "Search recipes by ingredient",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "visitors search recipes by ingredient",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "store-recipes",
+          "label": "Store recipes",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceVerified": false,
+          "evidenceStatus": "inferred-no-quote",
+          "repairEligiblePreview": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 3,
+        "explicitVerified": 2,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "mustHave": 2,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "explicitPriorityNotMustHave": 0,
+        "inferredMustHave": 0,
+        "repairEligiblePreview": 2,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "recipe-directory",
+        "expectedCore": [
+          {
+            "label": "Publish recipes",
+            "archetype": "application_workflow"
+          },
+          {
+            "label": "Search recipes by ingredient",
+            "archetype": "search"
+          }
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ],
+        "note": "Searching by ingredient is a search capability, not generic application workflow."
+      },
+      "referenceAssessment": {
+        "expectedCoreCount": 2,
+        "comparedCoreCapabilities": 2,
+        "matchedCoreArchetypeSlots": 2,
+        "missingCoreArchetypeSlots": 0,
+        "excessByArchetype": {},
+        "note": "Compares explicit must-have archetype counts when provenance is available, so inferred support cannot mask a missing core category. This is still only a rough triage signal, not semantic precision/recall; review labels manually."
+      },
+      "latencyMs": 1589,
+      "usage": {
+        "inputTokens": 1063,
+        "outputTokens": 114,
+        "totalTokens": 1177
+      },
+      "error": null
+    },
+    {
+      "id": "team-task-manager",
+      "idea": "Build a task manager where team members create tasks, assign them to colleagues, set due dates, and receive a reminder one day before a task is due.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "task creation",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "create tasks"
+        },
+        {
+          "label": "task assignment",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "assign them to colleagues"
+        },
+        {
+          "label": "due date setting",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "set due dates"
+        },
+        {
+          "label": "reminder notification",
+          "archetype": "notification",
+          "priority": "must-have",
+          "evidence": "receive a reminder one day before a task is due"
+        },
+        {
+          "label": "persistent records",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "task-creation",
+          "label": "task creation",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "create tasks",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "task-assignment",
+          "label": "task assignment",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "assign them to colleagues",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "due-date-setting",
+          "label": "due date setting",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "set due dates",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "reminder-notification",
+          "label": "reminder notification",
+          "archetype": "notification",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "receive a reminder one day before a task is due",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "persistent-records",
+          "label": "persistent records",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceVerified": false,
+          "evidenceStatus": "inferred-no-quote",
+          "repairEligiblePreview": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 5,
+        "explicitVerified": 4,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "mustHave": 4,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "explicitPriorityNotMustHave": 0,
+        "inferredMustHave": 0,
+        "repairEligiblePreview": 4,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "team-task-manager",
+        "expectedCore": [
+          {
+            "label": "Create, assign, and schedule tasks",
+            "archetype": "application_workflow"
+          },
+          {
+            "label": "Send reminders before due dates",
+            "archetype": "notification"
+          }
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ],
+        "note": "Task creation, assignment, and due-date setting form the task workflow; durable task state is separate supporting storage."
+      },
+      "referenceAssessment": {
+        "expectedCoreCount": 2,
+        "comparedCoreCapabilities": 4,
+        "matchedCoreArchetypeSlots": 2,
+        "missingCoreArchetypeSlots": 0,
+        "excessByArchetype": {
+          "application_workflow": 2
+        },
+        "note": "Compares explicit must-have archetype counts when provenance is available, so inferred support cannot mask a missing core category. This is still only a rough triage signal, not semantic precision/recall; review labels manually."
+      },
+      "latencyMs": 1368,
+      "usage": {
+        "inputTokens": 1074,
+        "outputTokens": 181,
+        "totalTokens": 1255
+      },
+      "error": null
+    },
+    {
+      "id": "knowledge-support-assistant",
+      "idea": "Build a customer support assistant that uses a generative AI model to answer questions using uploaded help articles and lets users rate each answer.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Generative AI",
+          "archetype": "generative_ai",
+          "priority": "must-have",
+          "evidence": "uses a generative AI model to answer questions"
+        },
+        {
+          "label": "File Upload",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "uploaded help articles"
+        },
+        {
+          "label": "Answer Rating",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "lets users rate each answer"
+        },
+        {
+          "label": "Authentication",
+          "archetype": "authentication",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "generative-ai",
+          "label": "Generative AI",
+          "archetype": "generative_ai",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "uses a generative AI model to answer questions",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "file-upload",
+          "label": "File Upload",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "uploaded help articles",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "answer-rating",
+          "label": "Answer Rating",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "lets users rate each answer",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "authentication",
+          "label": "Authentication",
+          "archetype": "authentication",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceVerified": false,
+          "evidenceStatus": "inferred-no-quote",
+          "repairEligiblePreview": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 4,
+        "explicitVerified": 3,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "mustHave": 3,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "explicitPriorityNotMustHave": 0,
+        "inferredMustHave": 0,
+        "repairEligiblePreview": 3,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "knowledge-support-assistant",
+        "expectedCore": [
+          {
+            "label": "Answer questions using generative AI",
+            "archetype": "generative_ai"
+          },
+          {
+            "label": "Allow users to rate answers",
+            "archetype": "application_workflow"
+          }
+        ],
+        "supportingToReview": [
+          "file_upload",
+          "persistent_records",
+          "search"
+        ],
+        "note": "The idea says uploaded help articles are used, but does not clearly require an in-app upload interface. Treat ingestion/retrieval as supporting details to review, not a core upload outcome."
+      },
+      "referenceAssessment": {
+        "expectedCoreCount": 2,
+        "comparedCoreCapabilities": 3,
+        "matchedCoreArchetypeSlots": 2,
+        "missingCoreArchetypeSlots": 0,
+        "excessByArchetype": {
+          "file_upload": 1
+        },
+        "note": "Compares explicit must-have archetype counts when provenance is available, so inferred support cannot mask a missing core category. This is still only a rough triage signal, not semantic precision/recall; review labels manually."
+      },
+      "latencyMs": 1034,
+      "usage": {
+        "inputTokens": 1068,
+        "outputTokens": 148,
+        "totalTokens": 1216
+      },
+      "error": null
+    },
+    {
+      "id": "collaborative-whiteboard",
+      "idea": "Build a shared whiteboard where multiple users draw together and see each other's changes instantly, and save each board for later.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Real-time shared drawing",
+          "archetype": "realtime",
+          "priority": "must-have",
+          "evidence": "see each other's changes instantly"
+        },
+        {
+          "label": "Persistent records of boards",
+          "archetype": "persistent_records",
+          "priority": "must-have",
+          "evidence": "save each board for later"
+        },
+        {
+          "label": "Multiple users",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "multiple users draw together"
+        },
+        {
+          "label": "Shared drawing interface",
+          "archetype": "application_workflow",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "real-time-shared-drawing",
+          "label": "Real-time shared drawing",
+          "archetype": "realtime",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "see each other's changes instantly",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "persistent-records-of-boards",
+          "label": "Persistent records of boards",
+          "archetype": "persistent_records",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "save each board for later",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "multiple-users",
+          "label": "Multiple users",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "multiple users draw together",
+          "evidenceVerified": true,
+          "evidenceStatus": "explicit-verified",
+          "repairEligiblePreview": true
+        },
+        {
+          "id": "shared-drawing-interface",
+          "label": "Shared drawing interface",
+          "archetype": "application_workflow",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceVerified": false,
+          "evidenceStatus": "inferred-no-quote",
+          "repairEligiblePreview": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 4,
+        "explicitVerified": 3,
+        "inferredNoQuote": 1,
+        "unverifiableEvidence": 0,
+        "mustHave": 3,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "explicitPriorityNotMustHave": 0,
+        "inferredMustHave": 0,
+        "repairEligiblePreview": 3,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "collaborative-whiteboard",
+        "expectedCore": [
+          {
+            "label": "Collaborative real-time drawing",
+            "archetype": "realtime"
+          },
+          {
+            "label": "Save boards for later",
+            "archetype": "persistent_records"
+          }
+        ],
+        "supportingToReview": [],
+        "note": "Do not infer authentication merely from multiple users; anonymous/shared-link collaboration may be possible."
+      },
+      "referenceAssessment": {
+        "expectedCoreCount": 2,
+        "comparedCoreCapabilities": 3,
+        "matchedCoreArchetypeSlots": 2,
+        "missingCoreArchetypeSlots": 0,
+        "excessByArchetype": {
+          "application_workflow": 1
+        },
+        "note": "Compares explicit must-have archetype counts when provenance is available, so inferred support cannot mask a missing core category. This is still only a rough triage signal, not semantic precision/recall; review labels manually."
+      },
+      "latencyMs": 1355,
+      "usage": {
+        "inputTokens": 1068,
+        "outputTokens": 154,
+        "totalTokens": 1222
+      },
+      "error": null
+    }
+  ]
+}

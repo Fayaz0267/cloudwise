@@ -1,0 +1,1674 @@
+{
+  "generatedAt": "2026-12-06T05:32:49.128Z",
+  "experiment": "tool-schema-v2.3",
+  "productionCodeChanged": false,
+  "prompts": [
+    {
+      "id": "invoice-documents",
+      "idea": "Build a document platform where users upload scanned invoices and receipts, extract text, and generate monthly expense summaries."
+    },
+    {
+      "id": "video-learning",
+      "idea": "Build a video learning platform where instructors upload lesson videos, students receive automatically generated captions, and videos are available in low, medium, and high resolutions."
+    },
+    {
+      "id": "appointment-booking",
+      "idea": "Build an appointment booking app where customers choose available time slots, book or reschedule appointments, and receive an email confirmation."
+    },
+    {
+      "id": "inventory-alerts",
+      "idea": "Build an inventory app where store staff add products, update stock quantities, and receive an email when an item falls below its reorder threshold."
+    },
+    {
+      "id": "recipe-directory",
+      "idea": "Build a recipe website where cooks publish recipes with ingredients and instructions, and visitors search recipes by ingredient."
+    },
+    {
+      "id": "team-task-manager",
+      "idea": "Build a task manager where team members create tasks, assign them to colleagues, set due dates, and receive a reminder one day before a task is due."
+    },
+    {
+      "id": "knowledge-support-assistant",
+      "idea": "Build a customer support assistant that uses a generative AI model to answer questions using uploaded help articles and lets users rate each answer."
+    },
+    {
+      "id": "collaborative-whiteboard",
+      "idea": "Build a shared whiteboard where multiple users draw together and see each other's changes instantly, and save each board for later."
+    }
+  ],
+  "summary": {
+    "modelId": "apac.amazon.nova-lite-v1:0",
+    "region": "ap-south-1",
+    "temperature": 0,
+    "maxTokens": 900,
+    "attempted": 8,
+    "apiSuccesses": 8,
+    "apiErrors": 0,
+    "toolCallRate": "8/8",
+    "validStructuredPayloadRate": "8/8",
+    "totalCapabilities": 31,
+    "averageCapabilitiesPerPrompt": 3.88,
+    "minimumCapabilitiesInPrompt": 3,
+    "maximumCapabilitiesInPrompt": 5,
+    "evidence": {
+      "exactQuoteTextMatches": 24,
+      "inferredNoQuote": 7,
+      "unverifiableQuotes": 0,
+      "semanticEvidenceReviewRequired": 31
+    },
+    "taxonomy": {
+      "archetypeReviewCount": 1,
+      "generativeAiWithoutExplicitRequest": 0,
+      "fileUploadWithoutActiveRequest": 1
+    },
+    "priorities": {
+      "mustHave": 24,
+      "shouldHave": 7,
+      "niceToHave": 0,
+      "invalidPriority": 0,
+      "quotedNotMustHaveWithoutOptionalCue": 0,
+      "inferredMustHave": 0,
+      "repairCandidatesForManualReview": 23,
+      "automaticRepairEligible": 0
+    },
+    "labelQuality": {
+      "labelsEqualArchetypeCode": 1,
+      "labelsReplacedFromEvidence": 1,
+      "duplicateLabelsAcrossRun": 0
+    },
+    "referenceIntegrity": {
+      "passedPromptCount": 8,
+      "failedPromptCount": 0
+    },
+    "manualReference": {
+      "expectedCoreArchetypes": 18,
+      "matchedCoreArchetypes": 18,
+      "missingCoreArchetypes": 0,
+      "note": "Triage only; taxonomy warnings prevent a capability from covering a core reference archetype. Text matches still require human semantic review."
+    },
+    "totalInputTokens": 8242,
+    "totalOutputTokens": 1222,
+    "averageLatencyMs": 1155,
+    "perPrompt": [
+      {
+        "id": "invoice-documents",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "archetypeReviewCount": 0,
+        "labelCodeCount": 0,
+        "labelsReplacedFromEvidence": 0,
+        "matchedCoreArchetypes": 3,
+        "expectedCoreArchetypes": 3,
+        "missingCoreArchetypes": [],
+        "referenceIntegrityValid": true,
+        "latencyMs": 1185,
+        "inputTokens": 1026,
+        "outputTokens": 160,
+        "error": null
+      },
+      {
+        "id": "video-learning",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "archetypeReviewCount": 0,
+        "labelCodeCount": 0,
+        "labelsReplacedFromEvidence": 0,
+        "matchedCoreArchetypes": 3,
+        "expectedCoreArchetypes": 3,
+        "missingCoreArchetypes": [],
+        "referenceIntegrityValid": true,
+        "latencyMs": 1208,
+        "inputTokens": 1035,
+        "outputTokens": 164,
+        "error": null
+      },
+      {
+        "id": "appointment-booking",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "archetypeReviewCount": 0,
+        "labelCodeCount": 0,
+        "labelsReplacedFromEvidence": 0,
+        "matchedCoreArchetypes": 2,
+        "expectedCoreArchetypes": 2,
+        "missingCoreArchetypes": [],
+        "referenceIntegrityValid": true,
+        "latencyMs": 1082,
+        "inputTokens": 1028,
+        "outputTokens": 150,
+        "error": null
+      },
+      {
+        "id": "inventory-alerts",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "archetypeReviewCount": 0,
+        "labelCodeCount": 1,
+        "labelsReplacedFromEvidence": 1,
+        "matchedCoreArchetypes": 2,
+        "expectedCoreArchetypes": 2,
+        "missingCoreArchetypes": [],
+        "referenceIntegrityValid": true,
+        "latencyMs": 1180,
+        "inputTokens": 1032,
+        "outputTokens": 149,
+        "error": null
+      },
+      {
+        "id": "recipe-directory",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 3,
+        "archetypeReviewCount": 0,
+        "labelCodeCount": 0,
+        "labelsReplacedFromEvidence": 0,
+        "matchedCoreArchetypes": 2,
+        "expectedCoreArchetypes": 2,
+        "missingCoreArchetypes": [],
+        "referenceIntegrityValid": true,
+        "latencyMs": 1054,
+        "inputTokens": 1025,
+        "outputTokens": 123,
+        "error": null
+      },
+      {
+        "id": "team-task-manager",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 5,
+        "archetypeReviewCount": 0,
+        "labelCodeCount": 0,
+        "labelsReplacedFromEvidence": 0,
+        "matchedCoreArchetypes": 2,
+        "expectedCoreArchetypes": 2,
+        "missingCoreArchetypes": [],
+        "referenceIntegrityValid": true,
+        "latencyMs": 1317,
+        "inputTokens": 1036,
+        "outputTokens": 194,
+        "error": null
+      },
+      {
+        "id": "knowledge-support-assistant",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "archetypeReviewCount": 1,
+        "labelCodeCount": 0,
+        "labelsReplacedFromEvidence": 0,
+        "matchedCoreArchetypes": 2,
+        "expectedCoreArchetypes": 2,
+        "missingCoreArchetypes": [],
+        "referenceIntegrityValid": true,
+        "latencyMs": 1193,
+        "inputTokens": 1030,
+        "outputTokens": 155,
+        "error": null
+      },
+      {
+        "id": "collaborative-whiteboard",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 3,
+        "archetypeReviewCount": 0,
+        "labelCodeCount": 0,
+        "labelsReplacedFromEvidence": 0,
+        "matchedCoreArchetypes": 2,
+        "expectedCoreArchetypes": 2,
+        "missingCoreArchetypes": [],
+        "referenceIntegrityValid": true,
+        "latencyMs": 1023,
+        "inputTokens": 1030,
+        "outputTokens": 127,
+        "error": null
+      }
+    ],
+    "v2_2Comparison": {
+      "v2_2TotalCapabilities": 26,
+      "v2_3TotalCapabilities": 31,
+      "capabilityCountDelta": 5,
+      "v2_2AverageLatencyMs": 1792,
+      "v2_3AverageLatencyMs": 1155,
+      "v2_2InputTokens": 10210,
+      "v2_3InputTokens": 8242,
+      "inputTokenDelta": -1968,
+      "v2_2OutputTokens": 1020,
+      "v2_3OutputTokens": 1222,
+      "outputTokenDelta": 202
+    },
+    "note": "Exact quote presence is not semantic proof. Known taxonomy warnings require review. Code-like labels are replaced for display using their exact evidence phrase while raw modelLabel is retained. automaticRepairEligible is always zero; production repair is never called."
+  },
+  "results": [
+    {
+      "id": "invoice-documents",
+      "idea": "Build a document platform where users upload scanned invoices and receipts, extract text, and generate monthly expense summaries.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "Build a document platform where users upload scanned invoices and receipts"
+        },
+        {
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "evidence": "extract text"
+        },
+        {
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "generate monthly expense summaries"
+        },
+        {
+          "label": "Store uploaded documents persistently",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-scanned-invoices-and-receipts",
+          "label": "Upload scanned invoices and receipts",
+          "modelLabel": "Upload scanned invoices and receipts",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "Build a document platform where users upload scanned invoices and receipts",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "extract-text-from-scanned-documents",
+          "label": "Extract text from scanned documents",
+          "modelLabel": "Extract text from scanned documents",
+          "labelSource": "model",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "extract text",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "generate-monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "modelLabel": "Generate monthly expense summaries",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "generate monthly expense summaries",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "store-uploaded-documents-persistently",
+          "label": "Store uploaded documents persistently",
+          "modelLabel": "Store uploaded documents persistently",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 4,
+        "exactQuoteTextMatches": 3,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 3,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 3,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 0,
+        "labelsReplacedFromEvidence": 0,
+        "archetypeReviewCount": 0,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "invoice-documents",
+        "expectedArchetypes": [
+          "file_upload",
+          "document_extraction",
+          "application_workflow"
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedCoreArchetypes": [
+          "file_upload",
+          "document_extraction",
+          "application_workflow"
+        ],
+        "matchedCoreArchetypes": [
+          "file_upload",
+          "document_extraction",
+          "application_workflow"
+        ],
+        "missingCoreArchetypes": [],
+        "expectedCoreArchetypeCount": 3,
+        "matchedCoreArchetypeCount": 3,
+        "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+      },
+      "referenceIntegrity": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "expectedCoreArchetypes": [
+            "file_upload",
+            "document_extraction",
+            "application_workflow"
+          ],
+          "matchedCoreArchetypes": [
+            "file_upload",
+            "document_extraction",
+            "application_workflow"
+          ],
+          "missingCoreArchetypes": [],
+          "expectedCoreArchetypeCount": 3,
+          "matchedCoreArchetypeCount": 3,
+          "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+        }
+      },
+      "latencyMs": 1185,
+      "usage": {
+        "inputTokens": 1026,
+        "outputTokens": 160,
+        "totalTokens": 1186
+      },
+      "error": null
+    },
+    {
+      "id": "video-learning",
+      "idea": "Build a video learning platform where instructors upload lesson videos, students receive automatically generated captions, and videos are available in low, medium, and high resolutions.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload lesson videos",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "instructors upload lesson videos"
+        },
+        {
+          "label": "Generate captions for videos",
+          "archetype": "speech_to_text",
+          "priority": "must-have",
+          "evidence": "automatically generated captions"
+        },
+        {
+          "label": "Transcode videos to different resolutions",
+          "archetype": "media_transcode",
+          "priority": "must-have",
+          "evidence": "videos are available in low, medium, and high resolutions"
+        },
+        {
+          "label": "Store uploaded videos",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-lesson-videos",
+          "label": "Upload lesson videos",
+          "modelLabel": "Upload lesson videos",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "instructors upload lesson videos",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "generate-captions-for-videos",
+          "label": "Generate captions for videos",
+          "modelLabel": "Generate captions for videos",
+          "labelSource": "model",
+          "archetype": "speech_to_text",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "automatically generated captions",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "transcode-videos-to-different-resolutions",
+          "label": "Transcode videos to different resolutions",
+          "modelLabel": "Transcode videos to different resolutions",
+          "labelSource": "model",
+          "archetype": "media_transcode",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "videos are available in low, medium, and high resolutions",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "store-uploaded-videos",
+          "label": "Store uploaded videos",
+          "modelLabel": "Store uploaded videos",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 4,
+        "exactQuoteTextMatches": 3,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 3,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 3,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 0,
+        "labelsReplacedFromEvidence": 0,
+        "archetypeReviewCount": 0,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "video-learning",
+        "expectedArchetypes": [
+          "file_upload",
+          "speech_to_text",
+          "media_transcode"
+        ],
+        "supportingToReview": []
+      },
+      "referenceAssessment": {
+        "expectedCoreArchetypes": [
+          "file_upload",
+          "speech_to_text",
+          "media_transcode"
+        ],
+        "matchedCoreArchetypes": [
+          "file_upload",
+          "speech_to_text",
+          "media_transcode"
+        ],
+        "missingCoreArchetypes": [],
+        "expectedCoreArchetypeCount": 3,
+        "matchedCoreArchetypeCount": 3,
+        "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+      },
+      "referenceIntegrity": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "expectedCoreArchetypes": [
+            "file_upload",
+            "speech_to_text",
+            "media_transcode"
+          ],
+          "matchedCoreArchetypes": [
+            "file_upload",
+            "speech_to_text",
+            "media_transcode"
+          ],
+          "missingCoreArchetypes": [],
+          "expectedCoreArchetypeCount": 3,
+          "matchedCoreArchetypeCount": 3,
+          "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+        }
+      },
+      "latencyMs": 1208,
+      "usage": {
+        "inputTokens": 1035,
+        "outputTokens": 164,
+        "totalTokens": 1199
+      },
+      "error": null
+    },
+    {
+      "id": "appointment-booking",
+      "idea": "Build an appointment booking app where customers choose available time slots, book or reschedule appointments, and receive an email confirmation.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Book appointments",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "book or reschedule appointments"
+        },
+        {
+          "label": "Receive email confirmation",
+          "archetype": "notification",
+          "priority": "must-have",
+          "evidence": "receive an email confirmation"
+        },
+        {
+          "label": "Choose available time slots",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "customers choose available time slots"
+        },
+        {
+          "label": "Persistent records of appointments",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "book-appointments",
+          "label": "Book appointments",
+          "modelLabel": "Book appointments",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "book or reschedule appointments",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "receive-email-confirmation",
+          "label": "Receive email confirmation",
+          "modelLabel": "Receive email confirmation",
+          "labelSource": "model",
+          "archetype": "notification",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "receive an email confirmation",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "choose-available-time-slots",
+          "label": "Choose available time slots",
+          "modelLabel": "Choose available time slots",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "customers choose available time slots",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "persistent-records-of-appointments",
+          "label": "Persistent records of appointments",
+          "modelLabel": "Persistent records of appointments",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 4,
+        "exactQuoteTextMatches": 3,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 3,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 3,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 0,
+        "labelsReplacedFromEvidence": 0,
+        "archetypeReviewCount": 0,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "appointment-booking",
+        "expectedArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedCoreArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "matchedCoreArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "missingCoreArchetypes": [],
+        "expectedCoreArchetypeCount": 2,
+        "matchedCoreArchetypeCount": 2,
+        "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+      },
+      "referenceIntegrity": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "expectedCoreArchetypes": [
+            "application_workflow",
+            "notification"
+          ],
+          "matchedCoreArchetypes": [
+            "application_workflow",
+            "notification"
+          ],
+          "missingCoreArchetypes": [],
+          "expectedCoreArchetypeCount": 2,
+          "matchedCoreArchetypeCount": 2,
+          "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+        }
+      },
+      "latencyMs": 1082,
+      "usage": {
+        "inputTokens": 1028,
+        "outputTokens": 150,
+        "totalTokens": 1178
+      },
+      "error": null
+    },
+    {
+      "id": "inventory-alerts",
+      "idea": "Build an inventory app where store staff add products, update stock quantities, and receive an email when an item falls below its reorder threshold.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Add products",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "add products"
+        },
+        {
+          "label": "Update stock quantities",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "update stock quantities"
+        },
+        {
+          "label": "Receive email notifications",
+          "archetype": "notification",
+          "priority": "must-have",
+          "evidence": "receive an email when an item falls below its reorder threshold"
+        },
+        {
+          "label": "Persistent records",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "add-products",
+          "label": "Add products",
+          "modelLabel": "Add products",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "add products",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "update-stock-quantities",
+          "label": "Update stock quantities",
+          "modelLabel": "Update stock quantities",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "update stock quantities",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "receive-email-notifications",
+          "label": "Receive email notifications",
+          "modelLabel": "Receive email notifications",
+          "labelSource": "model",
+          "archetype": "notification",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "receive an email when an item falls below its reorder threshold",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "capability-needs-a-clearer-label",
+          "label": "Capability needs a clearer label",
+          "modelLabel": "Persistent records",
+          "labelSource": "evidence-fallback",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": true,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 4,
+        "exactQuoteTextMatches": 3,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 3,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 3,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 1,
+        "labelsReplacedFromEvidence": 1,
+        "archetypeReviewCount": 0,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "inventory-alerts",
+        "expectedArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedCoreArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "matchedCoreArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "missingCoreArchetypes": [],
+        "expectedCoreArchetypeCount": 2,
+        "matchedCoreArchetypeCount": 2,
+        "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+      },
+      "referenceIntegrity": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "expectedCoreArchetypes": [
+            "application_workflow",
+            "notification"
+          ],
+          "matchedCoreArchetypes": [
+            "application_workflow",
+            "notification"
+          ],
+          "missingCoreArchetypes": [],
+          "expectedCoreArchetypeCount": 2,
+          "matchedCoreArchetypeCount": 2,
+          "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+        }
+      },
+      "latencyMs": 1180,
+      "usage": {
+        "inputTokens": 1032,
+        "outputTokens": 149,
+        "totalTokens": 1181
+      },
+      "error": null
+    },
+    {
+      "id": "recipe-directory",
+      "idea": "Build a recipe website where cooks publish recipes with ingredients and instructions, and visitors search recipes by ingredient.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Publish recipes",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "Build a recipe website where cooks publish recipes with ingredients and instructions"
+        },
+        {
+          "label": "Search recipes by ingredient",
+          "archetype": "search",
+          "priority": "must-have",
+          "evidence": "visitors search recipes by ingredient"
+        },
+        {
+          "label": "Store recipes persistently",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "publish-recipes",
+          "label": "Publish recipes",
+          "modelLabel": "Publish recipes",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "Build a recipe website where cooks publish recipes with ingredients and instructions",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "search-recipes-by-ingredient",
+          "label": "Search recipes by ingredient",
+          "modelLabel": "Search recipes by ingredient",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "visitors search recipes by ingredient",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "store-recipes-persistently",
+          "label": "Store recipes persistently",
+          "modelLabel": "Store recipes persistently",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 3,
+        "exactQuoteTextMatches": 2,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 2,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 2,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 0,
+        "labelsReplacedFromEvidence": 0,
+        "archetypeReviewCount": 0,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "recipe-directory",
+        "expectedArchetypes": [
+          "application_workflow",
+          "search"
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedCoreArchetypes": [
+          "application_workflow",
+          "search"
+        ],
+        "matchedCoreArchetypes": [
+          "application_workflow",
+          "search"
+        ],
+        "missingCoreArchetypes": [],
+        "expectedCoreArchetypeCount": 2,
+        "matchedCoreArchetypeCount": 2,
+        "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+      },
+      "referenceIntegrity": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "expectedCoreArchetypes": [
+            "application_workflow",
+            "search"
+          ],
+          "matchedCoreArchetypes": [
+            "application_workflow",
+            "search"
+          ],
+          "missingCoreArchetypes": [],
+          "expectedCoreArchetypeCount": 2,
+          "matchedCoreArchetypeCount": 2,
+          "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+        }
+      },
+      "latencyMs": 1054,
+      "usage": {
+        "inputTokens": 1025,
+        "outputTokens": 123,
+        "totalTokens": 1148
+      },
+      "error": null
+    },
+    {
+      "id": "team-task-manager",
+      "idea": "Build a task manager where team members create tasks, assign them to colleagues, set due dates, and receive a reminder one day before a task is due.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Create tasks",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "team members create tasks"
+        },
+        {
+          "label": "Assign tasks to colleagues",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "assign them to colleagues"
+        },
+        {
+          "label": "Set due dates for tasks",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "set due dates"
+        },
+        {
+          "label": "Receive reminder one day before a task is due",
+          "archetype": "notification",
+          "priority": "must-have",
+          "evidence": "receive a reminder one day before a task is due"
+        },
+        {
+          "label": "Persistent records of tasks",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "create-tasks",
+          "label": "Create tasks",
+          "modelLabel": "Create tasks",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "team members create tasks",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "assign-tasks-to-colleagues",
+          "label": "Assign tasks to colleagues",
+          "modelLabel": "Assign tasks to colleagues",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "assign them to colleagues",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "set-due-dates-for-tasks",
+          "label": "Set due dates for tasks",
+          "modelLabel": "Set due dates for tasks",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "set due dates",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "receive-reminder-one-day-before-a-task-is-due",
+          "label": "Receive reminder one day before a task is due",
+          "modelLabel": "Receive reminder one day before a task is due",
+          "labelSource": "model",
+          "archetype": "notification",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "receive a reminder one day before a task is due",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "persistent-records-of-tasks",
+          "label": "Persistent records of tasks",
+          "modelLabel": "Persistent records of tasks",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 5,
+        "exactQuoteTextMatches": 4,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 4,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 4,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 0,
+        "labelsReplacedFromEvidence": 0,
+        "archetypeReviewCount": 0,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "team-task-manager",
+        "expectedArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "supportingToReview": [
+          "persistent_records"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedCoreArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "matchedCoreArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "missingCoreArchetypes": [],
+        "expectedCoreArchetypeCount": 2,
+        "matchedCoreArchetypeCount": 2,
+        "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+      },
+      "referenceIntegrity": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "expectedCoreArchetypes": [
+            "application_workflow",
+            "notification"
+          ],
+          "matchedCoreArchetypes": [
+            "application_workflow",
+            "notification"
+          ],
+          "missingCoreArchetypes": [],
+          "expectedCoreArchetypeCount": 2,
+          "matchedCoreArchetypeCount": 2,
+          "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+        }
+      },
+      "latencyMs": 1317,
+      "usage": {
+        "inputTokens": 1036,
+        "outputTokens": 194,
+        "totalTokens": 1230
+      },
+      "error": null
+    },
+    {
+      "id": "knowledge-support-assistant",
+      "idea": "Build a customer support assistant that uses a generative AI model to answer questions using uploaded help articles and lets users rate each answer.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload help articles",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "uploaded help articles"
+        },
+        {
+          "label": "Answer customer questions using generative AI",
+          "archetype": "generative_ai",
+          "priority": "must-have",
+          "evidence": "uses a generative AI model to answer questions"
+        },
+        {
+          "label": "Rate answers",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "lets users rate each answer"
+        },
+        {
+          "label": "Store user ratings",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-help-articles",
+          "label": "Upload help articles",
+          "modelLabel": "Upload help articles",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "uploaded help articles",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [
+            "file_upload_without_active_upload_request"
+          ],
+          "archetypeNeedsReview": true,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "answer-customer-questions-using-generative-ai",
+          "label": "Answer customer questions using generative AI",
+          "modelLabel": "Answer customer questions using generative AI",
+          "labelSource": "model",
+          "archetype": "generative_ai",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "uses a generative AI model to answer questions",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "rate-answers",
+          "label": "Rate answers",
+          "modelLabel": "Rate answers",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "lets users rate each answer",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "store-user-ratings",
+          "label": "Store user ratings",
+          "modelLabel": "Store user ratings",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 4,
+        "exactQuoteTextMatches": 3,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 3,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 2,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 0,
+        "labelsReplacedFromEvidence": 0,
+        "archetypeReviewCount": 1,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "knowledge-support-assistant",
+        "expectedArchetypes": [
+          "generative_ai",
+          "application_workflow"
+        ],
+        "supportingToReview": [
+          "file_upload",
+          "persistent_records",
+          "search"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedCoreArchetypes": [
+          "generative_ai",
+          "application_workflow"
+        ],
+        "matchedCoreArchetypes": [
+          "generative_ai",
+          "application_workflow"
+        ],
+        "missingCoreArchetypes": [],
+        "expectedCoreArchetypeCount": 2,
+        "matchedCoreArchetypeCount": 2,
+        "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+      },
+      "referenceIntegrity": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "expectedCoreArchetypes": [
+            "generative_ai",
+            "application_workflow"
+          ],
+          "matchedCoreArchetypes": [
+            "generative_ai",
+            "application_workflow"
+          ],
+          "missingCoreArchetypes": [],
+          "expectedCoreArchetypeCount": 2,
+          "matchedCoreArchetypeCount": 2,
+          "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+        }
+      },
+      "latencyMs": 1193,
+      "usage": {
+        "inputTokens": 1030,
+        "outputTokens": 155,
+        "totalTokens": 1185
+      },
+      "error": null
+    },
+    {
+      "id": "collaborative-whiteboard",
+      "idea": "Build a shared whiteboard where multiple users draw together and see each other's changes instantly, and save each board for later.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Draw on shared whiteboard",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "draw together"
+        },
+        {
+          "label": "View real-time changes on shared whiteboard",
+          "archetype": "realtime",
+          "priority": "must-have",
+          "evidence": "see each other's changes instantly"
+        },
+        {
+          "label": "Save shared whiteboard for later",
+          "archetype": "persistent_records",
+          "priority": "must-have",
+          "evidence": "save each board for later"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "draw-on-shared-whiteboard",
+          "label": "Draw on shared whiteboard",
+          "modelLabel": "Draw on shared whiteboard",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "draw together",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "view-real-time-changes-on-shared-whiteboard",
+          "label": "View real-time changes on shared whiteboard",
+          "modelLabel": "View real-time changes on shared whiteboard",
+          "labelSource": "model",
+          "archetype": "realtime",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "see each other's changes instantly",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "save-shared-whiteboard-for-later",
+          "label": "Save shared whiteboard for later",
+          "modelLabel": "Save shared whiteboard for later",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "save each board for later",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 3,
+        "exactQuoteTextMatches": 3,
+        "inferredNoQuote": 0,
+        "unverifiableQuotes": 0,
+        "mustHave": 3,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 3,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 0,
+        "labelsReplacedFromEvidence": 0,
+        "archetypeReviewCount": 0,
+        "duplicateLabelCount": 0
+      },
+      "reference": {
+        "id": "collaborative-whiteboard",
+        "expectedArchetypes": [
+          "realtime",
+          "persistent_records"
+        ],
+        "supportingToReview": [
+          "authentication"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedCoreArchetypes": [
+          "realtime",
+          "persistent_records"
+        ],
+        "matchedCoreArchetypes": [
+          "realtime",
+          "persistent_records"
+        ],
+        "missingCoreArchetypes": [],
+        "expectedCoreArchetypeCount": 2,
+        "matchedCoreArchetypeCount": 2,
+        "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+      },
+      "referenceIntegrity": {
+        "valid": true,
+        "errors": [],
+        "recomputed": {
+          "expectedCoreArchetypes": [
+            "realtime",
+            "persistent_records"
+          ],
+          "matchedCoreArchetypes": [
+            "realtime",
+            "persistent_records"
+          ],
+          "missingCoreArchetypes": [],
+          "expectedCoreArchetypeCount": 2,
+          "matchedCoreArchetypeCount": 2,
+          "note": "Triage only: matches require must-have priority, exact text presence, and no deterministic taxonomy warning. This does not establish that the quote semantically supports the label; manual review is still required."
+        }
+      },
+      "latencyMs": 1023,
+      "usage": {
+        "inputTokens": 1030,
+        "outputTokens": 127,
+        "totalTokens": 1157
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,10 +1,37 @@
-# CloudWise v1.3.0 — Discovery resilience and recovery
+# CloudWise v1.3.1 — Discovery correctness and deployment fixes
 
 CloudWise turns a plain-English application idea into a beginner-friendly AWS architecture, explains why services were selected, checks whether the design represents the user's stated capabilities, and provides a partial usage-based AWS cost outlook.
 
-**Audience:** beginner developers, students, self-taught builders and hackathon teams.<br>
-**Default workload Region:** Mumbai (`ap-south-1`).<br>
-**Pricing API endpoint:** `us-east-1` by default.<br>
+**Audience:** beginner developers, students, self-taught builders and hackathon teams.  
+**Default workload Region:** Mumbai (`ap-south-1`).  
+**Pricing API endpoint:** `us-east-1` by default.
+
+## What's new in v1.3.1
+
+A code review of v1.3.0 (all 231 tests were green, so these defects were invisible to the suite). Every item below was reproduced first, then fixed, then locked in with a regression test that was verified to fail when the fix is reverted.
+
+**Deployment**
+- **The SAM template did not expose `/discover`, `/validate` or `/improve`.** The local server served them, so everything worked on a laptop, but a deployed API would have returned 404 for requirement discovery, the entry point of the whole app. Routes added. A new test compares every route in `index.mjs` and every endpoint called by `app.js` against `backend/template.yaml`, so this cannot silently return.
+- **Lambda timeout was 35 s; API Gateway HTTP APIs cut off at 30 s.** The longer timeout only hid failures behind a generic 503. Now 29 s (test-enforced to stay under 30).
+- The local server accepted request bodies up to 64 KB only; a long discovery session could get stuck on a 413. The limit is now 256 KB.
+
+**Discovery correctness**
+- **Bedrock rejects conversations that do not start with a user message or that repeat a role.** Such history silently pushed every turn into local fallback. Messages sent to the model are now normalised (leading assistant dropped, consecutive same-role messages merged, only the last 12 turns sent; the full user transcript is already in the context block).
+- **Confirmed requirements were silently downgraded to "inferred" in long sessions.** Evidence is re-checked against retained user messages, and the old 30-message cap discarded the middle of the conversation. History shedding now removes the oldest *assistant* messages first and always protects the original idea and the latest turns. The user-transcript prompt block also no longer cuts off the newest messages when it is long.
+- **Evidence matching was a bare substring test.** A one-letter quote, or `"ai"` inside `"email"`, could confirm a requirement. Quotes must now match whole words and be at least 3 characters.
+- **Proceed intent had false negatives.** "I do not know the budget, just start building" was refused because an unrelated "not" appeared earlier in the sentence. Negation must now directly govern the action. "do not start building yet", "wait, do not use defaults" and "stop" still block; "don't wait, go ahead" now proceeds.
+- **"Only teachers can edit grades" erased the confirmed students and parents.** A bare "only" is no longer treated as an audience correction ("Actually it is only for teachers" still is).
+- A question about the active project ("How does login work for the app we are building?") is now a project turn instead of a standalone question. "What is DynamoDB?" is still a question.
+- Audience size understands `5k` and `2 thousand`.
+
+**Honest failure messages**
+- Fallback notices used to say "temporarily unavailable" for every failure, including permanent ones. They now say what happened: `transient` (retry later), `credentials` (sign in again / check `AWS_PROFILE`), `access` (IAM permission, model access, Region), `request` (Bedrock rejected the request shape), `output` (unusable model reply), `setup` (backend `npm install` missing) or `unknown`. The API returns `fallbackKind` and `fallbackNotice`, and the UI shows the specific notice.
+
+**Housekeeping:** removed unused imports/constants from `index.mjs`; `ModelTimeoutException` is now treated as retryable.
+
+**Validation:** `npm run check` passes; `npm test` passes **247 tests** (231 existing + 16 new). Two existing tests were intentionally changed: one pinned the misleading "temporarily unavailable" wording for an expired-credentials failure, and one is unchanged in intent (history shedding still keeps the first idea and the newest message). The HTTP server was smoke-tested (health, static page, a 121 KB discovery body, and the 409 confirmation gate). A live Nova Lite call, IAM permissions and `sam deploy` still need to be verified in your AWS account.
+
+**Known limits that remain** (see also `DISCOVERY-RESILIENCE.md`): the confirmation gate validates requirement *structure* server-side, but the requirements and quoted messages are supplied by the client, so a hand-crafted API request can still satisfy it; local fallback extraction is deliberately conservative (for example it does not extract "attendance and fee viewing" as capabilities or record "Do not add payments" as out of scope); pricing queries run one rate at a time and a very large architecture could approach the 29 s limit.
 
 ## What's new in v1.3.0
 
@@ -98,9 +125,9 @@ CloudWise turns a plain-English application idea into a beginner-friendly AWS ar
 
 CloudWise turns a plain-English application idea into a beginner-friendly AWS architecture, explains why services were selected, checks whether the design represents the user's stated capabilities, and provides a partial usage-based AWS cost outlook.
 
-**Audience:** beginner developers, students, self-taught builders and hackathon teams.<br>
-**Default workload Region:** Mumbai (`ap-south-1`).<br>
-**Pricing API endpoint:** `us-east-1` by default. The endpoint Region is separate from the workload Region; product filters still request Mumbai prices.<br>
+**Audience:** beginner developers, students, self-taught builders and hackathon teams.  
+**Default workload Region:** Mumbai (`ap-south-1`).  
+**Pricing API endpoint:** `us-east-1` by default. The endpoint Region is separate from the workload Region; product filters still request Mumbai prices.  
 **Development priority:** model behaviour, architecture quality, correctness and cost transparency. Visual redesign remains intentionally postponed.
 
 ## What's new in v1.1.6

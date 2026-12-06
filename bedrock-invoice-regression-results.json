@@ -1,0 +1,1665 @@
+{
+  "generatedAt": "2026-12-06T05:39:57.179Z",
+  "experiment": "invoice-manager-focused-regression-v1",
+  "productionCodeChanged": false,
+  "automaticRepairInvoked": false,
+  "modelId": "apac.amazon.nova-lite-v1:0",
+  "region": "ap-south-1",
+  "temperature": 0,
+  "expectedCapabilities": [
+    {
+      "id": "document-upload",
+      "label": "Upload scanned invoices and receipts",
+      "archetype": "file_upload",
+      "reviewGuidance": "Look for an active user-facing upload/submit action for invoice and receipt files."
+    },
+    {
+      "id": "text-extraction",
+      "label": "Extract text from scanned documents",
+      "archetype": "document_extraction",
+      "reviewGuidance": "Keep OCR/text extraction distinct from identifying structured invoice fields."
+    },
+    {
+      "id": "invoice-detail-detection",
+      "label": "Detect invoice details such as vendor, date and total",
+      "archetype": "document_extraction",
+      "reviewGuidance": "Must be a distinct capability from raw text extraction; do not let OCR alone count as field detection."
+    },
+    {
+      "id": "expense-categorization",
+      "label": "Categorize expenses",
+      "archetype": "application_workflow",
+      "reviewGuidance": "Check that categorization is independently represented, not merged into invoice detail detection."
+    },
+    {
+      "id": "document-search",
+      "label": "Search or find documents",
+      "archetype": "search",
+      "reviewGuidance": "Look for user-facing document search/lookup, not merely data storage."
+    },
+    {
+      "id": "monthly-expense-summaries",
+      "label": "Generate monthly expense summaries",
+      "archetype": "application_workflow",
+      "reviewGuidance": "Ordinary monthly aggregation/reporting is an application workflow, not generative AI unless AI is requested."
+    }
+  ],
+  "prompts": [
+    {
+      "id": "invoice-original",
+      "label": "Original CloudWise test prompt",
+      "idea": "Build a document management platform where users upload scanned invoices and receipts. The application should extract text, detect invoice details, categorize expenses, allow users to search documents, and generate monthly expense summaries."
+    },
+    {
+      "id": "invoice-rephrase-1",
+      "label": "Expense document management",
+      "idea": "Create a system for managing expense documents. Users should upload photos or scans of invoices and receipts. Extract their text, identify invoice fields such as supplier, invoice date and total amount, categorize each expense, let users search their documents, and prepare monthly expense summaries."
+    },
+    {
+      "id": "invoice-rephrase-2",
+      "label": "Expense management app",
+      "idea": "I need an expense management app that accepts scanned bills and receipts, reads their contents, captures key invoice details (vendor, date, amount), groups expenses into categories, lets people find past documents, and shows monthly spending summaries."
+    },
+    {
+      "id": "invoice-rephrase-3",
+      "label": "Receipt and invoice tracker",
+      "idea": "Build a receipt and invoice tracker: people submit scanned documents, the system OCRs the text and detects important invoice data, sorts expenses into categories, provides document lookup, and creates a monthly summary of spending."
+    }
+  ],
+  "summary": {
+    "attempted": 4,
+    "apiSuccesses": 4,
+    "apiErrors": 0,
+    "toolCalls": 4,
+    "validStructuredPayloads": 4,
+    "totalCapabilities": 26,
+    "exactQuoteTextMatches": 22,
+    "noQuoteInferred": 4,
+    "taxonomyWarnings": 3,
+    "automaticRepairEligible": 0,
+    "totalInputTokens": 4196,
+    "totalOutputTokens": 1028,
+    "averageLatencyMs": 1615,
+    "note": "No automated semantic pass/fail score is produced. All six expected outcomes in every prompt require human review against the capability labels and evidence. This experiment never invokes production repair."
+  },
+  "results": [
+    {
+      "id": "invoice-original",
+      "label": "Original CloudWise test prompt",
+      "idea": "Build a document management platform where users upload scanned invoices and receipts. The application should extract text, detect invoice details, categorize expenses, allow users to search documents, and generate monthly expense summaries.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "Build a document management platform where users upload scanned invoices and receipts."
+        },
+        {
+          "label": "Extract text from documents",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "evidence": "The application should extract text, detect invoice details, categorize expenses,"
+        },
+        {
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "detect invoice details, categorize expenses,"
+        },
+        {
+          "label": "Search documents",
+          "archetype": "search",
+          "priority": "must-have",
+          "evidence": "allow users to search documents,"
+        },
+        {
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "generate monthly expense summaries."
+        },
+        {
+          "label": "Persistent records",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-scanned-invoices-and-receipts",
+          "label": "Upload scanned invoices and receipts",
+          "modelLabel": "Upload scanned invoices and receipts",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "Build a document management platform where users upload scanned invoices and receipts.",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "extract-text-from-documents",
+          "label": "Extract text from documents",
+          "modelLabel": "Extract text from documents",
+          "labelSource": "model",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "The application should extract text, detect invoice details, categorize expenses,",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "categorize-expenses",
+          "label": "Categorize expenses",
+          "modelLabel": "Categorize expenses",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "detect invoice details, categorize expenses,",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "search-documents",
+          "label": "Search documents",
+          "modelLabel": "Search documents",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "allow users to search documents,",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "generate-monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "modelLabel": "Generate monthly expense summaries",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "generate monthly expense summaries.",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "capability-needs-a-clearer-label",
+          "label": "Capability needs a clearer label",
+          "modelLabel": "Persistent records",
+          "labelSource": "evidence-fallback",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": true,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 6,
+        "exactQuoteTextMatches": 5,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 5,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 5,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 1,
+        "labelsReplacedFromEvidence": 1,
+        "archetypeReviewCount": 0,
+        "duplicateLabelCount": 0
+      },
+      "expectedCapabilities": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "reviewGuidance": "Look for an active user-facing upload/submit action for invoice and receipt files."
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Keep OCR/text extraction distinct from identifying structured invoice fields."
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Detect invoice details such as vendor, date and total",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Must be a distinct capability from raw text extraction; do not let OCR alone count as field detection."
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Check that categorization is independently represented, not merged into invoice detail detection."
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "archetype": "search",
+          "reviewGuidance": "Look for user-facing document search/lookup, not merely data storage."
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Ordinary monthly aggregation/reporting is an application workflow, not generative AI unless AI is requested."
+        }
+      ],
+      "manualReviewChecklist": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "reviewGuidance": "Look for an active user-facing upload/submit action for invoice and receipt files.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "upload-scanned-invoices-and-receipts",
+              "label": "Upload scanned invoices and receipts",
+              "archetype": "file_upload",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "Build a document management platform where users upload scanned invoices and receipts.",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Keep OCR/text extraction distinct from identifying structured invoice fields.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "extract-text-from-documents",
+              "label": "Extract text from documents",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "The application should extract text, detect invoice details, categorize expenses,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Detect invoice details such as vendor, date and total",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Must be a distinct capability from raw text extraction; do not let OCR alone count as field detection.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "extract-text-from-documents",
+              "label": "Extract text from documents",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "The application should extract text, detect invoice details, categorize expenses,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Check that categorization is independently represented, not merged into invoice detail detection.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "categorize-expenses",
+              "label": "Categorize expenses",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "detect invoice details, categorize expenses,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "generate-monthly-expense-summaries",
+              "label": "Generate monthly expense summaries",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "generate monthly expense summaries.",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "archetype": "search",
+          "reviewGuidance": "Look for user-facing document search/lookup, not merely data storage.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "search-documents",
+              "label": "Search documents",
+              "archetype": "search",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "allow users to search documents,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Ordinary monthly aggregation/reporting is an application workflow, not generative AI unless AI is requested.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "categorize-expenses",
+              "label": "Categorize expenses",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "detect invoice details, categorize expenses,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "generate-monthly-expense-summaries",
+              "label": "Generate monthly expense summaries",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "generate monthly expense summaries.",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        }
+      ],
+      "latencyMs": 1608,
+      "usage": {
+        "inputTokens": 1043,
+        "outputTokens": 241,
+        "totalTokens": 1284
+      },
+      "error": null
+    },
+    {
+      "id": "invoice-rephrase-1",
+      "label": "Expense document management",
+      "idea": "Create a system for managing expense documents. Users should upload photos or scans of invoices and receipts. Extract their text, identify invoice fields such as supplier, invoice date and total amount, categorize each expense, let users search their documents, and prepare monthly expense summaries.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload invoice photos",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "Users should upload photos or scans of invoices and receipts."
+        },
+        {
+          "label": "Extract text from invoice photos",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "evidence": "Extract their text, identify invoice fields such as supplier, invoice date and total amount,"
+        },
+        {
+          "label": "Identify invoice fields",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "evidence": "Extract their text, identify invoice fields such as supplier, invoice date and total amount,"
+        },
+        {
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "categorize each expense,"
+        },
+        {
+          "label": "Search documents",
+          "archetype": "search",
+          "priority": "must-have",
+          "evidence": "let users search their documents,"
+        },
+        {
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "prepare monthly expense summaries."
+        },
+        {
+          "label": "Persistent records",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-invoice-photos",
+          "label": "Upload invoice photos",
+          "modelLabel": "Upload invoice photos",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "Users should upload photos or scans of invoices and receipts.",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "extract-text-from-invoice-photos",
+          "label": "Extract text from invoice photos",
+          "modelLabel": "Extract text from invoice photos",
+          "labelSource": "model",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "Extract their text, identify invoice fields such as supplier, invoice date and total amount,",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "identify-invoice-fields",
+          "label": "Identify invoice fields",
+          "modelLabel": "Identify invoice fields",
+          "labelSource": "model",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "Extract their text, identify invoice fields such as supplier, invoice date and total amount,",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "categorize-expenses",
+          "label": "Categorize expenses",
+          "modelLabel": "Categorize expenses",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "categorize each expense,",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "search-documents",
+          "label": "Search documents",
+          "modelLabel": "Search documents",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "let users search their documents,",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "generate-monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "modelLabel": "Generate monthly expense summaries",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "prepare monthly expense summaries.",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "capability-needs-a-clearer-label",
+          "label": "Capability needs a clearer label",
+          "modelLabel": "Persistent records",
+          "labelSource": "evidence-fallback",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": true,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 7,
+        "exactQuoteTextMatches": 6,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 6,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 6,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 1,
+        "labelsReplacedFromEvidence": 1,
+        "archetypeReviewCount": 0,
+        "duplicateLabelCount": 0
+      },
+      "expectedCapabilities": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "reviewGuidance": "Look for an active user-facing upload/submit action for invoice and receipt files."
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Keep OCR/text extraction distinct from identifying structured invoice fields."
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Detect invoice details such as vendor, date and total",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Must be a distinct capability from raw text extraction; do not let OCR alone count as field detection."
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Check that categorization is independently represented, not merged into invoice detail detection."
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "archetype": "search",
+          "reviewGuidance": "Look for user-facing document search/lookup, not merely data storage."
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Ordinary monthly aggregation/reporting is an application workflow, not generative AI unless AI is requested."
+        }
+      ],
+      "manualReviewChecklist": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "reviewGuidance": "Look for an active user-facing upload/submit action for invoice and receipt files.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "upload-invoice-photos",
+              "label": "Upload invoice photos",
+              "archetype": "file_upload",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "Users should upload photos or scans of invoices and receipts.",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Keep OCR/text extraction distinct from identifying structured invoice fields.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "extract-text-from-invoice-photos",
+              "label": "Extract text from invoice photos",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "Extract their text, identify invoice fields such as supplier, invoice date and total amount,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "identify-invoice-fields",
+              "label": "Identify invoice fields",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "Extract their text, identify invoice fields such as supplier, invoice date and total amount,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Detect invoice details such as vendor, date and total",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Must be a distinct capability from raw text extraction; do not let OCR alone count as field detection.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "extract-text-from-invoice-photos",
+              "label": "Extract text from invoice photos",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "Extract their text, identify invoice fields such as supplier, invoice date and total amount,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "identify-invoice-fields",
+              "label": "Identify invoice fields",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "Extract their text, identify invoice fields such as supplier, invoice date and total amount,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Check that categorization is independently represented, not merged into invoice detail detection.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "categorize-expenses",
+              "label": "Categorize expenses",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "categorize each expense,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "generate-monthly-expense-summaries",
+              "label": "Generate monthly expense summaries",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "prepare monthly expense summaries.",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "archetype": "search",
+          "reviewGuidance": "Look for user-facing document search/lookup, not merely data storage.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "search-documents",
+              "label": "Search documents",
+              "archetype": "search",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "let users search their documents,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Ordinary monthly aggregation/reporting is an application workflow, not generative AI unless AI is requested.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "categorize-expenses",
+              "label": "Categorize expenses",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "categorize each expense,",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "generate-monthly-expense-summaries",
+              "label": "Generate monthly expense summaries",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "prepare monthly expense summaries.",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        }
+      ],
+      "latencyMs": 1814,
+      "usage": {
+        "inputTokens": 1057,
+        "outputTokens": 288,
+        "totalTokens": 1345
+      },
+      "error": null
+    },
+    {
+      "id": "invoice-rephrase-2",
+      "label": "Expense management app",
+      "idea": "I need an expense management app that accepts scanned bills and receipts, reads their contents, captures key invoice details (vendor, date, amount), groups expenses into categories, lets people find past documents, and shows monthly spending summaries.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload scanned bills and receipts",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "accepts scanned bills and receipts"
+        },
+        {
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "evidence": "reads their contents"
+        },
+        {
+          "label": "Capture key invoice details",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "captures key invoice details (vendor, date, amount)"
+        },
+        {
+          "label": "Group expenses into categories",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "groups expenses into categories"
+        },
+        {
+          "label": "Search past documents",
+          "archetype": "search",
+          "priority": "must-have",
+          "evidence": "lets people find past documents"
+        },
+        {
+          "label": "Generate monthly spending summaries",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "shows monthly spending summaries"
+        },
+        {
+          "label": "Store documents persistently",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-scanned-bills-and-receipts",
+          "label": "Upload scanned bills and receipts",
+          "modelLabel": "Upload scanned bills and receipts",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "accepts scanned bills and receipts",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [
+            "file_upload_without_active_upload_request"
+          ],
+          "archetypeNeedsReview": true,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "extract-text-from-scanned-documents",
+          "label": "Extract text from scanned documents",
+          "modelLabel": "Extract text from scanned documents",
+          "labelSource": "model",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "reads their contents",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "capture-key-invoice-details",
+          "label": "Capture key invoice details",
+          "modelLabel": "Capture key invoice details",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "captures key invoice details (vendor, date, amount)",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "group-expenses-into-categories",
+          "label": "Group expenses into categories",
+          "modelLabel": "Group expenses into categories",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "groups expenses into categories",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "search-past-documents",
+          "label": "Search past documents",
+          "modelLabel": "Search past documents",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "lets people find past documents",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "generate-monthly-spending-summaries",
+          "label": "Generate monthly spending summaries",
+          "modelLabel": "Generate monthly spending summaries",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "shows monthly spending summaries",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "store-documents-persistently",
+          "label": "Store documents persistently",
+          "modelLabel": "Store documents persistently",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 7,
+        "exactQuoteTextMatches": 6,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 6,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 5,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 0,
+        "labelsReplacedFromEvidence": 0,
+        "archetypeReviewCount": 1,
+        "duplicateLabelCount": 0
+      },
+      "expectedCapabilities": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "reviewGuidance": "Look for an active user-facing upload/submit action for invoice and receipt files."
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Keep OCR/text extraction distinct from identifying structured invoice fields."
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Detect invoice details such as vendor, date and total",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Must be a distinct capability from raw text extraction; do not let OCR alone count as field detection."
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Check that categorization is independently represented, not merged into invoice detail detection."
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "archetype": "search",
+          "reviewGuidance": "Look for user-facing document search/lookup, not merely data storage."
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Ordinary monthly aggregation/reporting is an application workflow, not generative AI unless AI is requested."
+        }
+      ],
+      "manualReviewChecklist": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "reviewGuidance": "Look for an active user-facing upload/submit action for invoice and receipt files.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "upload-scanned-bills-and-receipts",
+              "label": "Upload scanned bills and receipts",
+              "archetype": "file_upload",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "accepts scanned bills and receipts",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": [
+                "file_upload_without_active_upload_request"
+              ]
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Keep OCR/text extraction distinct from identifying structured invoice fields.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "extract-text-from-scanned-documents",
+              "label": "Extract text from scanned documents",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "reads their contents",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Detect invoice details such as vendor, date and total",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Must be a distinct capability from raw text extraction; do not let OCR alone count as field detection.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "extract-text-from-scanned-documents",
+              "label": "Extract text from scanned documents",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "reads their contents",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Check that categorization is independently represented, not merged into invoice detail detection.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "capture-key-invoice-details",
+              "label": "Capture key invoice details",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "captures key invoice details (vendor, date, amount)",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "group-expenses-into-categories",
+              "label": "Group expenses into categories",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "groups expenses into categories",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "generate-monthly-spending-summaries",
+              "label": "Generate monthly spending summaries",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "shows monthly spending summaries",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "archetype": "search",
+          "reviewGuidance": "Look for user-facing document search/lookup, not merely data storage.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "search-past-documents",
+              "label": "Search past documents",
+              "archetype": "search",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "lets people find past documents",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Ordinary monthly aggregation/reporting is an application workflow, not generative AI unless AI is requested.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "capture-key-invoice-details",
+              "label": "Capture key invoice details",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "captures key invoice details (vendor, date, amount)",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "group-expenses-into-categories",
+              "label": "Group expenses into categories",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "groups expenses into categories",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "generate-monthly-spending-summaries",
+              "label": "Generate monthly spending summaries",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "shows monthly spending summaries",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        }
+      ],
+      "latencyMs": 1588,
+      "usage": {
+        "inputTokens": 1050,
+        "outputTokens": 266,
+        "totalTokens": 1316
+      },
+      "error": null
+    },
+    {
+      "id": "invoice-rephrase-3",
+      "label": "Receipt and invoice tracker",
+      "idea": "Build a receipt and invoice tracker: people submit scanned documents, the system OCRs the text and detects important invoice data, sorts expenses into categories, provides document lookup, and creates a monthly summary of spending.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload receipt and invoice documents",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "evidence": "people submit scanned documents"
+        },
+        {
+          "label": "Extract text and detect invoice data",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "evidence": "the system OCRs the text and detects important invoice data"
+        },
+        {
+          "label": "Sort expenses into categories",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "sorts expenses into categories"
+        },
+        {
+          "label": "Provide document lookup",
+          "archetype": "search",
+          "priority": "must-have",
+          "evidence": "provides document lookup"
+        },
+        {
+          "label": "Generate monthly summaries of spending",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "evidence": "creates a monthly summary of spending"
+        },
+        {
+          "label": "Store documents persistently",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "evidence": ""
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-receipt-and-invoice-documents",
+          "label": "Upload receipt and invoice documents",
+          "modelLabel": "Upload receipt and invoice documents",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "people submit scanned documents",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [
+            "file_upload_without_active_upload_request"
+          ],
+          "archetypeNeedsReview": true,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "extract-text-and-detect-invoice-data",
+          "label": "Extract text and detect invoice data",
+          "modelLabel": "Extract text and detect invoice data",
+          "labelSource": "model",
+          "archetype": "document_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "the system OCRs the text and detects important invoice data",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "sort-expenses-into-categories",
+          "label": "Sort expenses into categories",
+          "modelLabel": "Sort expenses into categories",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "sorts expenses into categories",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "provide-document-lookup",
+          "label": "Provide document lookup",
+          "modelLabel": "Provide document lookup",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "provides document lookup",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [
+            "search_without_explicit_search_intent"
+          ],
+          "archetypeNeedsReview": true,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "generate-monthly-summaries-of-spending",
+          "label": "Generate monthly summaries of spending",
+          "modelLabel": "Generate monthly summaries of spending",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "creates a monthly summary of spending",
+          "evidenceTextMatch": true,
+          "evidenceStatus": "quote-found-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": true,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "store-documents-persistently",
+          "label": "Store documents persistently",
+          "modelLabel": "Store documents persistently",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "",
+          "evidenceTextMatch": false,
+          "evidenceStatus": "no-quote-inferred",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeReviewFlags": [],
+          "archetypeNeedsReview": false,
+          "labelIsArchetypeCode": false,
+          "repairCandidateForManualReview": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "capabilityQuality": {
+        "count": 6,
+        "exactQuoteTextMatches": 5,
+        "inferredNoQuote": 1,
+        "unverifiableQuotes": 0,
+        "mustHave": 5,
+        "shouldHave": 1,
+        "niceToHave": 0,
+        "invalidPriority": 0,
+        "quotedNotMustHaveWithoutOptionalCue": 0,
+        "inferredMustHave": 0,
+        "repairCandidatesForManualReview": 3,
+        "automaticRepairEligible": 0,
+        "labelsEqualArchetypeCode": 0,
+        "labelsReplacedFromEvidence": 0,
+        "archetypeReviewCount": 2,
+        "duplicateLabelCount": 0
+      },
+      "expectedCapabilities": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "reviewGuidance": "Look for an active user-facing upload/submit action for invoice and receipt files."
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Keep OCR/text extraction distinct from identifying structured invoice fields."
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Detect invoice details such as vendor, date and total",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Must be a distinct capability from raw text extraction; do not let OCR alone count as field detection."
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Check that categorization is independently represented, not merged into invoice detail detection."
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "archetype": "search",
+          "reviewGuidance": "Look for user-facing document search/lookup, not merely data storage."
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Ordinary monthly aggregation/reporting is an application workflow, not generative AI unless AI is requested."
+        }
+      ],
+      "manualReviewChecklist": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "archetype": "file_upload",
+          "reviewGuidance": "Look for an active user-facing upload/submit action for invoice and receipt files.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "upload-receipt-and-invoice-documents",
+              "label": "Upload receipt and invoice documents",
+              "archetype": "file_upload",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "people submit scanned documents",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": [
+                "file_upload_without_active_upload_request"
+              ]
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract text from scanned documents",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Keep OCR/text extraction distinct from identifying structured invoice fields.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "extract-text-and-detect-invoice-data",
+              "label": "Extract text and detect invoice data",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "the system OCRs the text and detects important invoice data",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Detect invoice details such as vendor, date and total",
+          "archetype": "document_extraction",
+          "reviewGuidance": "Must be a distinct capability from raw text extraction; do not let OCR alone count as field detection.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "extract-text-and-detect-invoice-data",
+              "label": "Extract text and detect invoice data",
+              "archetype": "document_extraction",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "the system OCRs the text and detects important invoice data",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Check that categorization is independently represented, not merged into invoice detail detection.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "sort-expenses-into-categories",
+              "label": "Sort expenses into categories",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "sorts expenses into categories",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "generate-monthly-summaries-of-spending",
+              "label": "Generate monthly summaries of spending",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "creates a monthly summary of spending",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "archetype": "search",
+          "reviewGuidance": "Look for user-facing document search/lookup, not merely data storage.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "provide-document-lookup",
+              "label": "Provide document lookup",
+              "archetype": "search",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "provides document lookup",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": [
+                "search_without_explicit_search_intent"
+              ]
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "archetype": "application_workflow",
+          "reviewGuidance": "Ordinary monthly aggregation/reporting is an application workflow, not generative AI unless AI is requested.",
+          "status": "manual-review-required",
+          "possibleModelMatches": [
+            {
+              "id": "sort-expenses-into-categories",
+              "label": "Sort expenses into categories",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "sorts expenses into categories",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            },
+            {
+              "id": "generate-monthly-summaries-of-spending",
+              "label": "Generate monthly summaries of spending",
+              "archetype": "application_workflow",
+              "priority": "must-have",
+              "source": "explicit",
+              "evidence": "creates a monthly summary of spending",
+              "evidenceTextMatch": true,
+              "archetypeReviewFlags": []
+            }
+          ],
+          "note": "Possible matches are grouped by archetype only. A human must decide whether the capability label actually fulfils this requirement."
+        }
+      ],
+      "latencyMs": 1448,
+      "usage": {
+        "inputTokens": 1046,
+        "outputTokens": 233,
+        "totalTokens": 1279
+      },
+      "error": null
+    }
+  ]
+}

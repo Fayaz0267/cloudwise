@@ -1,0 +1,17 @@
+{
+  "modelId": "apac.amazon.nova-lite-v1:0",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "Reply with exactly: CloudWise Bedrock connection successful."
+        }
+      ]
+    }
+  ],
+  "inferenceConfig": {
+    "maxTokens": 64,
+    "temperature": 0.2
+  }
+}

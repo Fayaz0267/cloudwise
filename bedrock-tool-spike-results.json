@@ -1,0 +1,734 @@
+{
+  "generatedAt": "2026-12-06T04:56:02.785Z",
+  "summary": {
+    "modelId": "apac.amazon.nova-lite-v1:0",
+    "region": "ap-south-1",
+    "temperature": 0,
+    "maxTokens": 800,
+    "attempted": 8,
+    "apiSuccesses": 8,
+    "apiErrors": 0,
+    "toolCallRate": "8/8",
+    "validStructuredPayloadRate": "8/8",
+    "totalCapabilities": 58,
+    "averageCapabilitiesPerPrompt": 7.25,
+    "minimumCapabilitiesInPrompt": 3,
+    "maximumCapabilitiesInPrompt": 12,
+    "evidenceVerifiable": 2,
+    "evidenceUnverifiable": 56,
+    "evidenceMissing": 0,
+    "explicitClaimsWithoutVerifiableQuote": 21,
+    "inferredItemsWithVerifiableQuote": 0,
+    "nonKebabIds": 0,
+    "totalInputTokens": 4570,
+    "totalOutputTokens": 2658,
+    "averageLatencyMs": 2237,
+    "perPrompt": [
+      {
+        "id": "invoice-documents",
+        "stopReason": "tool_use",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 3,
+        "evidenceUnverifiable": 2,
+        "latencyMs": 1187,
+        "inputTokens": 567,
+        "outputTokens": 140,
+        "error": null
+      },
+      {
+        "id": "video-learning",
+        "stopReason": "tool_use",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 9,
+        "evidenceUnverifiable": 9,
+        "latencyMs": 2091,
+        "inputTokens": 576,
+        "outputTokens": 383,
+        "error": null
+      },
+      {
+        "id": "appointment-booking",
+        "stopReason": "tool_use",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 9,
+        "evidenceUnverifiable": 9,
+        "latencyMs": 2705,
+        "inputTokens": 569,
+        "outputTokens": 387,
+        "error": null
+      },
+      {
+        "id": "inventory-alerts",
+        "stopReason": "tool_use",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 7,
+        "evidenceUnverifiable": 7,
+        "latencyMs": 2396,
+        "inputTokens": 573,
+        "outputTokens": 327,
+        "error": null
+      },
+      {
+        "id": "recipe-directory",
+        "stopReason": "tool_use",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 10,
+        "evidenceUnverifiable": 9,
+        "latencyMs": 2668,
+        "inputTokens": 566,
+        "outputTokens": 461,
+        "error": null
+      },
+      {
+        "id": "team-task-manager",
+        "stopReason": "tool_use",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "evidenceUnverifiable": 4,
+        "latencyMs": 1674,
+        "inputTokens": 577,
+        "outputTokens": 194,
+        "error": null
+      },
+      {
+        "id": "knowledge-support-assistant",
+        "stopReason": "tool_use",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "evidenceUnverifiable": 4,
+        "latencyMs": 2190,
+        "inputTokens": 571,
+        "outputTokens": 191,
+        "error": null
+      },
+      {
+        "id": "collaborative-whiteboard",
+        "stopReason": "tool_use",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 12,
+        "evidenceUnverifiable": 12,
+        "latencyMs": 2983,
+        "inputTokens": 571,
+        "outputTokens": 575,
+        "error": null
+      }
+    ],
+    "note": "Evidence is checked as a case-insensitive exact substring after Unicode and whitespace normalization. A tool payload is counted valid when the expected tool was called and the required fields/enums in the supplied schema pass local checks."
+  },
+  "results": [
+    {
+      "id": "invoice-documents",
+      "idea": "Build a document platform where users upload scanned invoices and receipts, extract text, and generate monthly expense summaries.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "capabilityCount": 3,
+      "capabilities": [
+        {
+          "id": "1",
+          "label": "File Upload",
+          "archetype": "file_upload",
+          "source": "explicit",
+          "evidence": "Users upload scanned invoices and receipts."
+        },
+        {
+          "id": "2",
+          "label": "Document Extraction",
+          "archetype": "document_extraction",
+          "source": "inferred",
+          "evidence": "Extract text from scanned invoices and receipts."
+        },
+        {
+          "id": "3",
+          "label": "Monthly Expense Summaries",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "Generate monthly expense summaries."
+        }
+      ],
+      "evidenceVerifiable": 1,
+      "evidenceUnverifiable": 2,
+      "evidenceMissing": 0,
+      "explicitWithoutVerifiableQuote": 1,
+      "inferredDespiteVerifiableQuote": 0,
+      "nonKebabIds": 0,
+      "latencyMs": 1187,
+      "usage": {
+        "inputTokens": 567,
+        "outputTokens": 140,
+        "totalTokens": 707
+      },
+      "error": null
+    },
+    {
+      "id": "video-learning",
+      "idea": "Build a video learning platform where instructors upload lesson videos, students receive automatically generated captions, and videos are available in low, medium, and high resolutions.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "capabilityCount": 9,
+      "capabilities": [
+        {
+          "id": "1",
+          "label": "File Upload",
+          "archetype": "file_upload",
+          "source": "explicit",
+          "evidence": "Instructors upload lesson videos."
+        },
+        {
+          "id": "2",
+          "label": "Document Extraction",
+          "archetype": "document_extraction",
+          "source": "inferred",
+          "evidence": "Automatically generated captions from lesson videos."
+        },
+        {
+          "id": "3",
+          "label": "Media Transcode",
+          "archetype": "media_transcode",
+          "source": "inferred",
+          "evidence": "Videos available in low, medium, and high resolutions."
+        },
+        {
+          "id": "4",
+          "label": "Persistent Records",
+          "archetype": "persistent_records",
+          "source": "inferred",
+          "evidence": "Store lesson videos and captions."
+        },
+        {
+          "id": "5",
+          "label": "Search",
+          "archetype": "search",
+          "source": "inferred",
+          "evidence": "Students search for videos."
+        },
+        {
+          "id": "6",
+          "label": "Authentication",
+          "archetype": "authentication",
+          "source": "inferred",
+          "evidence": "User login for instructors and students."
+        },
+        {
+          "id": "7",
+          "label": "Notification",
+          "archetype": "notification",
+          "source": "inferred",
+          "evidence": "Notify students of new videos or updates."
+        },
+        {
+          "id": "8",
+          "label": "Realtime",
+          "archetype": "realtime",
+          "source": "inferred",
+          "evidence": "Realtime video streaming."
+        },
+        {
+          "id": "9",
+          "label": "Application Logic",
+          "archetype": "application_logic",
+          "source": "inferred",
+          "evidence": "Logic to manage video uploads, captions, and resolutions."
+        }
+      ],
+      "evidenceVerifiable": 0,
+      "evidenceUnverifiable": 9,
+      "evidenceMissing": 0,
+      "explicitWithoutVerifiableQuote": 1,
+      "inferredDespiteVerifiableQuote": 0,
+      "nonKebabIds": 0,
+      "latencyMs": 2091,
+      "usage": {
+        "inputTokens": 576,
+        "outputTokens": 383,
+        "totalTokens": 959
+      },
+      "error": null
+    },
+    {
+      "id": "appointment-booking",
+      "idea": "Build an appointment booking app where customers choose available time slots, book or reschedule appointments, and receive an email confirmation.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "capabilityCount": 9,
+      "capabilities": [
+        {
+          "id": "1",
+          "label": "Time Slot Selection",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "Customers choose available time slots."
+        },
+        {
+          "id": "2",
+          "label": "Appointment Booking",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "Customers book appointments."
+        },
+        {
+          "id": "3",
+          "label": "Appointment Rescheduling",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "Customers reschedule appointments."
+        },
+        {
+          "id": "4",
+          "label": "Email Confirmation",
+          "archetype": "notification",
+          "source": "explicit",
+          "evidence": "Customers receive an email confirmation."
+        },
+        {
+          "id": "5",
+          "label": "User Authentication",
+          "archetype": "authentication",
+          "source": "inferred",
+          "evidence": "The app requires user authentication to book and reschedule appointments."
+        },
+        {
+          "id": "6",
+          "label": "Persistent Records",
+          "archetype": "persistent_records",
+          "source": "inferred",
+          "evidence": "The app needs to store appointment records."
+        },
+        {
+          "id": "7",
+          "label": "Search",
+          "archetype": "search",
+          "source": "inferred",
+          "evidence": "The app needs to search for available time slots."
+        },
+        {
+          "id": "8",
+          "label": "Realtime Updates",
+          "archetype": "realtime",
+          "source": "inferred",
+          "evidence": "The app needs to provide realtime updates on available time slots."
+        },
+        {
+          "id": "9",
+          "label": "Email Sending",
+          "archetype": "notification",
+          "source": "inferred",
+          "evidence": "The app needs to send email confirmations."
+        }
+      ],
+      "evidenceVerifiable": 0,
+      "evidenceUnverifiable": 9,
+      "evidenceMissing": 0,
+      "explicitWithoutVerifiableQuote": 4,
+      "inferredDespiteVerifiableQuote": 0,
+      "nonKebabIds": 0,
+      "latencyMs": 2705,
+      "usage": {
+        "inputTokens": 569,
+        "outputTokens": 387,
+        "totalTokens": 956
+      },
+      "error": null
+    },
+    {
+      "id": "inventory-alerts",
+      "idea": "Build an inventory app where store staff add products, update stock quantities, and receive an email when an item falls below its reorder threshold.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "capabilityCount": 7,
+      "capabilities": [
+        {
+          "id": "1",
+          "label": "Product Addition",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "The app allows store staff to add products."
+        },
+        {
+          "id": "2",
+          "label": "Stock Quantity Update",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "The app allows store staff to update stock quantities."
+        },
+        {
+          "id": "3",
+          "label": "Email Notification",
+          "archetype": "notification",
+          "source": "explicit",
+          "evidence": "The app sends an email when an item falls below its reorder threshold."
+        },
+        {
+          "id": "4",
+          "label": "Reorder Threshold Management",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "The app manages reorder thresholds for items."
+        },
+        {
+          "id": "5",
+          "label": "Persistent Records",
+          "archetype": "persistent_records",
+          "source": "inferred",
+          "evidence": "The app needs to store product information and stock quantities persistently."
+        },
+        {
+          "id": "6",
+          "label": "Authentication",
+          "archetype": "authentication",
+          "source": "inferred",
+          "evidence": "The app likely requires authentication to ensure only authorized staff can add or update products."
+        },
+        {
+          "id": "7",
+          "label": "Search",
+          "archetype": "search",
+          "source": "inferred",
+          "evidence": "The app likely needs a search capability to find products quickly."
+        }
+      ],
+      "evidenceVerifiable": 0,
+      "evidenceUnverifiable": 7,
+      "evidenceMissing": 0,
+      "explicitWithoutVerifiableQuote": 4,
+      "inferredDespiteVerifiableQuote": 0,
+      "nonKebabIds": 0,
+      "latencyMs": 2396,
+      "usage": {
+        "inputTokens": 573,
+        "outputTokens": 327,
+        "totalTokens": 900
+      },
+      "error": null
+    },
+    {
+      "id": "recipe-directory",
+      "idea": "Build a recipe website where cooks publish recipes with ingredients and instructions, and visitors search recipes by ingredient.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "capabilityCount": 10,
+      "capabilities": [
+        {
+          "id": "1",
+          "label": "Recipe Publishing",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "Cooks publish recipes with ingredients and instructions."
+        },
+        {
+          "id": "2",
+          "label": "Recipe Search",
+          "archetype": "search",
+          "source": "explicit",
+          "evidence": "Visitors search recipes by ingredient."
+        },
+        {
+          "id": "3",
+          "label": "User Authentication",
+          "archetype": "authentication",
+          "source": "inferred",
+          "evidence": "Cooks need to be authenticated to publish recipes."
+        },
+        {
+          "id": "4",
+          "label": "Persistent Records",
+          "archetype": "persistent_records",
+          "source": "inferred",
+          "evidence": "Recipes need to be stored persistently."
+        },
+        {
+          "id": "5",
+          "label": "Media Transcode",
+          "archetype": "media_transcode",
+          "source": "inferred",
+          "evidence": "Recipes may include images or videos."
+        },
+        {
+          "id": "6",
+          "label": "Document Extraction",
+          "archetype": "document_extraction",
+          "source": "inferred",
+          "evidence": "Ingredients and instructions need to be extracted from the recipe documents."
+        },
+        {
+          "id": "7",
+          "label": "Realtime Updates",
+          "archetype": "realtime",
+          "source": "inferred",
+          "evidence": "Recipes need to be updated in realtime."
+        },
+        {
+          "id": "8",
+          "label": "Notification",
+          "archetype": "notification",
+          "source": "inferred",
+          "evidence": "Cooks may need to be notified about changes or comments on their recipes."
+        },
+        {
+          "id": "9",
+          "label": "Generative AI",
+          "archetype": "generative_ai",
+          "source": "inferred",
+          "evidence": "AI could be used to suggest recipes based on user's search history."
+        },
+        {
+          "id": "10",
+          "label": "Payments",
+          "archetype": "payments",
+          "source": "inferred",
+          "evidence": "There may be a need for a payment system for premium recipes or features."
+        }
+      ],
+      "evidenceVerifiable": 1,
+      "evidenceUnverifiable": 9,
+      "evidenceMissing": 0,
+      "explicitWithoutVerifiableQuote": 1,
+      "inferredDespiteVerifiableQuote": 0,
+      "nonKebabIds": 0,
+      "latencyMs": 2668,
+      "usage": {
+        "inputTokens": 566,
+        "outputTokens": 461,
+        "totalTokens": 1027
+      },
+      "error": null
+    },
+    {
+      "id": "team-task-manager",
+      "idea": "Build a task manager where team members create tasks, assign them to colleagues, set due dates, and receive a reminder one day before a task is due.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "capabilityCount": 4,
+      "capabilities": [
+        {
+          "id": "1",
+          "label": "Task Creation",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "The app allows team members to create tasks."
+        },
+        {
+          "id": "2",
+          "label": "Task Assignment",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "The app allows team members to assign tasks to colleagues."
+        },
+        {
+          "id": "3",
+          "label": "Due Date Setting",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "The app allows team members to set due dates for tasks."
+        },
+        {
+          "id": "4",
+          "label": "Reminder Notification",
+          "archetype": "notification",
+          "source": "explicit",
+          "evidence": "The app sends a reminder one day before a task is due."
+        }
+      ],
+      "evidenceVerifiable": 0,
+      "evidenceUnverifiable": 4,
+      "evidenceMissing": 0,
+      "explicitWithoutVerifiableQuote": 4,
+      "inferredDespiteVerifiableQuote": 0,
+      "nonKebabIds": 0,
+      "latencyMs": 1674,
+      "usage": {
+        "inputTokens": 577,
+        "outputTokens": 194,
+        "totalTokens": 771
+      },
+      "error": null
+    },
+    {
+      "id": "knowledge-support-assistant",
+      "idea": "Build a customer support assistant that uses a generative AI model to answer questions using uploaded help articles and lets users rate each answer.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "capabilityCount": 4,
+      "capabilities": [
+        {
+          "id": "1",
+          "label": "File Upload",
+          "archetype": "file_upload",
+          "source": "explicit",
+          "evidence": "The app allows users to upload help articles."
+        },
+        {
+          "id": "2",
+          "label": "Document Extraction",
+          "archetype": "document_extraction",
+          "source": "inferred",
+          "evidence": "The app needs to extract information from uploaded help articles."
+        },
+        {
+          "id": "3",
+          "label": "Generative AI",
+          "archetype": "generative_ai",
+          "source": "explicit",
+          "evidence": "The app uses a generative AI model to answer questions."
+        },
+        {
+          "id": "4",
+          "label": "Rating System",
+          "archetype": "persistent_records",
+          "source": "explicit",
+          "evidence": "The app allows users to rate each answer."
+        }
+      ],
+      "evidenceVerifiable": 0,
+      "evidenceUnverifiable": 4,
+      "evidenceMissing": 0,
+      "explicitWithoutVerifiableQuote": 3,
+      "inferredDespiteVerifiableQuote": 0,
+      "nonKebabIds": 0,
+      "latencyMs": 2190,
+      "usage": {
+        "inputTokens": 571,
+        "outputTokens": 191,
+        "totalTokens": 762
+      },
+      "error": null
+    },
+    {
+      "id": "collaborative-whiteboard",
+      "idea": "Build a shared whiteboard where multiple users draw together and see each other's changes instantly, and save each board for later.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "capabilityCount": 12,
+      "capabilities": [
+        {
+          "id": "1",
+          "label": "Real-time collaboration",
+          "archetype": "realtime",
+          "source": "explicit",
+          "evidence": "The app allows multiple users to draw together and see each other's changes instantly."
+        },
+        {
+          "id": "2",
+          "label": "Drawing functionality",
+          "archetype": "application_logic",
+          "source": "explicit",
+          "evidence": "The app allows users to draw on a shared whiteboard."
+        },
+        {
+          "id": "3",
+          "label": "Saving boards",
+          "archetype": "persistent_records",
+          "source": "explicit",
+          "evidence": "The app allows users to save each board for later."
+        },
+        {
+          "id": "4",
+          "label": "User authentication",
+          "archetype": "authentication",
+          "source": "inferred",
+          "evidence": "The app requires users to be logged in to draw and see changes."
+        },
+        {
+          "id": "5",
+          "label": "Notifications",
+          "archetype": "notification",
+          "source": "inferred",
+          "evidence": "The app might notify users when another user is drawing or making changes."
+        },
+        {
+          "id": "6",
+          "label": "Media transcode",
+          "archetype": "media_transcode",
+          "source": "inferred",
+          "evidence": "The app might need to transcode media (like drawings) for different devices."
+        },
+        {
+          "id": "7",
+          "label": "Search functionality",
+          "archetype": "search",
+          "source": "inferred",
+          "evidence": "The app might allow users to search for specific boards."
+        },
+        {
+          "id": "8",
+          "label": "File upload",
+          "archetype": "file_upload",
+          "source": "inferred",
+          "evidence": "The app might allow users to upload files (like images) to the whiteboard."
+        },
+        {
+          "id": "9",
+          "label": "Document extraction",
+          "archetype": "document_extraction",
+          "source": "inferred",
+          "evidence": "The app might extract data from uploaded files."
+        },
+        {
+          "id": "10",
+          "label": "Speech to text",
+          "archetype": "speech_to_text",
+          "source": "inferred",
+          "evidence": "The app might convert speech to text for annotations."
+        },
+        {
+          "id": "11",
+          "label": "Payments",
+          "archetype": "payments",
+          "source": "inferred",
+          "evidence": "The app might have a freemium model where users can pay for additional features."
+        },
+        {
+          "id": "12",
+          "label": "Other",
+          "archetype": "other",
+          "source": "inferred",
+          "evidence": "The app might have other features not explicitly mentioned."
+        }
+      ],
+      "evidenceVerifiable": 0,
+      "evidenceUnverifiable": 12,
+      "evidenceMissing": 0,
+      "explicitWithoutVerifiableQuote": 3,
+      "inferredDespiteVerifiableQuote": 0,
+      "nonKebabIds": 0,
+      "latencyMs": 2983,
+      "usage": {
+        "inputTokens": 571,
+        "outputTokens": 575,
+        "totalTokens": 1146
+      },
+      "error": null
+    }
+  ]
+}

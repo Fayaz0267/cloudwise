@@ -1,0 +1,50 @@
+{
+  "modelId": "apac.amazon.nova-lite-v1:0",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "App idea: Build a document platform where users upload scanned invoices and receipts, extract text, and generate monthly expense summaries. List the capabilities."
+        }
+      ]
+    }
+  ],
+  "inferenceConfig": { "maxTokens": 800, "temperature": 0 },
+  "toolConfig": {
+    "tools": [
+      {
+        "toolSpec": {
+          "name": "report_capabilities",
+          "description": "Report the capabilities extracted from the app idea.",
+          "inputSchema": {
+            "json": {
+              "type": "object",
+              "properties": {
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "string" },
+                      "label": { "type": "string" },
+                      "archetype": {
+                        "type": "string",
+                        "enum": ["file_upload", "document_extraction", "speech_to_text", "media_transcode", "persistent_records", "search", "authentication", "notification", "generative_ai", "realtime", "application_logic", "payments", "other"]
+                      },
+                      "source": { "type": "string", "enum": ["explicit", "inferred"] },
+                      "evidence": { "type": "string" }
+                    },
+                    "required": ["id", "label", "archetype", "source"]
+                  }
+                }
+              },
+              "required": ["capabilities"]
+            }
+          }
+        }
+      }
+    ],
+    "toolChoice": { "tool": { "name": "report_capabilities" } }
+  }
+}

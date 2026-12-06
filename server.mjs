@@ -23,12 +23,12 @@ try {
   console.warn('CloudWise API dependencies are not installed yet. Run: cd backend && npm install');
 }
 
-async function readRequestBody(req, maxBytes = 64 * 1024) {
+async function readRequestBody(req, maxBytes = 256 * 1024) {
   const chunks = [];
   let total = 0;
   for await (const chunk of req) {
     total += chunk.length;
-    if (total > maxBytes) throw new Error('Request body is too large. Maximum size is 64 KB.');
+    if (total > maxBytes) throw new Error('Request body is too large. Maximum size is 256 KB.');
     chunks.push(chunk);
   }
   return Buffer.concat(chunks).toString('utf8');

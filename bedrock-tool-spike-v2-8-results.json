@@ -1,0 +1,2472 @@
+{
+  "generatedAt": "2026-12-06T06:28:20.882Z",
+  "experiment": "tool-schema-v2.8-atomic-evidence-audit",
+  "productionCodeChanged": false,
+  "automaticRepairInvoked": false,
+  "prompts": [
+    {
+      "id": "video-learning",
+      "category": "general",
+      "idea": "Build a video learning platform where instructors upload lesson videos, students receive automatically generated captions, and videos are available in low, medium, and high resolutions."
+    },
+    {
+      "id": "appointment-booking",
+      "category": "general",
+      "idea": "Build an appointment booking app where customers choose available time slots, book or reschedule appointments, and receive an email confirmation."
+    },
+    {
+      "id": "inventory-alerts",
+      "category": "general",
+      "idea": "Build an inventory app where store staff add products, update stock quantities, and receive an email when an item falls below its reorder threshold."
+    },
+    {
+      "id": "recipe-directory",
+      "category": "general",
+      "idea": "Build a recipe website where cooks publish recipes with ingredients and instructions, and visitors search recipes by ingredient."
+    },
+    {
+      "id": "team-task-manager",
+      "category": "general",
+      "idea": "Build a task manager where team members create tasks, assign them to colleagues, set due dates, and receive a reminder one day before a task is due."
+    },
+    {
+      "id": "knowledge-support-assistant",
+      "category": "general",
+      "idea": "Build a customer support assistant that uses a generative AI model to answer questions using uploaded help articles and lets users rate each answer."
+    },
+    {
+      "id": "collaborative-whiteboard",
+      "category": "general",
+      "idea": "Build a shared whiteboard where multiple users draw together and see each other's changes instantly, and save each board for later."
+    },
+    {
+      "id": "invoice-original",
+      "category": "invoice",
+      "label": "Original CloudWise invoice prompt",
+      "idea": "Build a document management platform where users upload scanned invoices and receipts. The application should extract text, detect invoice details, categorize expenses, allow users to search documents, and generate monthly expense summaries."
+    },
+    {
+      "id": "invoice-rephrase-1",
+      "category": "invoice",
+      "label": "Expense document management",
+      "idea": "Create a system for managing expense documents. Users should upload photos or scans of invoices and receipts. Extract their text, identify invoice fields such as supplier, invoice date and total amount, categorize each expense, let users search their documents, and prepare monthly expense summaries."
+    },
+    {
+      "id": "invoice-rephrase-2",
+      "category": "invoice",
+      "label": "Expense management app",
+      "idea": "I need an expense management app that accepts scanned bills and receipts, reads their contents, captures key invoice details (vendor, date, amount), groups expenses into categories, lets people find past documents, and shows monthly spending summaries."
+    },
+    {
+      "id": "invoice-rephrase-3",
+      "category": "invoice",
+      "label": "Receipt and invoice tracker",
+      "idea": "Build a receipt and invoice tracker: people submit scanned documents, the system OCRs the text and detects important invoice data, sorts expenses into categories, provides document lookup, and creates a monthly summary of spending."
+    }
+  ],
+  "expectedInvoiceCapabilities": [
+    {
+      "id": "document-upload",
+      "label": "Upload scanned invoices and receipts",
+      "archetype": "file_upload",
+      "family": "file_ingestion"
+    },
+    {
+      "id": "text-extraction",
+      "label": "Extract raw text from scanned documents",
+      "archetype": "document_ocr",
+      "family": "document_ocr"
+    },
+    {
+      "id": "invoice-detail-detection",
+      "label": "Identify structured invoice fields",
+      "archetype": "document_field_extraction",
+      "family": "document_fields"
+    },
+    {
+      "id": "expense-categorization",
+      "label": "Categorize expenses",
+      "archetype": "application_workflow",
+      "family": "expense_categorization"
+    },
+    {
+      "id": "document-search",
+      "label": "Search or find documents",
+      "archetype": "search",
+      "family": "document_search"
+    },
+    {
+      "id": "monthly-expense-summaries",
+      "label": "Generate monthly expense summaries",
+      "archetype": "application_workflow",
+      "family": "monthly_reporting"
+    }
+  ],
+  "summary": {
+    "modelId": "apac.amazon.nova-lite-v1:0",
+    "region": "ap-south-1",
+    "temperature": 0,
+    "maxTokens": 1100,
+    "attempted": 11,
+    "generalPromptCount": 7,
+    "invoicePromptCount": 4,
+    "apiSuccesses": 11,
+    "apiErrors": 0,
+    "forcedToolCalls": 11,
+    "validStructuredPayloads": 11,
+    "modelSuppliedArchetype": false,
+    "totalCapabilities": 44,
+    "averageCapabilitiesPerPrompt": 4,
+    "evidence": {
+      "focusedExactQuotes": 42,
+      "focusedInflectionNormalizedQuotes": 0,
+      "focusedCoordinatedPhraseMatches": 0,
+      "inferredOrUnfocused": 2,
+      "exactQuoteButUnfocused": 2,
+      "semanticReviewRequired": 44
+    },
+    "localTaxonomy": {
+      "unclassified": 0,
+      "taxonomyReviewFlags": 2,
+      "modelCodeLabels": 0
+    },
+    "priorities": {
+      "mustHave": 42,
+      "shouldHave": 2,
+      "niceToHave": 0,
+      "invalid": 0
+    },
+    "generalReferenceTriage": {
+      "passed": 6,
+      "failed": 1,
+      "note": "Local taxonomy is derived from labels and focused evidence; reference matching remains a triage signal."
+    },
+    "invoiceRegression": {
+      "prompts": 4,
+      "totalExpectedChecks": 24,
+      "possibleDistinctMatches": 24,
+      "mergedOrBroadEvidence": 0,
+      "missingFromExtraction": 0,
+      "automaticRepairEligible": 0,
+      "note": "A focused candidate is not a semantic pass. Review label and evidence manually; no repair is invoked."
+    },
+    "totalInputTokens": 12908,
+    "totalOutputTokens": 1403,
+    "averageLatencyMs": 1723,
+    "perPrompt": [
+      {
+        "id": "video-learning",
+        "category": "general",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 3,
+        "focusedEvidence": 3,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": null,
+        "invoiceAmbiguous": null,
+        "invoiceMissing": null,
+        "latencyMs": 1407,
+        "inputTokens": 1171,
+        "outputTokens": 100,
+        "error": null
+      },
+      {
+        "id": "appointment-booking",
+        "category": "general",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 3,
+        "focusedEvidence": 3,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": null,
+        "invoiceAmbiguous": null,
+        "invoiceMissing": null,
+        "latencyMs": 1359,
+        "inputTokens": 1164,
+        "outputTokens": 90,
+        "error": null
+      },
+      {
+        "id": "inventory-alerts",
+        "category": "general",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 3,
+        "focusedEvidence": 3,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": null,
+        "invoiceAmbiguous": null,
+        "invoiceMissing": null,
+        "latencyMs": 1458,
+        "inputTokens": 1168,
+        "outputTokens": 101,
+        "error": null
+      },
+      {
+        "id": "recipe-directory",
+        "category": "general",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 2,
+        "focusedEvidence": 2,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": null,
+        "invoiceAmbiguous": null,
+        "invoiceMissing": null,
+        "latencyMs": 1088,
+        "inputTokens": 1161,
+        "outputTokens": 72,
+        "error": null
+      },
+      {
+        "id": "team-task-manager",
+        "category": "general",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 4,
+        "focusedEvidence": 4,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": null,
+        "invoiceAmbiguous": null,
+        "invoiceMissing": null,
+        "latencyMs": 1384,
+        "inputTokens": 1172,
+        "outputTokens": 128,
+        "error": null
+      },
+      {
+        "id": "knowledge-support-assistant",
+        "category": "general",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 2,
+        "focusedEvidence": 2,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 1,
+        "invoicePossibleMatches": null,
+        "invoiceAmbiguous": null,
+        "invoiceMissing": null,
+        "latencyMs": 2032,
+        "inputTokens": 1166,
+        "outputTokens": 99,
+        "error": null
+      },
+      {
+        "id": "collaborative-whiteboard",
+        "category": "general",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 3,
+        "focusedEvidence": 1,
+        "inferredOrUnfocused": 2,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": null,
+        "invoiceAmbiguous": null,
+        "invoiceMissing": null,
+        "latencyMs": 1636,
+        "inputTokens": 1166,
+        "outputTokens": 93,
+        "error": null
+      },
+      {
+        "id": "invoice-original",
+        "category": "invoice",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 6,
+        "focusedEvidence": 6,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": 6,
+        "invoiceAmbiguous": 0,
+        "invoiceMissing": 0,
+        "latencyMs": 1797,
+        "inputTokens": 1179,
+        "outputTokens": 166,
+        "error": null
+      },
+      {
+        "id": "invoice-rephrase-1",
+        "category": "invoice",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 6,
+        "focusedEvidence": 6,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": 6,
+        "invoiceAmbiguous": 0,
+        "invoiceMissing": 0,
+        "latencyMs": 1853,
+        "inputTokens": 1193,
+        "outputTokens": 191,
+        "error": null
+      },
+      {
+        "id": "invoice-rephrase-2",
+        "category": "invoice",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 6,
+        "focusedEvidence": 6,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": 6,
+        "invoiceAmbiguous": 0,
+        "invoiceMissing": 0,
+        "latencyMs": 3244,
+        "inputTokens": 1186,
+        "outputTokens": 184,
+        "error": null
+      },
+      {
+        "id": "invoice-rephrase-3",
+        "category": "invoice",
+        "toolCalled": true,
+        "validStructuredPayload": true,
+        "capabilityCount": 6,
+        "focusedEvidence": 6,
+        "inferredOrUnfocused": 0,
+        "unclassified": 0,
+        "excludedPassiveSourceCandidates": 0,
+        "invoicePossibleMatches": 6,
+        "invoiceAmbiguous": 0,
+        "invoiceMissing": 0,
+        "latencyMs": 1700,
+        "inputTokens": 1182,
+        "outputTokens": 179,
+        "error": null
+      }
+    ],
+    "productionCodeChanged": false,
+    "automaticRepairInvoked": false,
+    "automaticRepairEligible": 0,
+    "excludedPassiveSourceCandidates": 1
+  },
+  "results": [
+    {
+      "id": "video-learning",
+      "category": "general",
+      "label": null,
+      "idea": "Build a video learning platform where instructors upload lesson videos, students receive automatically generated captions, and videos are available in low, medium, and high resolutions.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload lesson videos",
+          "priority": "must-have",
+          "evidence": "instructors upload lesson videos"
+        },
+        {
+          "label": "Generate video captions",
+          "priority": "must-have",
+          "evidence": "students receive automatically generated captions"
+        },
+        {
+          "label": "Provide video resolutions",
+          "priority": "must-have",
+          "evidence": "videos are available in low, medium, and high resolutions"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-lesson-videos",
+          "label": "Upload lesson videos",
+          "modelLabel": "Upload lesson videos",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "instructors upload lesson videos",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "file_ingestion"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "generate-video-captions",
+          "label": "Generate video captions",
+          "modelLabel": "Generate video captions",
+          "labelSource": "model",
+          "archetype": "speech_to_text",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "students receive automatically generated captions",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "media_caption"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "provide-video-resolutions",
+          "label": "Provide video resolutions",
+          "modelLabel": "Provide video resolutions",
+          "labelSource": "model",
+          "archetype": "media_transcode",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "videos are available in low, medium, and high resolutions",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "media_transcode"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 3,
+        "explicitFocused": 3,
+        "focusedExactQuotes": 3,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 3,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 1407,
+      "usage": {
+        "inputTokens": 1171,
+        "outputTokens": 100,
+        "totalTokens": 1271
+      },
+      "error": null,
+      "reference": {
+        "id": "video-learning",
+        "expectedArchetypes": [
+          "file_upload",
+          "speech_to_text",
+          "media_transcode"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedArchetypes": [
+          "file_upload",
+          "speech_to_text",
+          "media_transcode"
+        ],
+        "matchedArchetypes": [
+          "file_upload",
+          "speech_to_text",
+          "media_transcode"
+        ],
+        "missingArchetypes": [],
+        "valid": true
+      }
+    },
+    {
+      "id": "appointment-booking",
+      "category": "general",
+      "label": null,
+      "idea": "Build an appointment booking app where customers choose available time slots, book or reschedule appointments, and receive an email confirmation.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Book appointments",
+          "priority": "must-have",
+          "evidence": "book or reschedule appointments"
+        },
+        {
+          "label": "Reschedule appointments",
+          "priority": "must-have",
+          "evidence": "book or reschedule appointments"
+        },
+        {
+          "label": "Receive email confirmation",
+          "priority": "must-have",
+          "evidence": "receive an email confirmation"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "book-appointments",
+          "label": "Book appointments",
+          "modelLabel": "Book appointments",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "book or reschedule appointments",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "appointment_workflow"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "reschedule-appointments",
+          "label": "Reschedule appointments",
+          "modelLabel": "Reschedule appointments",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "book or reschedule appointments",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "appointment_workflow"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "receive-email-confirmation",
+          "label": "Receive email confirmation",
+          "modelLabel": "Receive email confirmation",
+          "labelSource": "model",
+          "archetype": "notification",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "receive an email confirmation",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "notification"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 3,
+        "explicitFocused": 3,
+        "focusedExactQuotes": 3,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 3,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 1359,
+      "usage": {
+        "inputTokens": 1164,
+        "outputTokens": 90,
+        "totalTokens": 1254
+      },
+      "error": null,
+      "reference": {
+        "id": "appointment-booking",
+        "expectedArchetypes": [
+          "application_workflow",
+          "notification"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "matchedArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "missingArchetypes": [],
+        "valid": true
+      }
+    },
+    {
+      "id": "inventory-alerts",
+      "category": "general",
+      "label": null,
+      "idea": "Build an inventory app where store staff add products, update stock quantities, and receive an email when an item falls below its reorder threshold.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Add products",
+          "priority": "must-have",
+          "evidence": "store staff add products"
+        },
+        {
+          "label": "Update stock quantities",
+          "priority": "must-have",
+          "evidence": "update stock quantities"
+        },
+        {
+          "label": "Receive email when item falls below reorder threshold",
+          "priority": "must-have",
+          "evidence": "receive an email when an item falls below its reorder threshold"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "add-products",
+          "label": "Add products",
+          "modelLabel": "Add products",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "store staff add products",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "inventory_workflow"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "update-stock-quantities",
+          "label": "Update stock quantities",
+          "modelLabel": "Update stock quantities",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "update stock quantities",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "inventory_workflow"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "receive-email-when-item-falls-below-reorder-threshold",
+          "label": "Receive email when item falls below reorder threshold",
+          "modelLabel": "Receive email when item falls below reorder threshold",
+          "labelSource": "model",
+          "archetype": "notification",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "receive an email when an item falls below its reorder threshold",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "notification"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 3,
+        "explicitFocused": 3,
+        "focusedExactQuotes": 3,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 3,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 1458,
+      "usage": {
+        "inputTokens": 1168,
+        "outputTokens": 101,
+        "totalTokens": 1269
+      },
+      "error": null,
+      "reference": {
+        "id": "inventory-alerts",
+        "expectedArchetypes": [
+          "application_workflow",
+          "notification"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "matchedArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "missingArchetypes": [],
+        "valid": true
+      }
+    },
+    {
+      "id": "recipe-directory",
+      "category": "general",
+      "label": null,
+      "idea": "Build a recipe website where cooks publish recipes with ingredients and instructions, and visitors search recipes by ingredient.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "publish recipes",
+          "priority": "must-have",
+          "evidence": "cooks publish recipes with ingredients and instructions"
+        },
+        {
+          "label": "search recipes by ingredient",
+          "priority": "must-have",
+          "evidence": "visitors search recipes by ingredient"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "publish-recipes",
+          "label": "publish recipes",
+          "modelLabel": "publish recipes",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "cooks publish recipes with ingredients and instructions",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "application_workflow"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "search-recipes-by-ingredient",
+          "label": "search recipes by ingredient",
+          "modelLabel": "search recipes by ingredient",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "visitors search recipes by ingredient",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_search"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 2,
+        "explicitFocused": 2,
+        "focusedExactQuotes": 2,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 2,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 1088,
+      "usage": {
+        "inputTokens": 1161,
+        "outputTokens": 72,
+        "totalTokens": 1233
+      },
+      "error": null,
+      "reference": {
+        "id": "recipe-directory",
+        "expectedArchetypes": [
+          "application_workflow",
+          "search"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedArchetypes": [
+          "application_workflow",
+          "search"
+        ],
+        "matchedArchetypes": [
+          "application_workflow",
+          "search"
+        ],
+        "missingArchetypes": [],
+        "valid": true
+      }
+    },
+    {
+      "id": "team-task-manager",
+      "category": "general",
+      "label": null,
+      "idea": "Build a task manager where team members create tasks, assign them to colleagues, set due dates, and receive a reminder one day before a task is due.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Create tasks",
+          "priority": "must-have",
+          "evidence": "team members create tasks"
+        },
+        {
+          "label": "Assign tasks to colleagues",
+          "priority": "must-have",
+          "evidence": "assign them to colleagues"
+        },
+        {
+          "label": "Set due dates for tasks",
+          "priority": "must-have",
+          "evidence": "set due dates"
+        },
+        {
+          "label": "Receive reminder one day before task due date",
+          "priority": "must-have",
+          "evidence": "receive a reminder one day before a task is due"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "create-tasks",
+          "label": "Create tasks",
+          "modelLabel": "Create tasks",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "team members create tasks",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "task_workflow"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "assign-tasks-to-colleagues",
+          "label": "Assign tasks to colleagues",
+          "modelLabel": "Assign tasks to colleagues",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "assign them to colleagues",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "task_workflow"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "set-due-dates-for-tasks",
+          "label": "Set due dates for tasks",
+          "modelLabel": "Set due dates for tasks",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "set due dates",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "task_workflow"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "receive-reminder-one-day-before-task-due-date",
+          "label": "Receive reminder one day before task due date",
+          "modelLabel": "Receive reminder one day before task due date",
+          "labelSource": "model",
+          "archetype": "notification",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "receive a reminder one day before a task is due",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "notification"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 4,
+        "explicitFocused": 4,
+        "focusedExactQuotes": 4,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 4,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 1384,
+      "usage": {
+        "inputTokens": 1172,
+        "outputTokens": 128,
+        "totalTokens": 1300
+      },
+      "error": null,
+      "reference": {
+        "id": "team-task-manager",
+        "expectedArchetypes": [
+          "application_workflow",
+          "notification"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "matchedArchetypes": [
+          "application_workflow",
+          "notification"
+        ],
+        "missingArchetypes": [],
+        "valid": true
+      }
+    },
+    {
+      "id": "knowledge-support-assistant",
+      "category": "general",
+      "label": null,
+      "idea": "Build a customer support assistant that uses a generative AI model to answer questions using uploaded help articles and lets users rate each answer.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Use generative AI model to answer questions",
+          "priority": "must-have",
+          "evidence": "uses a generative AI model to answer questions"
+        },
+        {
+          "label": "Upload help articles",
+          "priority": "must-have",
+          "evidence": "uploaded help articles"
+        },
+        {
+          "label": "Rate each answer",
+          "priority": "must-have",
+          "evidence": "lets users rate each answer"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "use-generative-ai-model-to-answer-questions",
+          "label": "Use generative AI model to answer questions",
+          "modelLabel": "Use generative AI model to answer questions",
+          "labelSource": "model",
+          "archetype": "generative_ai",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "uses a generative AI model to answer questions",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "generative_ai"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "rate-each-answer",
+          "label": "Rate each answer",
+          "modelLabel": "Rate each answer",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "lets users rate each answer",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "rating"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [
+        {
+          "label": "Upload help articles",
+          "evidence": "uploaded help articles",
+          "reason": "passive_source_material_not_a_requested_user_action"
+        }
+      ],
+      "capabilityQuality": {
+        "count": 2,
+        "explicitFocused": 2,
+        "focusedExactQuotes": 2,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 2,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 2032,
+      "usage": {
+        "inputTokens": 1166,
+        "outputTokens": 99,
+        "totalTokens": 1265
+      },
+      "error": null,
+      "reference": {
+        "id": "knowledge-support-assistant",
+        "expectedArchetypes": [
+          "generative_ai",
+          "application_workflow"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedArchetypes": [
+          "generative_ai",
+          "application_workflow"
+        ],
+        "matchedArchetypes": [
+          "generative_ai",
+          "application_workflow"
+        ],
+        "missingArchetypes": [],
+        "valid": true
+      }
+    },
+    {
+      "id": "collaborative-whiteboard",
+      "category": "general",
+      "label": null,
+      "idea": "Build a shared whiteboard where multiple users draw together and see each other's changes instantly, and save each board for later.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Drawing workflow",
+          "priority": "must-have",
+          "evidence": "draw together"
+        },
+        {
+          "label": "Realtime synchronization",
+          "priority": "must-have",
+          "evidence": "see each other's changes instantly"
+        },
+        {
+          "label": "Save board for later",
+          "priority": "must-have",
+          "evidence": "save each board for later"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "drawing-workflow",
+          "label": "Drawing workflow",
+          "modelLabel": "Drawing workflow",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "draw together",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": false,
+          "evidenceActionFamilies": [
+            "drawing"
+          ],
+          "evidenceStatus": "quote-does-not-anchor-one-outcome",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [
+            "quote_does_not_anchor_one_outcome"
+          ],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "realtime-synchronization",
+          "label": "Realtime synchronization",
+          "modelLabel": "Realtime synchronization",
+          "labelSource": "model",
+          "archetype": "realtime",
+          "priority": "should-have",
+          "source": "inferred",
+          "evidence": "see each other's changes instantly",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": false,
+          "evidenceActionFamilies": [
+            "realtime_collaboration"
+          ],
+          "evidenceStatus": "quote-does-not-anchor-one-outcome",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [
+            "quote_does_not_anchor_one_outcome"
+          ],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "save-board-for-later",
+          "label": "Save board for later",
+          "modelLabel": "Save board for later",
+          "labelSource": "model",
+          "archetype": "persistent_records",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "save each board for later",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "persistent_storage"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 3,
+        "explicitFocused": 1,
+        "focusedExactQuotes": 1,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 2,
+        "exactQuoteButUnfocused": 2,
+        "mustHave": 1,
+        "shouldHave": 2,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 2
+      },
+      "latencyMs": 1636,
+      "usage": {
+        "inputTokens": 1166,
+        "outputTokens": 93,
+        "totalTokens": 1259
+      },
+      "error": null,
+      "reference": {
+        "id": "collaborative-whiteboard",
+        "expectedArchetypes": [
+          "realtime",
+          "persistent_records"
+        ]
+      },
+      "referenceAssessment": {
+        "expectedArchetypes": [
+          "realtime",
+          "persistent_records"
+        ],
+        "matchedArchetypes": [
+          "persistent_records"
+        ],
+        "missingArchetypes": [
+          "realtime"
+        ],
+        "valid": false
+      }
+    },
+    {
+      "id": "invoice-original",
+      "category": "invoice",
+      "label": "Original CloudWise invoice prompt",
+      "idea": "Build a document management platform where users upload scanned invoices and receipts. The application should extract text, detect invoice details, categorize expenses, allow users to search documents, and generate monthly expense summaries.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "upload scanned invoices and receipts",
+          "priority": "must-have",
+          "evidence": "upload scanned invoices and receipts"
+        },
+        {
+          "label": "extract text from documents",
+          "priority": "must-have",
+          "evidence": "extract text"
+        },
+        {
+          "label": "detect invoice details",
+          "priority": "must-have",
+          "evidence": "detect invoice details"
+        },
+        {
+          "label": "categorize expenses",
+          "priority": "must-have",
+          "evidence": "categorize expenses"
+        },
+        {
+          "label": "search documents",
+          "priority": "must-have",
+          "evidence": "search documents"
+        },
+        {
+          "label": "generate monthly expense summaries",
+          "priority": "must-have",
+          "evidence": "generate monthly expense summaries"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-scanned-invoices-and-receipts",
+          "label": "upload scanned invoices and receipts",
+          "modelLabel": "upload scanned invoices and receipts",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "upload scanned invoices and receipts",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "file_ingestion"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "extract-text-from-documents",
+          "label": "extract text from documents",
+          "modelLabel": "extract text from documents",
+          "labelSource": "model",
+          "archetype": "document_ocr",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "extract text",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_ocr"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "detect-invoice-details",
+          "label": "detect invoice details",
+          "modelLabel": "detect invoice details",
+          "labelSource": "model",
+          "archetype": "document_field_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "detect invoice details",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_fields"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "categorize-expenses",
+          "label": "categorize expenses",
+          "modelLabel": "categorize expenses",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "categorize expenses",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "expense_categorization"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "search-documents",
+          "label": "search documents",
+          "modelLabel": "search documents",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "search documents",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_search"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "generate-monthly-expense-summaries",
+          "label": "generate monthly expense summaries",
+          "modelLabel": "generate monthly expense summaries",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "generate monthly expense summaries",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "monthly_reporting"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 6,
+        "explicitFocused": 6,
+        "focusedExactQuotes": 6,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 6,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 1797,
+      "usage": {
+        "inputTokens": 1179,
+        "outputTokens": 166,
+        "totalTokens": 1345
+      },
+      "error": null,
+      "invoiceRequirementAudit": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "family": "file_ingestion",
+          "archetype": "file_upload",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "upload-scanned-invoices-and-receipts"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract raw text from scanned documents",
+          "family": "document_ocr",
+          "archetype": "document_ocr",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "extract-text-from-documents"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Identify structured invoice fields",
+          "family": "document_fields",
+          "archetype": "document_field_extraction",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "detect-invoice-details"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "family": "expense_categorization",
+          "archetype": "application_workflow",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "categorize-expenses"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "family": "document_search",
+          "archetype": "search",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "search-documents"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "family": "monthly_reporting",
+          "archetype": "application_workflow",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "generate-monthly-expense-summaries"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        }
+      ]
+    },
+    {
+      "id": "invoice-rephrase-1",
+      "category": "invoice",
+      "label": "Expense document management",
+      "idea": "Create a system for managing expense documents. Users should upload photos or scans of invoices and receipts. Extract their text, identify invoice fields such as supplier, invoice date and total amount, categorize each expense, let users search their documents, and prepare monthly expense summaries.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "Upload expense documents",
+          "priority": "must-have",
+          "evidence": "Users should upload photos or scans of invoices and receipts."
+        },
+        {
+          "label": "Extract text from expense documents",
+          "priority": "must-have",
+          "evidence": "Extract their text,"
+        },
+        {
+          "label": "Identify invoice fields",
+          "priority": "must-have",
+          "evidence": "identify invoice fields such as supplier, invoice date and total amount,"
+        },
+        {
+          "label": "Categorize expenses",
+          "priority": "must-have",
+          "evidence": "categorize each expense,"
+        },
+        {
+          "label": "Search expense documents",
+          "priority": "must-have",
+          "evidence": "let users search their documents,"
+        },
+        {
+          "label": "Prepare monthly expense summaries",
+          "priority": "must-have",
+          "evidence": "prepare monthly expense summaries."
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "upload-expense-documents",
+          "label": "Upload expense documents",
+          "modelLabel": "Upload expense documents",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "Users should upload photos or scans of invoices and receipts.",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "file_ingestion"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "extract-text-from-expense-documents",
+          "label": "Extract text from expense documents",
+          "modelLabel": "Extract text from expense documents",
+          "labelSource": "model",
+          "archetype": "document_ocr",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "Extract their text,",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_ocr"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "identify-invoice-fields",
+          "label": "Identify invoice fields",
+          "modelLabel": "Identify invoice fields",
+          "labelSource": "model",
+          "archetype": "document_field_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "identify invoice fields such as supplier, invoice date and total amount,",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_fields"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "categorize-expenses",
+          "label": "Categorize expenses",
+          "modelLabel": "Categorize expenses",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "categorize each expense,",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "expense_categorization"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "search-expense-documents",
+          "label": "Search expense documents",
+          "modelLabel": "Search expense documents",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "let users search their documents,",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_search"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "prepare-monthly-expense-summaries",
+          "label": "Prepare monthly expense summaries",
+          "modelLabel": "Prepare monthly expense summaries",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "prepare monthly expense summaries.",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "monthly_reporting"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 6,
+        "explicitFocused": 6,
+        "focusedExactQuotes": 6,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 6,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 1853,
+      "usage": {
+        "inputTokens": 1193,
+        "outputTokens": 191,
+        "totalTokens": 1384
+      },
+      "error": null,
+      "invoiceRequirementAudit": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "family": "file_ingestion",
+          "archetype": "file_upload",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "upload-expense-documents"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract raw text from scanned documents",
+          "family": "document_ocr",
+          "archetype": "document_ocr",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "extract-text-from-expense-documents"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Identify structured invoice fields",
+          "family": "document_fields",
+          "archetype": "document_field_extraction",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "identify-invoice-fields"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "family": "expense_categorization",
+          "archetype": "application_workflow",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "categorize-expenses"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "family": "document_search",
+          "archetype": "search",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "search-expense-documents"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "family": "monthly_reporting",
+          "archetype": "application_workflow",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "prepare-monthly-expense-summaries"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        }
+      ]
+    },
+    {
+      "id": "invoice-rephrase-2",
+      "category": "invoice",
+      "label": "Expense management app",
+      "idea": "I need an expense management app that accepts scanned bills and receipts, reads their contents, captures key invoice details (vendor, date, amount), groups expenses into categories, lets people find past documents, and shows monthly spending summaries.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "accept scanned bills and receipts",
+          "priority": "must-have",
+          "evidence": "accepts scanned bills and receipts"
+        },
+        {
+          "label": "read contents of scanned documents",
+          "priority": "must-have",
+          "evidence": "reads their contents"
+        },
+        {
+          "label": "capture key invoice details",
+          "priority": "must-have",
+          "evidence": "captures key invoice details (vendor, date, amount)"
+        },
+        {
+          "label": "group expenses into categories",
+          "priority": "must-have",
+          "evidence": "groups expenses into categories"
+        },
+        {
+          "label": "find past documents",
+          "priority": "must-have",
+          "evidence": "lets people find past documents"
+        },
+        {
+          "label": "show monthly spending summaries",
+          "priority": "must-have",
+          "evidence": "shows monthly spending summaries"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "accept-scanned-bills-and-receipts",
+          "label": "accept scanned bills and receipts",
+          "modelLabel": "accept scanned bills and receipts",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "accepts scanned bills and receipts",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "file_ingestion"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "read-contents-of-scanned-documents",
+          "label": "read contents of scanned documents",
+          "modelLabel": "read contents of scanned documents",
+          "labelSource": "model",
+          "archetype": "document_ocr",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "reads their contents",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_ocr"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "capture-key-invoice-details",
+          "label": "capture key invoice details",
+          "modelLabel": "capture key invoice details",
+          "labelSource": "model",
+          "archetype": "document_field_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "captures key invoice details (vendor, date, amount)",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_fields"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "group-expenses-into-categories",
+          "label": "group expenses into categories",
+          "modelLabel": "group expenses into categories",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "groups expenses into categories",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "expense_categorization"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "find-past-documents",
+          "label": "find past documents",
+          "modelLabel": "find past documents",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "lets people find past documents",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_search"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "show-monthly-spending-summaries",
+          "label": "show monthly spending summaries",
+          "modelLabel": "show monthly spending summaries",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "shows monthly spending summaries",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "monthly_reporting"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 6,
+        "explicitFocused": 6,
+        "focusedExactQuotes": 6,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 6,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 3244,
+      "usage": {
+        "inputTokens": 1186,
+        "outputTokens": 184,
+        "totalTokens": 1370
+      },
+      "error": null,
+      "invoiceRequirementAudit": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "family": "file_ingestion",
+          "archetype": "file_upload",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "accept-scanned-bills-and-receipts"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract raw text from scanned documents",
+          "family": "document_ocr",
+          "archetype": "document_ocr",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "read-contents-of-scanned-documents"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Identify structured invoice fields",
+          "family": "document_fields",
+          "archetype": "document_field_extraction",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "capture-key-invoice-details"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "family": "expense_categorization",
+          "archetype": "application_workflow",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "group-expenses-into-categories"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "family": "document_search",
+          "archetype": "search",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "find-past-documents"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "family": "monthly_reporting",
+          "archetype": "application_workflow",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "show-monthly-spending-summaries"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        }
+      ]
+    },
+    {
+      "id": "invoice-rephrase-3",
+      "category": "invoice",
+      "label": "Receipt and invoice tracker",
+      "idea": "Build a receipt and invoice tracker: people submit scanned documents, the system OCRs the text and detects important invoice data, sorts expenses into categories, provides document lookup, and creates a monthly summary of spending.",
+      "stopReason": "tool_use",
+      "toolCalled": true,
+      "toolName": "report_capabilities",
+      "validStructuredPayload": true,
+      "validationErrors": [],
+      "rawModelCapabilities": [
+        {
+          "label": "submit scanned documents",
+          "priority": "must-have",
+          "evidence": "people submit scanned documents"
+        },
+        {
+          "label": "OCR text from scanned documents",
+          "priority": "must-have",
+          "evidence": "the system OCRs the text"
+        },
+        {
+          "label": "detect important invoice data",
+          "priority": "must-have",
+          "evidence": "detects important invoice data"
+        },
+        {
+          "label": "sort expenses into categories",
+          "priority": "must-have",
+          "evidence": "sorts expenses into categories"
+        },
+        {
+          "label": "document lookup",
+          "priority": "must-have",
+          "evidence": "provides document lookup"
+        },
+        {
+          "label": "create monthly summary of spending",
+          "priority": "must-have",
+          "evidence": "creates a monthly summary of spending"
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "submit-scanned-documents",
+          "label": "submit scanned documents",
+          "modelLabel": "submit scanned documents",
+          "labelSource": "model",
+          "archetype": "file_upload",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "people submit scanned documents",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "file_ingestion"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "ocr-text-from-scanned-documents",
+          "label": "OCR text from scanned documents",
+          "modelLabel": "OCR text from scanned documents",
+          "labelSource": "model",
+          "archetype": "document_ocr",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "the system OCRs the text",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_ocr"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "detect-important-invoice-data",
+          "label": "detect important invoice data",
+          "modelLabel": "detect important invoice data",
+          "labelSource": "model",
+          "archetype": "document_field_extraction",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "detects important invoice data",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_fields"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "sort-expenses-into-categories",
+          "label": "sort expenses into categories",
+          "modelLabel": "sort expenses into categories",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "sorts expenses into categories",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "expense_categorization"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "document-lookup",
+          "label": "document lookup",
+          "modelLabel": "document lookup",
+          "labelSource": "model",
+          "archetype": "search",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "provides document lookup",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "document_search"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "create-monthly-summary-of-spending",
+          "label": "create monthly summary of spending",
+          "modelLabel": "create monthly summary of spending",
+          "labelSource": "model",
+          "archetype": "application_workflow",
+          "priority": "must-have",
+          "source": "explicit",
+          "evidence": "creates a monthly summary of spending",
+          "evidenceTextMatch": true,
+          "evidenceMatchMode": "exact",
+          "evidenceSpecific": true,
+          "evidenceActionFamilies": [
+            "monthly_reporting"
+          ],
+          "evidenceStatus": "quote-focused-needs-semantic-review",
+          "semanticEvidenceReviewRequired": true,
+          "priorityNeedsReview": false,
+          "archetypeNeedsReview": false,
+          "reviewFlags": [],
+          "labelIsArchetypeCode": false,
+          "automaticRepairEligible": false
+        }
+      ],
+      "excludedCandidates": [],
+      "capabilityQuality": {
+        "count": 6,
+        "explicitFocused": 6,
+        "focusedExactQuotes": 6,
+        "focusedNormalizedQuotes": 0,
+        "focusedCoordinatedQuotes": 0,
+        "inferredOrUnfocused": 0,
+        "exactQuoteButUnfocused": 0,
+        "mustHave": 6,
+        "shouldHave": 0,
+        "niceToHave": 0,
+        "invalidArchetype": 0,
+        "invalidPriority": 0,
+        "codeLabels": 0,
+        "reviewFlags": 0
+      },
+      "latencyMs": 1700,
+      "usage": {
+        "inputTokens": 1182,
+        "outputTokens": 179,
+        "totalTokens": 1361
+      },
+      "error": null,
+      "invoiceRequirementAudit": [
+        {
+          "id": "document-upload",
+          "label": "Upload scanned invoices and receipts",
+          "family": "file_ingestion",
+          "archetype": "file_upload",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "submit-scanned-documents"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "text-extraction",
+          "label": "Extract raw text from scanned documents",
+          "family": "document_ocr",
+          "archetype": "document_ocr",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "ocr-text-from-scanned-documents"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "invoice-detail-detection",
+          "label": "Identify structured invoice fields",
+          "family": "document_fields",
+          "archetype": "document_field_extraction",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "detect-important-invoice-data"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "expense-categorization",
+          "label": "Categorize expenses",
+          "family": "expense_categorization",
+          "archetype": "application_workflow",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "sort-expenses-into-categories"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "document-search",
+          "label": "Search or find documents",
+          "family": "document_search",
+          "archetype": "search",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "document-lookup"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        },
+        {
+          "id": "monthly-expense-summaries",
+          "label": "Generate monthly expense summaries",
+          "family": "monthly_reporting",
+          "archetype": "application_workflow",
+          "status": "possible-distinct-match-needs-human-review",
+          "candidateIds": [
+            "create-monthly-summary-of-spending"
+          ],
+          "ambiguousCandidateIds": [],
+          "automaticRepairEligible": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "modelId": "apac.amazon.nova-lite-v1:0",
+  "system": [
+    {
+      "text": "Extract every distinct user-visible capability the app idea explicitly asks for, once each, in left-to-right order. Keep genuinely different actions separate (for example, uploading a document, extracting its text, identifying its fields, categorizing it, searching it, and reporting on it). Do not split one outcome into artificial steps or duplicate capabilities. In particular, different values, levels, formats, resolutions, or quality tiers of the same output are one capability; keep the full set of values in one label and one evidence quote (for example, low, medium, and high video resolutions are one video-resolution outcome, not three). When separate verbs share an object (for example, book or reschedule appointments), represent each distinct action, and the shortest exact quote may include the shared-object clause; the same quote may support separate action-specific labels. Preserve important explicit qualifiers in the capability they describe. If the idea says a generative AI model answers questions, the answer capability label and evidence must retain that generative-AI detail; do not omit it or invent a separate generic AI feature. A passive description such as uploaded help articles does not by itself request a user-facing upload capability. Extract upload only when the idea asks someone to upload, submit, accept, attach, or select files. For each capability return a concise natural-language label, priority, and the shortest exact contiguous evidence quote. Use must-have for directly requested outcomes, should-have only for necessary supporting inferences, and nice-to-have only when explicitly optional. Do not paraphrase or join distant evidence. If inferred, use empty evidence and should-have. Do not output a checklist of possible feature types or invent authentication, payment, notification, AI, realtime, search, upload, or storage features. Keep OCR separate from structured field detection, and expense categorization separate from monthly reporting. Return an empty array if no capability is stated. For collaborative whiteboards, drawing together and seeing other users' changes instantly are separate outcomes: emit a drawing workflow capability with the short quote for drawing, and a realtime synchronization capability with the short quote for seeing changes instantly. Do not bundle both verbs into one evidence item. When a model label claims an upload but the evidence only describes already-uploaded source material (for example, 'uploaded help articles') without a user performing an upload action, do not emit that upload capability. For coordinated actions sharing an object (for example, 'book or reschedule appointments'), each action is must-have when directly requested; an action-specific evidence phrase may use the shared-object clause if needed."
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "App idea: Build a document management platform where users upload scanned invoices and receipts. The application should extract text, detect invoice details, categorize expenses, allow users to search documents, and generate monthly expense summaries."
+        }
+      ]
+    }
+  ],
+  "inferenceConfig": {
+    "maxTokens": 1100,
+    "temperature": 0
+  },
+  "toolConfig": {
+    "tools": [
+      {
+        "toolSpec": {
+          "name": "report_capabilities",
+          "description": "Extract every distinct requested user-facing outcome in source order, one action per item. Keep variants of one output together. Split distinct actions, including drawing vs realtime sync and booking vs rescheduling. Preserve explicit technology qualifiers. Do not infer user-upload actions from passive uploaded-source wording. Use natural-language labels, must-have for directly requested outcomes, and one shortest exact source quote per action when possible. Do not return taxonomy codes, IDs, AWS services, or speculative enhancements.",
+          "inputSchema": {
+            "json": {
+              "type": "object",
+              "properties": {
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "Concise natural-language label for exactly one user-visible action or outcome, not a bundled list or type name."
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "must-have",
+                          "should-have",
+                          "nice-to-have"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "string",
+                        "description": "Shortest exact contiguous quote containing the action and object for this one outcome; do not include other actions; empty only for inferred supporting needs."
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "priority",
+                      "evidence"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "capabilities"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "toolChoice": {
+      "tool": {
+        "name": "report_capabilities"
+      }
+    }
+  }
+}

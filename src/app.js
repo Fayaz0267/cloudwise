@@ -621,7 +621,7 @@ async function sendDiscoveryMessage(rawMessage){
     state.discovery.readiness=payload.readiness||{ready:false,blockingGaps:[],confirmedFields:0,requiredFields:6};
     state.discovery.intent=payload.intent||'ambiguous';
     state.discovery.degraded=payload.degraded===true;
-    state.discovery.statusNotice=payload.degraded?'Bedrock is unavailable. Local checks preserved your notes; you can keep answering or retry later.':'';
+    state.discovery.statusNotice=payload.degraded?(payload.fallbackKind==='transient'||!payload.fallbackNotice?'Bedrock is unavailable. Local checks preserved your notes; you can keep answering or retry later.':payload.fallbackNotice):'';
     state.discovery.lastError='';
     if(state.discovery.idea.length<3&&state.discovery.intent==='project')state.discovery.idea=message;
     saveDiscoveryDraft();

@@ -1,0 +1,12 @@
+[
+    {
+        "Field":  "regionCode",
+        "Value":  "ap-south-1",
+        "Type":  "TERM_MATCH"
+    },
+    {
+        "Field":  "usagetype",
+        "Value":  "APS3-Lambda-GB-Second",
+        "Type":  "TERM_MATCH"
+    }
+]

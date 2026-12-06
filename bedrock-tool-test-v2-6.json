@@ -1,0 +1,76 @@
+{
+  "modelId": "apac.amazon.nova-lite-v1:0",
+  "system": [
+    {
+      "text": "Extract every distinct user-requested capability from the entire app idea, in the same left-to-right order in which it appears. Treat each explicit action or result as a separate capability, including separate verbs joined by and, or, commas, or short coordinated clauses. Do not merge different actions just because they operate on the same document, object, or workflow. For example, accepting scanned bills and reading their contents are two capabilities: accepting/uploading the bills, and reading/extracting their text. Likewise, users drawing together, seeing collaborators changes instantly, and saving each board for later are separate outcomes. Include explicit upload/submit/accept actions even when they are prerequisites for later processing. Do not omit an explicit action because another capability seems to imply it. For every capability provide: (1) a concise natural-language label describing one user-visible action or outcome; (2) priority: must-have for a directly requested outcome, should-have only for a necessary supporting requirement, nice-to-have only when explicitly optional; (3) the shortest exact contiguous quote from the idea that contains the action and its object and supports only that capability. Do not paraphrase evidence, join distant fragments, or include neighbouring actions in the quote. If an action is inferred rather than stated, use an empty evidence string and should-have. Do not output a catalogue, menu, or checklist of possible feature types. Do not include capabilities merely because they are technically common. Do not invent sign-in, payments, notifications, AI, real-time updates, search, uploads, or storage unless the idea asks for them or they are strictly necessary. Keep raw OCR/text reading separate from identifying structured document fields; expense categorization separate from monthly reporting. Do not return identifiers, technical category names, AWS services, or speculative enhancements. Before finishing, check every sentence and coordinated clause in the idea for an explicit action/outcome that has not yet been represented. Return an empty capabilities array rather than inventing features when no capability is stated."
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "App idea: Build a document management platform where users upload scanned invoices and receipts. The application should extract text, detect invoice details, categorize expenses, allow users to search documents, and generate monthly expense summaries."
+        }
+      ]
+    }
+  ],
+  "inferenceConfig": {
+    "maxTokens": 1100,
+    "temperature": 0
+  },
+  "toolConfig": {
+    "tools": [
+      {
+        "toolSpec": {
+          "name": "report_capabilities",
+          "description": "Extract every distinct requested user-facing outcome, in source order, one action per item. Split separate verbs/actions even when they occur in one sentence. Use natural-language labels, priority, and one shortest exact contiguous quote per outcome. Include explicit upload and processing actions separately. Do not return taxonomy codes, IDs, AWS services, or speculative enhancements.",
+          "inputSchema": {
+            "json": {
+              "type": "object",
+              "properties": {
+                "capabilities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "Concise natural-language label for exactly one user-visible action or outcome, not a bundled list or type name."
+                      },
+                      "priority": {
+                        "type": "string",
+                        "enum": [
+                          "must-have",
+                          "should-have",
+                          "nice-to-have"
+                        ]
+                      },
+                      "evidence": {
+                        "type": "string",
+                        "description": "Shortest exact contiguous quote containing the action and object for this one outcome; do not include other actions; empty only for inferred supporting needs."
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "priority",
+                      "evidence"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "capabilities"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "toolChoice": {
+      "tool": {
+        "name": "report_capabilities"
+      }
+    }
+  }
+}

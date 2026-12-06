@@ -1,4 +1,4 @@
-# CloudWise v1.3.0 — Resilience and fallback matrix
+# CloudWise v1.3.1 — Resilience and fallback matrix
 
 This release is designed around failure boundaries, not one-off prompts. A fallback must preserve user work, make its degraded state visible, and never invent a successful architecture or a live price.
 
@@ -19,6 +19,10 @@ This release is designed around failure boundaries, not one-off prompts. A fallb
 | Pricing refresh | AWS Price List refresh fails after a successful retrieval | Reuse last in-process rate book and clearly label it stale | Original retrieval timestamp remains visible; no prior cache means normal error |
 | Pricing retrieval | Concurrent identical requests | Share the in-flight retrieval | Cache is in-process only, so a cold start/new deployment has no stale backup |
 | Saved projects | Browser data is corrupt or storage quota is exceeded | Corrupt project data is detected and warned about; CloudWise preserves the original JSON in a dedicated browser backup key and refuses to overwrite it. Quota/permission failures return a visible save error | Browser storage is local to that browser and is not a cloud backup |
+| Model request shape | History starts with an assistant message or repeats a role; Bedrock returns ValidationException | Messages are normalised before every call (user first, roles alternate, last 12 turns) | The full user-only transcript always travels in the context block |
+| Long sessions | Early evidence messages scroll out of the retained window and confirmed fields look unverified | Oldest assistant messages are shed first; every user message, the original idea and the latest turns are protected | Beyond ~120 retained messages the oldest non-first user messages are dropped |
+| Failure reporting | A permanent error (credentials, IAM, wrong Region, missing `npm install`) is described as a temporary outage | `fallbackKind` (`transient`, `credentials`, `access`, `request`, `output`, `setup`, `unknown`) selects an accurate, actionable notice | Local fallback still preserves notes; it never claims the AI coach ran |
+| Deployment parity | A route exists in the backend but not in the SAM template, or Lambda outlives the API Gateway 30 s limit | Tests compare backend routes and browser endpoints with `backend/template.yaml` and enforce `Timeout < 30` | Tests do not run `sam deploy` |
 
 ## Operational test checklist
 
@@ -33,6 +37,8 @@ This release is designed around failure boundaries, not one-off prompts. A fallb
 
 ## Known limits
 
+- The server-side confirmation gate checks that the requirement brief is structurally complete and that quoted evidence appears in the supplied messages. Both are supplied by the client, so it is an integrity check, not a security boundary.
+- Pricing retrieval queries rates sequentially; very large architectures could approach the 29 s Lambda limit.
 - Local requirement extraction is deliberately conservative and cannot understand every possible wording. An unrecognised requirement should remain a question or assumption for review, not be marked confirmed.
 - The in-memory pricing cache is lost when the Node process/container restarts. Durable stale-price storage is a separate feature and would need its own retention/provenance policy.
 - Browser discovery drafts are session-scoped, same-tab data and expire after 24 hours.
