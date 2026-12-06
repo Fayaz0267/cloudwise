@@ -13,7 +13,8 @@ const RETRYABLE_BEDROCK_ERRORS = new Set([
   'InternalServerException',
   'ServiceUnavailableException',
   'ThrottlingException',
-  'ModelNotReadyException'
+  'ModelNotReadyException',
+  'ModelTimeoutException'
 ]);
 
 export function sanitizeDiscoveryHistory(history = [], options = {}) {
@@ -32,11 +33,42 @@ export function sanitizeDiscoveryHistory(history = [], options = {}) {
   }
 
   if (normalized.length <= maxMessages) return normalized;
+  // v1.3.1: user messages are the only evidence source for confirmed requirements, so shed the
+  // oldest assistant messages first. Only if user messages alone exceed the limit are the oldest
+  // user messages (after the very first one, which carries the original idea) dropped.
+  // The original idea and the last two turns (latest user message + latest coach reply) are protected.
   const firstUserIndex = normalized.findIndex(item => item.role === 'user');
-  const firstUser = firstUserIndex >= 0 ? normalized[firstUserIndex] : null;
-  const tail = normalized.slice(-(maxMessages - (firstUser ? 1 : 0)));
-  if (firstUser && !tail.some(item => item === firstUser)) return [firstUser, ...tail];
-  return tail;
+  const protectedIndexes = new Set([firstUserIndex, normalized.length - 1, normalized.length - 2]);
+  const dropIndexes = new Set();
+  let excess = normalized.length - maxMessages;
+  for (const role of ['assistant', 'user']) {
+    for (let index = 0; index < normalized.length && excess > 0; index += 1) {
+      if (normalized[index].role === role && !protectedIndexes.has(index) && !dropIndexes.has(index)) {
+        dropIndexes.add(index);
+        excess -= 1;
+      }
+    }
+  }
+  return normalized.filter((_, index) => !dropIndexes.has(index));
+}
+
+/**
+ * Build a message list that Bedrock Converse will accept: it must start with a user message and
+ * alternate roles. Consecutive same-role messages are merged, a leading assistant message is
+ * dropped, and only the most recent turns are kept (the full user transcript travels in the
+ * context block, so older assistant turns are not needed by the model).
+ */
+export function toConverseMessages(history = [], options = {}) {
+  const maxMessages = Number.isInteger(options.maxMessages) ? options.maxMessages : 12;
+  const recent = sanitizeDiscoveryHistory(history, { maxMessages: 1000, maxChars: options.maxChars || 1200 }).slice(-maxMessages);
+  const merged = [];
+  for (const item of recent) {
+    const previous = merged.at(-1);
+    if (previous && previous.role === item.role) previous.content = `${previous.content}\n\n${item.content}`;
+    else merged.push({ role: item.role, content: item.content });
+  }
+  while (merged.length && merged[0].role !== 'user') merged.shift();
+  return merged;
 }
 
 export function collectDiscoveryUserMessages(history = [], message = '') {
@@ -54,9 +86,9 @@ function isStandaloneKnowledgeQuestion(message) {
     && !/\b(?:build|create|develop|make|design|implement|add)\b.{0,60}\b(?:app|application|website|platform|portal|system|feature)\b/i.test(value);
 }
 
-export function classifyLocalDiscoveryIntent({ message = '', history = [], spec = {} } = {}) {
-  if (isStandaloneKnowledgeQuestion(message)) return 'question';
+const PROJECT_REFERENT = /\b(?:this|my|our|the|that)\s+(?:app|application|website|platform|portal|system|project|product|software|dashboard)\b|\b(?:we(?:'re| are)|i(?:'m| am))\s+building\b/i;
 
+export function classifyLocalDiscoveryIntent({ message = '', history = [], spec = {} } = {}) {
   const userMessages = collectDiscoveryUserMessages(history, message);
   const transcript = userMessages.join('\n').toLowerCase();
   const populatedSpec = ['problem', 'targetUsers', 'capabilities', 'workflows'].some(field => {
@@ -68,6 +100,9 @@ export function classifyLocalDiscoveryIntent({ message = '', history = [], spec 
   const existingProjectContext = populatedSpec
     || userMessages.slice(0, -1).some(item => /\b(?:build|create|develop|make|design|launch)\b.{0,100}\b(?:app|application|website|platform|portal|system|software)\b|\b(?:app|application|website|platform|portal|dashboard)\b/i.test(item));
 
+  // v1.3.1: "How does login work for the app we are building?" is a project turn, not a
+  // standalone knowledge question, whenever a project session is already active.
+  if (isStandaloneKnowledgeQuestion(message) && !(existingProjectContext && PROJECT_REFERENT.test(message))) return 'question';
   if (explicitProjectLanguage || existingProjectContext) return 'project';
   if (/^(?:what|how|why|when|where|who)\b/i.test(String(message).trim())) return 'question';
   if (/\b(?:app|application|website|platform|portal|dashboard|tool|system|software)\b/i.test(transcript)) return 'project';
@@ -99,10 +134,47 @@ export async function sendWithBoundedRetry(operation, options = {}) {
   throw lastError;
 }
 
+/**
+ * Classify why the model path failed so the user is told the truth:
+ *  transient   - retry later (capacity, throttling, timeout)
+ *  setup       - backend dependencies (npm install) are missing
+ *  credentials - missing or expired AWS credentials: retrying will not help
+ *  access      - permissions / model access / wrong model or Region: retrying will not help
+ *  request     - Bedrock rejected the request shape (a CloudWise bug to report)
+ *  output      - the model replied but not in a usable structure
+ *  unknown     - anything else
+ */
+export function classifyFallbackError(error) {
+  const code = String(error?.code || error?.name || '');
+  const text = String(error?.message || '');
+  if (code.startsWith('DISCOVERY_')) return 'output';
+  if (code === 'ERR_MODULE_NOT_FOUND' || /Cannot find package '@aws-sdk/.test(text)) return 'setup';
+  if (isRetryableBedrockError(error) || /^(?:TimeoutError|AbortError|RequestTimeout)/.test(code)) return 'transient';
+  if (/^(?:CredentialsProviderError|ExpiredToken|UnrecognizedClient|InvalidSignature|InvalidClientTokenId)/.test(code)
+    || (!code && /Could not load credentials|credentials/i.test(text))) return 'credentials';
+  if (/^(?:AccessDenied|ResourceNotFound|NotAuthorized)/.test(code)) return 'access';
+  if (code === 'ValidationException') return 'request';
+  return 'unknown';
+}
+
+export function describeFallback(error) {
+  const kind = classifyFallbackError(error);
+  const code = String(error?.code || error?.name || 'MODEL_UNAVAILABLE').slice(0, 80);
+  const notices = {
+    transient: 'Bedrock is temporarily unavailable, so I used local evidence checks for this turn. Your notes are preserved; review the summary before generating anything.',
+    setup: 'The AWS SDK is not installed for the backend, so the AI coach cannot run. Open a terminal in the project folder, run "cd backend" then "npm install", and restart the server. I used local evidence checks for this turn and your notes are preserved.',
+    credentials: `AWS credentials were not found or have expired (${code}). Retrying will not help: sign in again or check AWS_PROFILE, then restart the server. I used local evidence checks for this turn and your notes are preserved.`,
+    access: `Bedrock rejected the call (${code}). Retrying will not help: check that your AWS profile can call bedrock:InvokeModel and that model access for the configured model is enabled in this Region. I used local evidence checks for this turn and your notes are preserved.`,
+    request: `Bedrock rejected the request format (${code}). This is a CloudWise problem, not an outage. I used local evidence checks for this turn and your notes are preserved.`,
+    output: 'The AI coach replied in an unusable format, so I used local evidence checks for this turn. Your notes are preserved; rephrasing briefly may help.',
+    unknown: `The AI coach could not be reached (${code}), so I used local evidence checks for this turn. Your notes are preserved.`
+  };
+  return { kind, code, notice: notices[kind] };
+}
+
 export function buildLocalDiscoveryFallback({ message = '', history = [], spec = {}, error = null } = {}) {
   const safeHistory = sanitizeDiscoveryHistory(history);
   const userMessages = collectDiscoveryUserMessages(safeHistory, message);
-  const priorUsers = userMessages.slice(0, -1);
   const previous = normalizeRequirementSpec(spec || createEmptyRequirementSpec(), userMessages);
   const explicitRaw = extractExplicitRequirementsFromMessages(userMessages);
   const explicit = normalizeRequirementSpec(explicitRaw, userMessages);
@@ -112,24 +184,26 @@ export function buildLocalDiscoveryFallback({ message = '', history = [], spec =
     ? acceptCurrentInterpretation(merged, message, userMessages)
     : merged;
   const readiness = assessDiscoveryReadiness(resolved);
+  const fallback = describeFallback(error);
   const acknowledgement = intent === 'project'
     ? buildDiscoveryAcknowledgement(resolved, readiness)
     : intent === 'question'
-      ? 'I can help with that question, but the AI coach is temporarily unavailable. Your project requirement notes have been kept unchanged.'
-      : 'I could not confidently identify whether this is a project request or a general question. The AI coach is temporarily unavailable, and no architecture has been generated.';
-  const notice = 'Bedrock is temporarily unavailable, so I used local evidence checks for this turn. Your notes are preserved; review the summary before generating anything.';
+      ? 'I can help with that question, but the AI coach is unavailable right now. Your project requirement notes have been kept unchanged.'
+      : 'I could not confidently identify whether this is a project request or a general question. The AI coach is unavailable, and no architecture has been generated.';
   const nextQuestion = intent === 'project'
     ? chooseNextDiscoveryQuestion(readiness, '', safeHistory)
     : '';
 
   return {
     intent,
-    message: `${acknowledgement} ${notice}`.slice(0, 900),
+    message: `${acknowledgement} ${fallback.notice}`.slice(0, 900),
     nextQuestion,
     spec: resolved,
     readiness,
     degraded: true,
     modelStatus: 'local-fallback',
-    fallbackReason: String(error?.code || error?.name || 'MODEL_UNAVAILABLE').slice(0, 80)
+    fallbackReason: fallback.code,
+    fallbackKind: fallback.kind,
+    fallbackNotice: fallback.notice
   };
 }

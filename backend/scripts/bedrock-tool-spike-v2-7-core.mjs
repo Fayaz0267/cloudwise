@@ -1,0 +1,340 @@
+/**
+ * CloudWise Bedrock Tool Spike v2.7 core.
+ * Model returns user outcomes only; taxonomy is inferred locally.
+ * Experimental only: no production imports and no repair execution.
+ */
+export const TOOL_NAME_V27 = 'report_capabilities';
+export const PRIORITIES_V27 = Object.freeze(['must-have', 'should-have', 'nice-to-have']);
+export const ARCHETYPES_V27 = Object.freeze([
+  'file_upload', 'document_ocr', 'document_field_extraction', 'speech_to_text', 'media_transcode',
+  'persistent_records', 'search', 'authentication', 'notification', 'generative_ai', 'realtime',
+  'payments', 'event_streaming', 'application_workflow', 'unclassified'
+]);
+
+export const GENERAL_PROMPTS_V27 = Object.freeze([
+  { id: 'video-learning', category: 'general', idea: 'Build a video learning platform where instructors upload lesson videos, students receive automatically generated captions, and videos are available in low, medium, and high resolutions.' },
+  { id: 'appointment-booking', category: 'general', idea: 'Build an appointment booking app where customers choose available time slots, book or reschedule appointments, and receive an email confirmation.' },
+  { id: 'inventory-alerts', category: 'general', idea: 'Build an inventory app where store staff add products, update stock quantities, and receive an email when an item falls below its reorder threshold.' },
+  { id: 'recipe-directory', category: 'general', idea: 'Build a recipe website where cooks publish recipes with ingredients and instructions, and visitors search recipes by ingredient.' },
+  { id: 'team-task-manager', category: 'general', idea: 'Build a task manager where team members create tasks, assign them to colleagues, set due dates, and receive a reminder one day before a task is due.' },
+  { id: 'knowledge-support-assistant', category: 'general', idea: 'Build a customer support assistant that uses a generative AI model to answer questions using uploaded help articles and lets users rate each answer.' },
+  { id: 'collaborative-whiteboard', category: 'general', idea: 'Build a shared whiteboard where multiple users draw together and see each other\'s changes instantly, and save each board for later.' }
+]);
+
+export const INVOICE_PROMPTS_V27 = Object.freeze([
+  {
+    id: 'invoice-original', category: 'invoice', label: 'Original CloudWise invoice prompt',
+    idea: 'Build a document management platform where users upload scanned invoices and receipts. The application should extract text, detect invoice details, categorize expenses, allow users to search documents, and generate monthly expense summaries.'
+  },
+  {
+    id: 'invoice-rephrase-1', category: 'invoice', label: 'Expense document management',
+    idea: 'Create a system for managing expense documents. Users should upload photos or scans of invoices and receipts. Extract their text, identify invoice fields such as supplier, invoice date and total amount, categorize each expense, let users search their documents, and prepare monthly expense summaries.'
+  },
+  {
+    id: 'invoice-rephrase-2', category: 'invoice', label: 'Expense management app',
+    idea: 'I need an expense management app that accepts scanned bills and receipts, reads their contents, captures key invoice details (vendor, date, amount), groups expenses into categories, lets people find past documents, and shows monthly spending summaries.'
+  },
+  {
+    id: 'invoice-rephrase-3', category: 'invoice', label: 'Receipt and invoice tracker',
+    idea: 'Build a receipt and invoice tracker: people submit scanned documents, the system OCRs the text and detects important invoice data, sorts expenses into categories, provides document lookup, and creates a monthly summary of spending.'
+  }
+]);
+export const PROMPTS_V27 = Object.freeze([...GENERAL_PROMPTS_V27, ...INVOICE_PROMPTS_V27]);
+
+export const GENERAL_REFERENCES_V27 = Object.freeze([
+  { id: 'video-learning', expectedArchetypes: ['file_upload', 'speech_to_text', 'media_transcode'] },
+  { id: 'appointment-booking', expectedArchetypes: ['application_workflow', 'notification'] },
+  { id: 'inventory-alerts', expectedArchetypes: ['application_workflow', 'notification'] },
+  { id: 'recipe-directory', expectedArchetypes: ['application_workflow', 'search'] },
+  { id: 'team-task-manager', expectedArchetypes: ['application_workflow', 'notification'] },
+  { id: 'knowledge-support-assistant', expectedArchetypes: ['generative_ai', 'application_workflow'] },
+  { id: 'collaborative-whiteboard', expectedArchetypes: ['realtime', 'persistent_records'] }
+]);
+
+export const EXPECTED_INVOICE_CAPABILITIES_V27 = Object.freeze([
+  { id: 'document-upload', label: 'Upload scanned invoices and receipts', family: 'file_ingestion', archetype: 'file_upload' },
+  { id: 'text-extraction', label: 'Extract raw text from scanned documents', family: 'document_ocr', archetype: 'document_ocr' },
+  { id: 'invoice-detail-detection', label: 'Identify structured invoice fields', family: 'document_fields', archetype: 'document_field_extraction' },
+  { id: 'expense-categorization', label: 'Categorize expenses', family: 'expense_categorization', archetype: 'application_workflow' },
+  { id: 'document-search', label: 'Search or find documents', family: 'document_search', archetype: 'search' },
+  { id: 'monthly-expense-summaries', label: 'Generate monthly expense summaries', family: 'monthly_reporting', archetype: 'application_workflow' }
+]);
+
+const STOP_WORDS = new Set(['the','and','for','from','into','with','that','this','their','each','users','user','app','application','system','allow','lets','let','should','must','can','will','to','of','a','an','on','by','be','is','are','its','where','people','people']);
+export function normalizeText(value) { return String(value ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-US'); }
+export function isExactEvidenceQuote(idea, evidence) { const quote = normalizeText(evidence); return Boolean(quote) && normalizeText(idea).includes(quote); }
+
+function evidenceTokens(value) {
+  return normalizeText(value).replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+}
+function stemEvidenceToken(token) {
+  if (token.length > 4 && token.endsWith('ies')) return `${token.slice(0, -3)}y`;
+  if (token.length > 5 && token.endsWith('ing')) return token.slice(0, -3);
+  if (token.length > 4 && token.endsWith('ed')) return token.slice(0, -2);
+  if (token.length > 3 && token.endsWith('s') && !/(ss|us|is)$/.test(token)) return token.slice(0, -1);
+  return token;
+}
+function evidenceMatchMode(idea, evidence) {
+  if (isExactEvidenceQuote(idea, evidence)) return 'exact';
+  const source = evidenceTokens(idea).map(stemEvidenceToken);
+  const quote = evidenceTokens(evidence).map(stemEvidenceToken);
+  if (!quote.length || quote.length > 18) return 'none';
+  for (let start = 0; start <= source.length - quote.length; start += 1) {
+    if (quote.every((token, index) => source[start + index] === token)) return 'inflection-normalized';
+  }
+  // Coordinated verbs sometimes share one object: "book or reschedule appointments".
+  // Permit a small ordered gap, but never bridge sentence punctuation.
+  const clauses = String(idea ?? '').split(/[.!?;]/).map(evidenceTokens);
+  for (const clause of clauses) {
+    const tokens = clause.map(stemEvidenceToken);
+    let cursor = -1;
+    let skipped = 0;
+    let matched = true;
+    for (const token of quote) {
+      let found = -1;
+      for (let index = cursor + 1; index < tokens.length; index += 1) {
+        if (tokens[index] === token) { found = index; break; }
+      }
+      if (found < 0) { matched = false; break; }
+      if (cursor >= 0) skipped += Math.max(0, found - cursor - 1);
+      cursor = found;
+    }
+    if (matched && skipped > 0 && skipped <= 2) return 'coordinated-phrase';
+  }
+  return 'none';
+}
+export function slugifyCapabilityLabel(label) {
+  const slug = String(label ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
+  return slug || 'capability';
+}
+
+const FAMILY_PATTERNS = Object.freeze([
+  ['document_fields', /\b(?:detect|detects|detected|identify|identifies|identified|capture|captures|captured|extract|extracts|extracted)\b[^.!?]{0,65}\b(?:invoice\s+(?:details|fields|data)|fields?|vendor|supplier|invoice\s+number|date|amount|total|structured\s+data)\b/i],
+  ['document_ocr', /\b(?:ocr|ocrs|ocr'd|extract|extracts|extracted|read|reads|reading)\b[^.!?]{0,45}\b(?:raw\s+)?(?:text|contents?|content)\b/i],
+  ['document_search', /(?:\b(?:search|searches|searched|find|finds|found|filter|filters|filtered|lookup|look\s+up|browse|retrieve|provide|provides|provided)\b[^.!?]{0,60}\b(?:documents?|invoices?|receipts?|bills?|files?|records?|recipes?|items?|past|lookup)\b|\b(?:document|file|invoice|receipt)\s+lookup\b)/i],
+  ['file_ingestion', /\b(?:upload|uploads|uploading|submit|submits|submitting|accept|accepts|accepting|attach|attaches|attaching|select|selects|selecting)\b[^.!?]{0,60}\b(?:files?|documents?|invoices?|receipts?|bills?|photos?|scans?|videos?|articles?|images?)\b/i],
+  ['expense_categorization', /\b(?:categorize|categorise|categorizes|categorises|group|groups|grouped|sort|sorts|sorted|classify|classifies|classified)\b[^.!?]{0,55}\b(?:expenses?|spending|costs?)\b/i],
+  ['monthly_reporting', /\b(?:generate|generates|generated|prepare|prepares|prepared|show|shows|display|displays|create|creates|created|produce|produces|produced|report|reports|summarize|summarizes|summarise|summarises)\b[^.!?]{0,65}\b(?:monthly|month|spending|expense|expenses|summary|summaries|report|reports)\b/i],
+  ['media_caption', /\b(?:generate|generates|generated|create|creates|created|produce|produces|produced|receive|receives|received)\b[^.!?]{0,55}\b(?:captions?|transcripts?|subtitles?)\b/i],
+  ['media_transcode', /\b(?:transcode|transcodes|transcoded|convert|converts|converted|provide|provides|available|offer|offers)\b[^.!?]{0,70}\b(?:resolution|resolutions|formats?|quality|videos?|media)\b/i],
+  ['notification', /\b(?:send|sends|sent|receive|receives|received|get|gets|notify|notifies|notified|alert|alerts|remind|reminds|reminded|email|emails)\b[^.!?]{0,70}\b(?:email|emails|alert|alerts|notifications?|reminders?|confirmation)\b/i],
+  ['appointment_workflow', /\b(?:book|books|booked|booking|reschedule|reschedules|rescheduled|choose|chooses|select|selects|pick|picks)\b[^.!?]{0,65}\b(?:appointments?|slots?|time)\b/i],
+  ['task_workflow', /\b(?:create|creates|created|assign|assigns|assigned|set|sets|schedule|schedules|scheduled)\b[^.!?]{0,65}\b(?:tasks?|due\s+dates?|colleagues?)\b/i],
+  ['inventory_workflow', /\b(?:add|adds|added|update|updates|updated|manage|manages|managed)\b[^.!?]{0,65}\b(?:products?|stock|quantit(?:y|ies)|inventory)\b/i],
+  ['realtime_collaboration', /\b(?:see|view|receive|share|sync|synchronize|synchronise)\b[^.!?]{0,65}\b(?:changes|updates|instantly|immediately|together|real[- ]?time)\b/i],
+  ['persistent_storage', /\b(?:save|saves|saved|store|stores|stored|retain|retains|retained|persist|persists|persisted)\b[^.!?]{0,65}\b(?:boards?|records?|data|documents?|files?|videos?|recipes?|tasks?|ratings?)\b/i],
+  ['drawing', /\b(?:draw|draws|drawing|sketch|sketches)\b[^.!?]{0,45}\b(?:board|whiteboard|together|canvas)\b/i],
+  ['rating', /\b(?:rate|rates|rated|rating|ratings|review|reviews)\b[^.!?]{0,55}\b(?:answers?|responses?|service|product)\b/i],
+  ['generative_ai', /\b(?:generative\s+ai|artificial\s+intelligence|large\s+language\s+model|\bllm\b|\bai\b|machine\s+learning|foundation\s+model)\b/i],
+  ['authentication', /\b(?:sign\s+in|signs\s+in|log\s+in|logs\s+in|authenticate|authentication|login)\b/i],
+  ['payments', /\b(?:pay|payment|payments|checkout|billing|subscription\s+fee)\b/i],
+  ['event_streaming', /\b(?:event\s+stream|streaming\s+events|continuous\s+events|event\s+streaming)\b/i]
+]);
+
+export function detectActionFamilies(text) {
+  const value = String(text ?? '');
+  const matched = FAMILY_PATTERNS.filter(([, pattern]) => pattern.test(value)).map(([family]) => family);
+  if (matched.length) return matched;
+  if (/\b(?:publish|publishes|published|create|creates|created|manage|manages|managed|build|builds|built|answer|answers|answered)\b/i.test(value)) return ['application_workflow'];
+  return [];
+}
+
+function meaningfulTokens(value) {
+  return normalizeText(value).replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/)
+    .map((token) => token.replace(/s$/, ''))
+    .filter((token) => token.length > 2 && !STOP_WORDS.has(token));
+}
+function labelAnchorsEvidence(label, evidence) {
+  const left = new Set(meaningfulTokens(label));
+  const right = new Set(meaningfulTokens(evidence));
+  if ([...left].some((token) => right.has(token))) return true;
+  const bridges = [
+    new Set(['read','reads','reading','ocr','extract','extraction','text','content','contents']),
+    new Set(['invoice','field','fields','detail','details','data','vendor','supplier','date','amount','total','number','detect','identify','capture']),
+    new Set(['upload','accept','submit','attach','provide','scan','scanned','photo','photos','bill','bills','receipt','receipts','document','documents']),
+    new Set(['summary','summaries','summarize','summarise','report','reports','monthly','spending','expense','expenses','prepare','generate','show']),
+    new Set(['search','find','lookup','filter','browse','retrieve','document','documents','record','records','recipe','recipes','past']),
+    new Set(['save','saves','saving','saved','store','stores','stored','persist','persists','persisted','board','boards','whiteboard','whiteboards','later'])
+  ];
+  return bridges.some((group) => [...left].some((token) => group.has(token)) && [...right].some((token) => group.has(token)));
+}
+
+function familyToArchetype(family) {
+  const map = {
+    file_ingestion: 'file_upload', document_ocr: 'document_ocr', document_fields: 'document_field_extraction',
+    expense_categorization: 'application_workflow', monthly_reporting: 'application_workflow', document_search: 'search',
+    media_caption: 'speech_to_text', media_transcode: 'media_transcode', notification: 'notification',
+    appointment_workflow: 'application_workflow', task_workflow: 'application_workflow', inventory_workflow: 'application_workflow',
+    realtime_collaboration: 'realtime', persistent_storage: 'persistent_records', drawing: 'application_workflow',
+    rating: 'application_workflow', application_workflow: 'application_workflow', generative_ai: 'generative_ai', authentication: 'authentication', payments: 'payments', event_streaming: 'event_streaming'
+  };
+  return map[family] || null;
+}
+
+function inferFromLabel(label, idea) {
+  const value = normalizeText(label);
+  if (/\b(?:persistent records?|store records?|retain records?|data storage)\b/.test(value)) return 'persistent_records';
+  if (/\b(?:authentication|sign in|login)\b/.test(value)) return 'authentication';
+  if (/\b(?:search|find|lookup|filter)\b/.test(value)) return 'search';
+  if (/\b(?:upload|submit|attach)\b/.test(value) && /\b(?:file|document|invoice|receipt|bill|video|image)\b/.test(value)) return 'file_upload';
+  if (/\b(?:ocr|extract text|read text)\b/.test(value)) return 'document_ocr';
+  if (/\b(?:invoice fields?|invoice details?|vendor|supplier|invoice amount|invoice total)\b/.test(value)) return 'document_field_extraction';
+  if (/\b(?:caption|captions|transcript|transcripts|speech to text)\b/.test(value) && /\b(?:video|audio|speech|caption|transcript)\b/.test(normalizeText(idea))) return 'speech_to_text';
+  if (/\b(?:resolution|transcode|video formats?)\b/.test(value)) return 'media_transcode';
+  if (/\b(?:notification|email|reminder|alert|confirmation)\b/.test(value)) return 'notification';
+  if (/\b(?:real.?time|collaboration|shared updates)\b/.test(value)) return 'realtime';
+  if (/\b(?:generative ai|large language model|\bai\b|machine learning)\b/.test(value)) return 'generative_ai';
+  if (/\b(?:payment|checkout|billing)\b/.test(value)) return 'payments';
+  if (/\b(?:event stream|streaming events)\b/.test(value)) return 'event_streaming';
+  return 'unclassified';
+}
+
+function collapseEquivalentVariants(capabilities) {
+  const variants = /\b(?:low|medium|high|standard|hd|full\s+hd|ultra\s+hd|4k|8k|480p|720p|1080p|1440p|2160p)\b/gi;
+  const groups = new Map();
+  const output = [];
+  for (const item of capabilities) {
+    const families = detectActionFamilies(item?.evidence || '');
+    const label = String(item?.label || '').trim();
+    const evidence = String(item?.evidence || '').trim();
+    if (families.includes('media_transcode') && label && evidence && variants.test(label)) {
+      variants.lastIndex = 0;
+      const base = normalizeText(label.replace(variants, 'variant').replace(/\s+/g, ' ').trim());
+      const key = `${normalizeText(evidence)}::${base}`;
+      if (!groups.has(key)) {
+        const group = { ...item, _variantLabels: [label], _variantPriorities: [item.priority] };
+        groups.set(key, group);
+        output.push(group);
+      } else {
+        const group = groups.get(key);
+        group._variantLabels.push(label);
+        group._variantPriorities.push(item.priority);
+      }
+    } else output.push({ ...item });
+  }
+  return output.map((item) => {
+    if (!item._variantLabels) return item;
+    const uniqueLabels = [...new Set(item._variantLabels)];
+    if (uniqueLabels.length > 1) {
+      const evidenceLabel = String(item.evidence).replace(/\s+/g, ' ').replace(/[.!?]+$/g, '').trim();
+      item.label = evidenceLabel ? evidenceLabel.charAt(0).toUpperCase() + evidenceLabel.slice(1) : uniqueLabels[0];
+      item.modelLabel = uniqueLabels.join(' | ');
+      item.variantMerged = true;
+      const rank = { 'must-have': 0, 'should-have': 1, 'nice-to-have': 2 };
+      item.priority = item._variantPriorities.reduce((best, current) => (rank[current] ?? 1) < (rank[best] ?? 1) ? current : best, 'nice-to-have');
+    }
+    delete item._variantLabels;
+    delete item._variantPriorities;
+    return item;
+  });
+}
+
+export function normalizeV27Capabilities(capabilities, idea) {
+  const seen = new Map();
+  const collapsed = collapseEquivalentVariants(capabilities);
+  return collapsed.map((item) => {
+    const modelLabel = typeof item?.label === 'string' ? item.label.trim() : '';
+    const evidence = typeof item?.evidence === 'string' ? item.evidence.trim() : '';
+    const priorityRaw = typeof item?.priority === 'string' ? item.priority : '';
+    const priorityValid = PRIORITIES_V27.includes(priorityRaw);
+    const exact = isExactEvidenceQuote(idea, evidence);
+    const matchMode = evidenceMatchMode(idea, evidence);
+    const evidenceMatched = matchMode !== 'none';
+    const families = detectActionFamilies(evidence);
+    const singleFamily = families.length === 1;
+    const familyArchetype = singleFamily ? familyToArchetype(families[0]) : null;
+    const inferredArchetype = familyArchetype || inferFromLabel(modelLabel, idea);
+    const archetype = inferredArchetype || 'unclassified';
+    const codeLabel = ARCHETYPES_V27.includes(normalizeText(modelLabel).replace(/[ -]/g, '_'));
+    const anchor = modelLabel ? labelAnchorsEvidence(modelLabel, evidence) : false;
+    const focused = evidenceMatched && evidenceTokens(evidence).length <= 18 && singleFamily && (anchor || codeLabel) && Boolean(familyArchetype);
+    const evidenceLabel = evidence.replace(/\s+/g, ' ').replace(/[.!?]+$/g, '').trim();
+    const label = modelLabel && !codeLabel ? modelLabel : (focused && evidenceLabel ? evidenceLabel.charAt(0).toUpperCase() + evidenceLabel.slice(1) : 'Capability needs clarification');
+    const optionalCue = /\b(?:optional|optionally|nice[- ]to[- ]have|could|might|may|if desired|if needed|not essential|later phase)\b/i.test(idea);
+    const source = focused ? 'explicit' : 'inferred';
+    const priorityNeedsReview = focused && priorityRaw !== 'must-have' && !optionalCue;
+    const priority = priorityValid ? (source === 'inferred' && priorityRaw === 'must-have' ? 'should-have' : priorityRaw) : 'should-have';
+    const flags = [];
+    if (!priorityValid) flags.push('invalid_priority_defaulted');
+    if (!focused && evidenceMatched) flags.push(families.length > 1 ? 'evidence_contains_multiple_actions' : 'quote_does_not_anchor_one_outcome');
+    if (archetype === 'file_upload' && !/\b(?:upload|uploads|uploading|submit|submits|submitting|accept|accepts|attaching|attach|attaches|select|selects|provide|provides)\b/i.test(idea)) flags.push('upload_intent_needs_review');
+    if (archetype === 'generative_ai' && !/\b(?:ai|artificial intelligence|large language model|llm|machine learning|foundation model)\b/i.test(idea)) flags.push('ai_intent_needs_review');
+    if (archetype === 'search' && !/\b(?:search|find|filter|lookup|look\s+up|browse|retrieve)\b/i.test(idea)) flags.push('search_intent_needs_review');
+    const idBase = slugifyCapabilityLabel(label);
+    const occurrence = (seen.get(idBase) || 0) + 1;
+    seen.set(idBase, occurrence);
+    return {
+      id: occurrence === 1 ? idBase : `${idBase}-${occurrence}`,
+      label,
+      modelLabel: item.variantMerged ? item.modelLabel : modelLabel,
+      labelSource: item.variantMerged ? 'merged-variant-evidence' : codeLabel ? (focused ? 'evidence-derived' : 'model-code-unresolved') : 'model',
+      archetype,
+      priority,
+      source,
+      evidence,
+      evidenceTextMatch: exact,
+      evidenceMatchMode: matchMode,
+      evidenceSpecific: focused,
+      evidenceActionFamilies: families,
+      evidenceStatus: !evidence ? 'no-quote-inferred' : !evidenceMatched ? 'quote-not-found' : !singleFamily ? 'quote-contains-multiple-actions' : !focused ? 'quote-does-not-anchor-one-outcome' : matchMode === 'exact' ? 'quote-focused-needs-semantic-review' : `${matchMode}-focused-needs-semantic-review`,
+      semanticEvidenceReviewRequired: true,
+      priorityNeedsReview,
+      archetypeNeedsReview: archetype === 'unclassified' || flags.some((flag) => flag.endsWith('needs_review')),
+      reviewFlags: flags,
+      labelIsArchetypeCode: codeLabel,
+      automaticRepairEligible: false
+    };
+  });
+}
+export function validateV27ToolPayload(input) {
+  const errors = [];
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return { valid: false, errors: ['toolUse.input must be an object'], capabilities: [] };
+  for (const key of Object.keys(input)) if (key !== 'capabilities') errors.push(`Unexpected root field: ${key}`);
+  if (!Array.isArray(input.capabilities)) return { valid: false, errors: [...errors, 'capabilities must be an array'], capabilities: [] };
+  if (input.capabilities.length > 25) errors.push(`Capability count ${input.capabilities.length} exceeds safety ceiling 25; nothing was truncated`);
+  const allowed = new Set(['label', 'priority', 'evidence']);
+  input.capabilities.forEach((item, index) => {
+    const prefix = `capabilities[${index}]`;
+    if (!item || typeof item !== 'object' || Array.isArray(item)) { errors.push(`${prefix} must be an object`); return; }
+    for (const key of Object.keys(item)) if (!allowed.has(key)) errors.push(`${prefix} has unexpected field: ${key}`);
+    for (const field of ['label', 'priority', 'evidence']) if (item[field] === undefined || item[field] === null) errors.push(`${prefix}.${field} is required`);
+    if (typeof item.label !== 'string' || !item.label.trim()) errors.push(`${prefix}.label must be a non-empty string`);
+    if (typeof item.priority !== 'string' || !PRIORITIES_V27.includes(item.priority)) errors.push(`${prefix}.priority is invalid`);
+    if (typeof item.evidence !== 'string') errors.push(`${prefix}.evidence must be a string`);
+  });
+  return { valid: errors.length === 0, errors, capabilities: input.capabilities };
+}
+
+export function auditInvoiceCapabilities(capabilities) {
+  return EXPECTED_INVOICE_CAPABILITIES_V27.map((expected) => {
+    const candidates = capabilities.filter((item) => item.priority === 'must-have' && item.evidenceSpecific && item.evidenceActionFamilies.includes(expected.family) && item.archetype === expected.archetype);
+    const ambiguous = capabilities.filter((item) => item.priority === 'must-have' && !item.evidenceSpecific && item.evidenceActionFamilies.includes(expected.family));
+    const status = candidates.length ? 'possible-distinct-match-needs-human-review' : ambiguous.length ? 'merged-or-broad-evidence-needs-review' : 'missing-from-extraction';
+    return { ...expected, status, candidateIds: candidates.map((item) => item.id), ambiguousCandidateIds: ambiguous.map((item) => item.id), automaticRepairEligible: false };
+  });
+}
+
+export function assessGeneralReference(capabilities, reference) {
+  const expected = [...new Set(reference.expectedArchetypes)];
+  const observed = new Set(capabilities.filter((item) => item.priority === 'must-have' && item.evidenceSpecific && !item.archetypeNeedsReview).map((item) => item.archetype));
+  const matched = expected.filter((item) => observed.has(item));
+  return { expectedArchetypes: expected, matchedArchetypes: matched, missingArchetypes: expected.filter((item) => !observed.has(item)), valid: matched.length === expected.length };
+}
+
+export function summarizeV27Capabilities(capabilities) {
+  const summary = { count: capabilities.length, explicitFocused: 0, focusedExactQuotes: 0, focusedNormalizedQuotes: 0, focusedCoordinatedQuotes: 0, inferredOrUnfocused: 0, exactQuoteButUnfocused: 0, mustHave: 0, shouldHave: 0, niceToHave: 0, invalidArchetype: 0, invalidPriority: 0, codeLabels: 0, reviewFlags: 0 };
+  for (const item of capabilities) {
+    if (item.source === 'explicit' && item.evidenceSpecific) {
+      summary.explicitFocused += 1;
+      if (item.evidenceMatchMode === 'exact') summary.focusedExactQuotes += 1;
+      else if (item.evidenceMatchMode === 'inflection-normalized') summary.focusedNormalizedQuotes += 1;
+      else if (item.evidenceMatchMode === 'coordinated-phrase') summary.focusedCoordinatedQuotes += 1;
+    } else summary.inferredOrUnfocused += 1;
+    if (item.evidenceTextMatch && !item.evidenceSpecific) summary.exactQuoteButUnfocused += 1;
+    if (item.priority === 'must-have') summary.mustHave += 1; else if (item.priority === 'should-have') summary.shouldHave += 1; else if (item.priority === 'nice-to-have') summary.niceToHave += 1; else summary.invalidPriority += 1;
+    if (item.archetype === 'unclassified') summary.invalidArchetype += 1;
+    if (item.labelIsArchetypeCode) summary.codeLabels += 1;
+    if (item.reviewFlags.length) summary.reviewFlags += 1;
+  }
+  return summary;
+}

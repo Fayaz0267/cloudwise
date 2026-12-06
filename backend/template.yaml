@@ -19,7 +19,9 @@ Parameters:
 Globals:
   Function:
     Runtime: nodejs22.x
-    Timeout: 35
+    # API Gateway HTTP APIs cut integrations off at 30 s. A longer Lambda timeout only hides the
+    # real failure behind a generic 503, so stay just under the gateway limit.
+    Timeout: 29
     MemorySize: 512
 
 Resources:
@@ -71,6 +73,24 @@ Resources:
             ApiId: !Ref CloudWiseApi
             Path: /health
             Method: GET
+        Discover:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudWiseApi
+            Path: /discover
+            Method: POST
+        Validate:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudWiseApi
+            Path: /validate
+            Method: POST
+        Improve:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudWiseApi
+            Path: /improve
+            Method: POST
         Repair:
           Type: HttpApi
           Properties:

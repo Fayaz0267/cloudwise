@@ -1,23 +1,25 @@
 import { preflightIdea, validateArchitecture } from './architecture-rules.mjs';
-import { analyzeFeatureCoverage } from './feature-coverage.mjs';
 import { repairArchitecture, resolveRepairIdea } from './architecture-repair.mjs';
-import { buildPricingEstimate, getPricingApiRegion, PRICING_REGION } from './pricing-engine.mjs';
+import { buildPricingEstimate, getPricingApiRegion } from './pricing-engine.mjs';
 import { getAwsRateBook } from './pricing-provider.mjs';
 import { normalizePlan } from './architecture-normalizer.mjs';
 import { buildServiceCataloguePrompt } from './service-catalogue.mjs';
 import { parseModelJson } from './model-output.mjs';
 import { acceptCurrentInterpretation, assessDiscoveryReadiness, buildArchitectureRequirementBrief, buildDiscoveryAcknowledgement, chooseNextDiscoveryQuestion, extractExplicitRequirementsFromMessages, hasExplicitProceedIntent, mergeRequirementSpecs, normalizeRequirementSpec } from './requirement-discovery.mjs';
 import { DISCOVERY_TOOL_CONFIG, extractDiscoveryToolInput } from './discovery-model-output.mjs';
-import { buildLocalDiscoveryFallback, classifyLocalDiscoveryIntent, sanitizeDiscoveryHistory, sendWithBoundedRetry } from './discovery-reliability.mjs';
+import { buildLocalDiscoveryFallback, classifyLocalDiscoveryIntent, sanitizeDiscoveryHistory, sendWithBoundedRetry, toConverseMessages } from './discovery-reliability.mjs';
 
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.3.1';
 const REGION = process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || 'ap-south-1';
 const MODEL_ID = process.env.BEDROCK_MODEL_ID || 'apac.amazon.nova-lite-v1:0';
 const MAX_IDEA_LENGTH = 1200;
-const MAX_MODEL_NODES = 12;
 const MAX_MODEL_OUTPUT_TOKENS = 5000;
 const MAX_NODES = 15;
-const MAX_DISCOVERY_HISTORY = 30;
+// Evidence history keeps every user message (the only source of confirmed requirements).
+const MAX_DISCOVERY_HISTORY = 120;
+// The model only needs the most recent turns; the full user transcript is in its context block.
+const MAX_DISCOVERY_MODEL_MESSAGES = 12;
+const MAX_DISCOVERY_TRANSCRIPT_CHARS = 14000;
 const MAX_DISCOVERY_MESSAGE_LENGTH = 1200;
 
 const SCENARIOS = {
@@ -273,6 +275,23 @@ export const handler = async (event = {}) => {
   }
 };
 
+// Keep the first message (the original idea) and the newest messages when the transcript is long.
+export function buildUserTranscript(messages, maxChars) {
+  const lines = messages.map((item, index) => `${index + 1}. ${item}`);
+  const full = lines.join('\n');
+  if (full.length <= maxChars) return full;
+  const head = lines[0].slice(0, Math.floor(maxChars / 4));
+  const marker = '\n[earlier messages omitted]\n';
+  const tail = [];
+  let used = head.length + marker.length;
+  for (let i = lines.length - 1; i >= 1; i -= 1) {
+    if (used + lines[i].length + 1 > maxChars) break;
+    tail.unshift(lines[i]);
+    used += lines[i].length + 1;
+  }
+  return `${head}${marker}${tail.join('\n')}`;
+}
+
 export async function discoverRequirements({ message, history = [], spec = {}, dependencies = {} }) {
   const safeHistory = sanitizeDiscoveryHistory(history, { maxMessages: MAX_DISCOVERY_HISTORY, maxChars: MAX_DISCOVERY_MESSAGE_LENGTH });
   const priorUserMessages = [...safeHistory.filter(item => item.role === 'user').map(item => item.content), message];
@@ -318,9 +337,10 @@ CONVERSATION:
 OUTPUT:
 Call submit_discovery_turn with intent, optional message, optional nextQuestion, and a partial spec update. Include only changed fields. Do not repeat unchanged fields. Include replaceFields only for explicit full-field corrections. The server merges and validates the result.`;
 
-  const userTranscript = priorUserMessages.map((item, index) => `${index + 1}. ${item}`).join('\n').slice(0, 14000);
+  const userTranscript = buildUserTranscript(priorUserMessages, MAX_DISCOVERY_TRANSCRIPT_CHARS);
   const context = `CURRENT STRUCTURED REQUIREMENT NOTES (product data; update rather than discard):\n${JSON.stringify(normalizedSpec)}\n\nFULL USER-ONLY TRANSCRIPT (evidence source):\n${userTranscript}\n\nLATEST USER MESSAGE:\n${message}${acceptedProposalContext}`;
-  const modelMessages = safeHistory.map(item => ({ role: item.role, content: [{ text: item.content }] }));
+  const modelMessages = toConverseMessages(safeHistory, { maxMessages: MAX_DISCOVERY_MODEL_MESSAGES, maxChars: MAX_DISCOVERY_MESSAGE_LENGTH })
+    .map(item => ({ role: item.role, content: [{ text: item.content }] }));
   if (modelMessages.length && modelMessages.at(-1).role === 'user') {
     const last = modelMessages.pop();
     modelMessages.push({ role: 'user', content: [{ text: `${last.content[0].text}\n\n${context}` }] });
@@ -347,7 +367,8 @@ Call submit_discovery_turn with intent, optional message, optional nextQuestion,
   } catch (error) {
     console.warn('CloudWise discovery switched to local fallback', {
       name: error?.name,
-      code: error?.code || error?.name || 'MODEL_UNAVAILABLE'
+      code: error?.code || error?.name || 'MODEL_UNAVAILABLE',
+      message: String(error?.message || '').slice(0, 160)
     });
     return buildLocalDiscoveryFallback({ message, history: safeHistory, spec: normalizedSpec, error });
   }

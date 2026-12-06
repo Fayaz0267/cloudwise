@@ -195,7 +195,11 @@ test('local fallback does not treat a direct knowledge question as a project req
   });
   assert.equal(turn.intent, 'question');
   assert.equal(turn.readiness.ready, false);
-  assert.match(turn.message, /temporarily unavailable/i);
+  // v1.3.1: an expired-credentials failure is permanent until the user signs in again, so it must
+  // not be described as a temporary outage.
+  assert.equal(turn.fallbackKind, 'credentials');
+  assert.match(turn.message, /credentials/i);
+  assert.doesNotMatch(turn.message, /temporarily unavailable/i);
 });
 
 test('accepted assumption values survive a sparse follow-up model response', async () => {

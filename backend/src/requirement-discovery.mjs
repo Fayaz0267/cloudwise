@@ -45,16 +45,25 @@ function comparable(value) {
     .trim();
 }
 
+// v1.3.1: a quote must match whole words (so "ai" cannot be "found" inside "email") and be at
+// least 3 characters long (so a one-letter "quote" cannot confirm a requirement).
 function hasSourceEvidence(quote, messages) {
   const normalizedQuote = comparable(quote);
-  return Boolean(normalizedQuote && messages.some(message => comparable(message).includes(normalizedQuote)));
+  if (normalizedQuote.length < 3) return false;
+  const padded = ` ${normalizedQuote} `;
+  return messages.some(message => ` ${comparable(message)} `.includes(padded));
 }
 
+// Negation must directly govern the action ("do not start building", "wait, don't use defaults").
+// An unrelated negative earlier in the sentence ("I do not know the budget, just start building")
+// is not a refusal. "don't wait" is an instruction to proceed, so it is neutralised first.
+const NEGATED_PROCEED = /\b(?:do not|don t|dont|never|stop|wait|hold off|not yet|no need to)\b(?:\s+\w+){0,2}?\s+(?:start|starting|build|building|proceed|proceeding|go ahead|use|using|defaults?)\b/;
+const POSITIVE_PROCEED = /\b(nothing more|nothing else|no more (?:questions|details|requirements)|that s all|thats all|just start(?: building)?|start building|build it|go ahead|proceed|use (?:the )?defaults?|you decide|your choice|whatever you recommend|no additional requirements)\b/;
+
 export function hasExplicitProceedIntent(message) {
-  const text = comparable(message);
-  const negated = /\b(?:do not|don t|dont|never|not|stop|wait|hold off|don t start|dont start)\b.{0,35}\b(?:start|build|proceed|defaults?|go ahead)\b/.test(text);
-  if (negated) return false;
-  return /\b(nothing more|nothing else|no more (?:questions|details|requirements)|that s all|thats all|just start(?: building)?|start building|build it|go ahead|proceed|use (?:the )?defaults?|you decide|your choice|whatever you recommend|no additional requirements)\b/.test(text);
+  const text = comparable(message).replace(/\b(?:do not|don t|dont|no need to) wait\b/g, 'proceed');
+  if (NEGATED_PROCEED.test(text)) return false;
+  return POSITIVE_PROCEED.test(text);
 }
 
 export function createEmptyRequirementSpec() {
@@ -270,7 +279,7 @@ export function extractExplicitRequirementsFromMessages(userMessages = []) {
         found.push({ label, quote: match[0] });
       }
     }
-    const isAudienceCorrection = /\b(?:actually|correction|instead|only|replace|not .*? but|rather than)\b/i.test(message);
+    const isAudienceCorrection = /\b(?:actually|correction|instead|replace|rather than|not .*? but)\b/i.test(message);
     if (isAudienceCorrection && found.length) {
       audiences.splice(0, audiences.length, ...found.map(item => item.label));
       audienceEvidence = found[0].quote;
@@ -288,7 +297,7 @@ export function extractExplicitRequirementsFromMessages(userMessages = []) {
     spec.roles = cleanList(spec.targetUsers);
   }
 
-  const scalePattern = /\b\d[\d,]*(?:\.\d+)?\s*(?:students?|teachers?|parents?|users?|employees?|citizens?|patients?|customers?)\b/i;
+  const scalePattern = /\b\d[\d,]*(?:\.\d+)?(?:\s?k\b|\s?thousand\b)?\s*(?:students?|teachers?|parents?|users?|employees?|citizens?|patients?|customers?)\b/i;
   for (const message of messages) {
     const match = firstMatch(message, scalePattern);
     if (match) {

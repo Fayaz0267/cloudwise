@@ -313,7 +313,7 @@ test('legacy keyword checks cannot bypass a lower-priority ledger item', () => {
   const result = repairArchitecture(idea, plan);
   assert.equal(result.ok, true);
   assert.equal(result.changed, false);
-  assert.ok(!result.plan.nodes.some(item => item.service === 'dynamodb'));
+  assert.ok(!result.plan.nodes.some(item => item.service === 'dynamodb')); 
 });
 
 test('repair preserves inferred must-have transcript capability when saved idea text omits that phrase', () => {

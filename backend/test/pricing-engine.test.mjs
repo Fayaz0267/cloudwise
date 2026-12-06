@@ -308,7 +308,7 @@ test('keeps CloudFront and unresolved Cognito/Scheduler/SES pricing gaps explici
   assert.ok(low.unpricedServices.some(item => item.service === 'scheduler'));
   assert.ok(low.unpricedServices.some(item => item.service === 'cognito'));
   assert.ok(low.missingComponents.some(item => item.title === 'CloudFront HTTPS requests'));
-  assert.ok(low.missingComponents.some(item => item.title === 'CloudFront outbound data transfer'));
+  assert.ok(low.missingComponents.some(item => item.title === 'CloudFront outbound data transfer')); 
   assert.ok(low.missingComponents.some(item => item.title === 'Amazon SES outbound email'));
   assert.equal(low.status, 'partial');
   assert.ok(low.notIncluded.some(item => item.includes('CloudFront origin')));
