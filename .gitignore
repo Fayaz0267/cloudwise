@@ -1,0 +1,43 @@
+@'
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build and test output
+dist/
+**/dist/
+coverage/
+
+# Environment files and local AWS configuration
+.env
+.env.*
+!.env.example
+.aws/
+.aws-sam/
+**/.aws/
+**/.aws-sam/
+
+# Credential and private-key files
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs
+*.log
+npm-debug.log*
+
+# Old local Bedrock experiments and pricing scratch files
+/bedrock-*-results.json
+/bedrock-test.json
+/bedrock-tool-test*.json
+/tool-result.json
+/lambda-APS3-*.json
+/lambda-price-filter.json
+/BEDROCK-TOOL-SPIKE-V2*.md
+/BEDROCK-SPIKE-README.txt
+'@ | Set-Content -Encoding utf8 .gitignore# Historical Bedrock experiments
+/backend/scripts/audit-v2-8-results-v2-9.mjs
+/backend/scripts/bedrock-tool-spike-v2-*.mjs
+/backend/scripts/cleanup-old-bedrock-spikes.ps1
+/backend/test/bedrock-tool-spike-v2-*.test.mjs

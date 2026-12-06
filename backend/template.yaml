@@ -1,0 +1,90 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: CloudWise beginner-friendly AWS architecture explainer API
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Default: apac.amazon.nova-lite-v1:0
+    Description: Bedrock model or inference profile ID enabled for this account.
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: Set this to the deployed frontend origin before production use.
+  PricingApiRegion:
+    Type: String
+    Default: us-east-1
+    Description: AWS Price List API endpoint region. Product pricing is still filtered for the Mumbai workload region.
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 35
+    MemorySize: 512
+
+Resources:
+  CloudWiseApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 1
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowHeaders:
+          - content-type
+        AllowMethods:
+          - POST
+          - GET
+          - OPTIONS
+        MaxAge: 600
+
+  CloudWiseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src/index.handler
+      Environment:
+        Variables:
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          ALLOWED_ORIGIN: !Ref AllowedOrigin
+          AWS_PRICING_API_REGION: !Ref PricingApiRegion
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+                - pricing:GetProducts
+              Resource: '*'
+      Events:
+        Design:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudWiseApi
+            Path: /design
+            Method: POST
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudWiseApi
+            Path: /health
+            Method: GET
+        Repair:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudWiseApi
+            Path: /repair
+            Method: POST
+        Pricing:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudWiseApi
+            Path: /pricing
+            Method: POST
+
+Outputs:
+  ApiUrl:
+    Description: CloudWise API base URL
+    Value: !Sub 'https://${CloudWiseApi}.execute-api.${AWS::Region}.amazonaws.com'

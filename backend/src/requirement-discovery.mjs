@@ -1,0 +1,572 @@
+const MAX_TEXT = 700;
+const MAX_ITEMS = 12;
+const STATUS_VALUES = new Set(['confirmed', 'inferred', 'assumed', 'unknown']);
+
+export const DISCOVERY_REQUIRED_FIELDS = Object.freeze([
+  'problem',
+  'targetUsers',
+  'capabilities',
+  'workflows',
+  'dataDecision',
+  'securityDecision'
+]);
+
+const TEXT_FIELDS = [
+  'problem', 'dataDecision', 'securityDecision', 'scale', 'budget', 'constraints'
+];
+const ARRAY_FIELDS = [
+  'targetUsers', 'roles', 'capabilities', 'workflows', 'dataEntities',
+  'integrations', 'outOfScope', 'acceptanceCriteria'
+];
+const ALL_FIELDS = [...TEXT_FIELDS, ...ARRAY_FIELDS];
+
+const SAFE_DEFAULTS = Object.freeze({
+  dataDecision: 'Use data-minimizing defaults: store only the account and app content needed for the stated features, and do not collect unrelated personal or sensitive information.',
+  securityDecision: 'Use CloudWise secure defaults: managed authentication, no plaintext password storage, encryption in transit and at rest where supported, and least-privilege access so users cannot access other users’ private data.'
+});
+
+function cleanText(value, max = MAX_TEXT) {
+  return typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, max) : '';
+}
+
+function cleanList(value) {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.map(item => cleanText(item, 240)).filter(Boolean))].slice(0, MAX_ITEMS);
+}
+
+// Compare source quotes without letting punctuation, apostrophes or line breaks
+// cause an otherwise verbatim quote to fail validation.
+function comparable(value) {
+  return cleanText(value, 1600)
+    .normalize('NFKC')
+    .toLocaleLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+function hasSourceEvidence(quote, messages) {
+  const normalizedQuote = comparable(quote);
+  return Boolean(normalizedQuote && messages.some(message => comparable(message).includes(normalizedQuote)));
+}
+
+export function hasExplicitProceedIntent(message) {
+  const text = comparable(message);
+  const negated = /\b(?:do not|don t|dont|never|not|stop|wait|hold off|don t start|dont start)\b.{0,35}\b(?:start|build|proceed|defaults?|go ahead)\b/.test(text);
+  if (negated) return false;
+  return /\b(nothing more|nothing else|no more (?:questions|details|requirements)|that s all|thats all|just start(?: building)?|start building|build it|go ahead|proceed|use (?:the )?defaults?|you decide|your choice|whatever you recommend|no additional requirements)\b/.test(text);
+}
+
+export function createEmptyRequirementSpec() {
+  const fieldStatus = Object.fromEntries(ALL_FIELDS.map(field => [field, 'unknown']));
+  const evidence = Object.fromEntries(ALL_FIELDS.map(field => [field, '']));
+  return {
+    problem: '', targetUsers: [], roles: [], capabilities: [], workflows: [],
+    dataEntities: [], dataDecision: '', integrations: [], securityDecision: '',
+    scale: '', budget: '', constraints: '', outOfScope: [], acceptanceCriteria: [],
+    fieldStatus, evidence, assumptions: [], unknowns: [],
+    acceptedAssumptions: [], acceptedAssumptionEvidence: '', replaceFields: []
+  };
+}
+
+export function normalizeRequirementSpec(raw = {}, userMessages = []) {
+  const spec = createEmptyRequirementSpec();
+  const users = userMessages.map(comparable).filter(Boolean);
+  for (const field of TEXT_FIELDS) spec[field] = cleanText(raw?.[field]);
+  for (const field of ARRAY_FIELDS) spec[field] = cleanList(raw?.[field]);
+
+  for (const field of ALL_FIELDS) {
+    const proposed = STATUS_VALUES.has(raw?.fieldStatus?.[field]) ? raw.fieldStatus[field] : 'unknown';
+    const evidence = cleanText(raw?.evidence?.[field], 260);
+    const hasEvidence = hasSourceEvidence(evidence, users);
+    // A model may mark a field confirmed only when it supplies a verifiable
+    // quote from a user's message. Punctuation/formatting differences are OK.
+    spec.fieldStatus[field] = proposed === 'confirmed' && hasEvidence
+      ? 'confirmed'
+      : proposed === 'confirmed' ? 'inferred' : proposed;
+    spec.evidence[field] = hasEvidence ? evidence : '';
+  }
+
+  spec.assumptions = cleanList(raw?.assumptions);
+  spec.unknowns = cleanList(raw?.unknowns);
+
+  const acceptanceEvidence = cleanText(raw?.acceptedAssumptionEvidence, 260);
+  const acceptanceWasExplicit = hasSourceEvidence(acceptanceEvidence, users);
+  spec.acceptedAssumptionEvidence = acceptanceWasExplicit ? acceptanceEvidence : '';
+  spec.acceptedAssumptions = acceptanceWasExplicit
+    ? cleanList(raw?.acceptedAssumptions).filter(field => ALL_FIELDS.includes(field))
+    : [];
+
+  return spec;
+}
+
+/**
+ * Merge the model's latest proposal with the previous structured notes.
+ * A model omission or downgrade must not erase a previously confirmed field.
+ * A new, source-grounded confirmation may replace an older value (a correction).
+ */
+export function mergeRequirementSpecs(previousRaw = {}, candidateRaw = {}, userMessages = []) {
+  const previous = normalizeRequirementSpec(previousRaw, userMessages);
+  const candidate = normalizeRequirementSpec(candidateRaw, userMessages);
+  const merged = createEmptyRequirementSpec();
+  const replaceFields = new Set(Array.isArray(candidateRaw?.replaceFields)
+    ? candidateRaw.replaceFields.filter(field => ALL_FIELDS.includes(field))
+    : []);
+
+  for (const field of ALL_FIELDS) {
+    const previousValue = previous[field];
+    const candidateValue = candidate[field];
+    const previousHasValue = Array.isArray(previousValue) ? previousValue.length > 0 : Boolean(previousValue);
+    const candidateHasValue = Array.isArray(candidateValue) ? candidateValue.length > 0 : Boolean(candidateValue);
+    const candidateConfirmed = candidate.fieldStatus[field] === 'confirmed' && candidateHasValue;
+    const previousConfirmed = previous.fieldStatus[field] === 'confirmed' && previousHasValue;
+    const previousAccepted = previous.fieldStatus[field] === 'assumed'
+      && previous.acceptedAssumptions.includes(field)
+      && previousHasValue;
+
+    if (candidateConfirmed) {
+      if (Array.isArray(previousValue) && Array.isArray(candidateValue) && previousHasValue && !replaceFields.has(field)) {
+        merged[field] = cleanList([...previousValue, ...candidateValue]);
+      } else {
+        merged[field] = candidateValue;
+      }
+      merged.fieldStatus[field] = 'confirmed';
+      merged.evidence[field] = candidate.evidence[field];
+    } else if (previousConfirmed) {
+      merged[field] = previousValue;
+      merged.fieldStatus[field] = 'confirmed';
+      merged.evidence[field] = previous.evidence[field];
+    } else if (previousAccepted) {
+      merged[field] = previousValue;
+      merged.fieldStatus[field] = 'assumed';
+      merged.evidence[field] = '';
+    } else if (candidateHasValue) {
+      merged[field] = candidateValue;
+      merged.fieldStatus[field] = candidate.fieldStatus[field];
+      merged.evidence[field] = candidate.evidence[field];
+    } else if (previousHasValue) {
+      merged[field] = previousValue;
+      merged.fieldStatus[field] = previous.fieldStatus[field];
+      merged.evidence[field] = previous.evidence[field];
+    }
+  }
+
+  merged.assumptions = cleanList([...previous.assumptions, ...candidate.assumptions]);
+  merged.unknowns = candidate.unknowns.length ? candidate.unknowns : previous.unknowns;
+  merged.acceptedAssumptions = cleanList([...previous.acceptedAssumptions, ...candidate.acceptedAssumptions])
+    .filter(field => merged.fieldStatus[field] !== 'confirmed');
+  merged.acceptedAssumptionEvidence = candidate.acceptedAssumptionEvidence || previous.acceptedAssumptionEvidence;
+  return merged;
+}
+
+/**
+ * A clear proceed/defaults reply accepts the coach's current interpretation,
+ * but does not pretend the user specified every implementation detail. Any
+ * unresolved field with a proposed value becomes an accepted assumption. Data
+ * and security get conservative defaults only when the coach has no proposal.
+ */
+export function acceptCurrentInterpretation(specRaw = {}, message, userMessages = []) {
+  const spec = normalizeRequirementSpec(specRaw, userMessages);
+  if (!hasExplicitProceedIntent(message)) return spec;
+
+  const accepted = new Set(spec.acceptedAssumptions);
+  const assumptions = [...spec.assumptions];
+  for (const field of DISCOVERY_REQUIRED_FIELDS) {
+    const value = spec[field];
+    const hasValue = Array.isArray(value) ? value.length > 0 : Boolean(cleanText(value));
+    if (spec.fieldStatus[field] !== 'confirmed' && hasValue) {
+      spec.fieldStatus[field] = 'assumed';
+      spec.evidence[field] = '';
+      accepted.add(field);
+      assumptions.push(`The user asked CloudWise to proceed with the current ${field} interpretation; review it in the requirement summary.`);
+    }
+  }
+
+  for (const [field, fallback] of Object.entries(SAFE_DEFAULTS)) {
+    const hasValue = Boolean(cleanText(spec[field]));
+    if (spec.fieldStatus[field] !== 'confirmed' && !hasValue) {
+      spec[field] = fallback;
+      spec.fieldStatus[field] = 'assumed';
+      accepted.add(field);
+      assumptions.push(`CloudWise applied its conservative ${field === 'securityDecision' ? 'security' : 'data-minimization'} default after the user asked it to proceed.`);
+    }
+  }
+
+  spec.acceptedAssumptions = [...accepted].filter(field => spec.fieldStatus[field] !== 'confirmed');
+  spec.acceptedAssumptionEvidence = cleanText(message, 260);
+  spec.assumptions = cleanList(assumptions);
+  return spec;
+}
+
+
+
+const AUDIENCE_TERMS = Object.freeze([
+  [ /\bstudents?\b/gi, 'Students' ],
+  [ /\bteachers?\b/gi, 'Teachers' ],
+  [ /\bparents?\b/gi, 'Parents' ],
+  [ /\badministrators?\b|\badmins?\b/gi, 'Administrators' ],
+  [ /\bstaff\b/gi, 'Staff' ],
+  [ /\bfaculty\b/gi, 'Faculty' ],
+  [ /\bcitizens?\b/gi, 'Citizens' ],
+  [ /\bpatients?\b/gi, 'Patients' ],
+  [ /\bdoctors?\b/gi, 'Doctors' ],
+  [ /\bcustomers?\b/gi, 'Customers' ],
+  [ /\bemployees?\b/gi, 'Employees' ],
+  [ /\bresidents?\b/gi, 'Residents' ],
+  [ /\blearners?\b/gi, 'Learners' ],
+  [ /\binstructors?\b/gi, 'Instructors' ],
+  [ /\bguardians?\b/gi, 'Guardians' ],
+  [ /\bvendors?\b/gi, 'Vendors' ],
+  [ /\bsellers?\b/gi, 'Sellers' ],
+  [ /\bbuyers?\b/gi, 'Buyers' ],
+  [ /\bdrivers?\b/gi, 'Drivers' ],
+  [ /\bpatients?\b/gi, 'Patients' ],
+  [ /\bmembers?\b/gi, 'Members' ],
+  [ /\bsubscribers?\b/gi, 'Subscribers' ]
+]);
+
+function firstMatch(message, pattern) {
+  const flags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
+  return [...message.matchAll(new RegExp(pattern.source, flags))][0] || null;
+}
+
+function evidenceSpan(message, patterns, padding = 38) {
+  const matches = patterns.map(pattern => firstMatch(message, pattern)).filter(Boolean);
+  if (!matches.length) return '';
+  const start = Math.min(...matches.map(match => match.index));
+  const end = Math.max(...matches.map(match => match.index + match[0].length));
+  let from = Math.max(0, start - padding);
+  let to = Math.min(message.length, end + padding);
+  if (to - from > 260) {
+    from = Math.max(0, Math.min(start, to - 260));
+    to = Math.min(message.length, from + 260);
+  }
+  return message.slice(from, to).trim();
+}
+
+function sentenceContaining(message, pattern) {
+  const sentence = message.split(/(?<=[.!?])\s+|\n+/).find(part => pattern.test(part));
+  return cleanText(sentence || '', 260);
+}
+
+/**
+ * Deterministically recover plain, explicit facts from the complete user transcript.
+ * The model remains useful for nuanced interpretation, but it must not be the
+ * only mechanism that notices users/features already stated in the first turn.
+ */
+export function extractExplicitRequirementsFromMessages(userMessages = []) {
+  const spec = createEmptyRequirementSpec();
+  const messages = (Array.isArray(userMessages) ? userMessages : [])
+    .filter(value => typeof value === 'string' && value.trim());
+
+  const audiences = [];
+  let audienceEvidence = '';
+  let audienceWasCorrected = false;
+  for (const message of messages) {
+    const found = [];
+    for (const [pattern, label] of AUDIENCE_TERMS) {
+      const match = firstMatch(message, pattern);
+      if (match && !/\b(?:not|no|without|exclude|instead of)\s+$/i.test(message.slice(Math.max(0, match.index - 18), match.index))) {
+        found.push({ label, quote: match[0] });
+      }
+    }
+    const isAudienceCorrection = /\b(?:actually|correction|instead|only|replace|not .*? but|rather than)\b/i.test(message);
+    if (isAudienceCorrection && found.length) {
+      audiences.splice(0, audiences.length, ...found.map(item => item.label));
+      audienceEvidence = found[0].quote;
+      audienceWasCorrected = true;
+    } else {
+      audiences.push(...found.map(item => item.label));
+      audienceEvidence ||= found[0]?.quote || '';
+    }
+  }
+  spec.targetUsers = cleanList(audiences);
+  if (audienceWasCorrected) spec.replaceFields = ['targetUsers'];
+  if (spec.targetUsers.length) {
+    spec.fieldStatus.targetUsers = 'confirmed';
+    spec.evidence.targetUsers = audienceEvidence;
+    spec.roles = cleanList(spec.targetUsers);
+  }
+
+  const scalePattern = /\b\d[\d,]*(?:\.\d+)?\s*(?:students?|teachers?|parents?|users?|employees?|citizens?|patients?|customers?)\b/i;
+  for (const message of messages) {
+    const match = firstMatch(message, scalePattern);
+    if (match) {
+      const normalizedCount = match[0].replace(/\s+/g, ' ').trim();
+      spec.scale = `Expected initial audience: ${normalizedCount}.`;
+      spec.fieldStatus.scale = 'confirmed';
+      spec.evidence.scale = match[0];
+    }
+  }
+
+  const loginPattern = /\b(?:log\s*in|sign\s*in|login|authenticate|authenticated account|personal account)\b/i;
+  const viewPattern = /\b(?:view|look at|see|check|access|track|monitor)\b/i;
+  const progressPattern = /\b(?:academic )?progress\b/i;
+  const attendancePattern = /\battendance\b/i;
+  const feesPattern = /\bfees?\b/i;
+  const capabilities = [];
+  const dataEntities = [];
+  const evidenceGroups = [];
+  let featureEvidence = '';
+  let authEvidence = '';
+  let viewEvidence = '';
+
+  for (const message of messages) {
+    const hasViewIntent = viewPattern.test(message);
+    const login = firstMatch(message, loginPattern);
+    if (login) {
+      capabilities.push('Sign in using an individual account');
+      authEvidence ||= login[0];
+    }
+
+    const featureChecks = [
+      [progressPattern, 'View academic progress', 'Academic progress'],
+      [attendancePattern, 'View attendance records', 'Attendance records'],
+      [feesPattern, 'View fee details and status', 'Fee details']
+    ];
+    const matchedFeaturePatterns = [];
+    for (const [pattern, capability, entity] of featureChecks) {
+      const match = firstMatch(message, pattern);
+      if (match && hasViewIntent) {
+        capabilities.push(capability);
+        dataEntities.push(entity);
+        matchedFeaturePatterns.push(pattern);
+      }
+    }
+
+    if (hasViewIntent && matchedFeaturePatterns.length) {
+      featureEvidence ||= evidenceSpan(message, [viewPattern, ...matchedFeaturePatterns], 32);
+    }
+    // Capture common user actions beyond the initial feature vocabulary. This
+    // is deliberately conservative: only explicit action verbs with objects
+    // are added, and negated actions are not treated as requested features.
+    const genericActionPattern = /\b(?:can|must be able to|should be able to|need to be able to)\s+((?:create|edit|update|delete|upload|download|search|filter|submit|book|schedule|approve|manage|pay|purchase|share|comment|message|report|export|import|compare|request|review|assign|publish|follow)\s+[^.!?;\n]{1,90})/gi;
+    for (const action of message.matchAll(genericActionPattern)) {
+      const prefix = message.slice(Math.max(0, action.index - 24), action.index);
+      if (/\b(?:not|don t|dont|do not|never|without|no longer)\b/i.test(prefix)) continue;
+      const phrase = cleanText(action[1], 180).replace(/\b(?:and|or)\s*$/i, '').trim();
+      if (phrase) capabilities.push(phrase.charAt(0).toUpperCase() + phrase.slice(1));
+    }
+    if (login && hasViewIntent && matchedFeaturePatterns.length) {
+      const evidence = evidenceSpan(message, [loginPattern, viewPattern, ...matchedFeaturePatterns], 32);
+      viewEvidence ||= evidence;
+      evidenceGroups.push(evidence);
+    }
+  }
+
+  spec.capabilities = cleanList(capabilities);
+  spec.dataEntities = cleanList(dataEntities);
+  if (spec.capabilities.length) {
+    const capabilityEvidence = evidenceGroups[0] || featureEvidence || authEvidence;
+    spec.fieldStatus.capabilities = 'confirmed';
+    spec.evidence.capabilities = capabilityEvidence || authEvidence;
+  }
+
+  if (dataEntities.length && featureEvidence) {
+    spec.dataDecision = `The app needs access to student account and record data: ${spec.dataEntities.join(', ').toLowerCase()}. The source and update process are not yet specified.`;
+    spec.fieldStatus.dataDecision = 'inferred';
+    spec.evidence.dataDecision = featureEvidence;
+  }
+
+  if (authEvidence && viewEvidence) {
+    spec.workflows = ['A student signs in and views the requested personal records.'];
+    spec.fieldStatus.workflows = 'confirmed';
+    spec.evidence.workflows = viewEvidence;
+    if (/\btheir\b|\bown\b|\bpersonal\b/i.test(viewEvidence)) {
+      spec.securityDecision = 'Users sign in with individual accounts and students can view their own records. Additional staff/admin permissions are not specified.';
+      spec.fieldStatus.securityDecision = 'confirmed';
+      spec.evidence.securityDecision = viewEvidence;
+    }
+  }
+
+  const staffUpdatePattern = /\b(?:teachers?|admins?|administrators?|staff|faculty)\b[^.!?\n]{0,100}\b(?:enter|update|manage|maintain|record|upload)\b|\b(?:enter|update|manage|maintain|record|upload)\b[^.!?\n]{0,100}\b(?:teachers?|admins?|administrators?|staff|faculty)\b/i;
+  const existingSourcePattern = /\b(?:existing|current|legacy)\b[^.!?\n]{0,100}\b(?:system|database|portal)\b|\b(?:import|sync|integrate|fetch)\b[^.!?\n]{0,100}\b(?:records|data|system|database)\b/i;
+  for (const message of messages) {
+    const staffUpdate = sentenceContaining(message, staffUpdatePattern);
+    const existingSource = sentenceContaining(message, existingSourcePattern);
+    if (staffUpdate) {
+      spec.dataDecision = 'Store student progress, attendance and fee records entered or updated by teachers/admin staff in this app.';
+      spec.fieldStatus.dataDecision = 'confirmed';
+      spec.evidence.dataDecision = staffUpdate;
+      spec.roles = cleanList([...spec.roles, ...( /\bteachers?\b/i.test(staffUpdate) ? ['Teachers'] : []), ...( /\b(?:admins?|administrators?)\b/i.test(staffUpdate) ? ['Administrators'] : []), ...( /\bstaff\b/i.test(staffUpdate) ? ['Staff'] : [])]);
+      if (authEvidence && viewEvidence) {
+        spec.workflows = ['Teachers/admin staff enter or update student records; students sign in and view their own records.'];
+        spec.fieldStatus.workflows = 'confirmed';
+        spec.evidence.workflows = staffUpdate;
+      }
+    }
+    if (existingSource) {
+      spec.dataDecision = 'Read or synchronize student progress, attendance and fee records from the existing system identified by the user.';
+      spec.fieldStatus.dataDecision = 'confirmed';
+      spec.evidence.dataDecision = existingSource;
+      spec.integrations = cleanList([...spec.integrations, 'Existing student information system']);
+    }
+  }
+
+  const problemPattern = /\b(?:shift|move|transition)\b[^.!?\n]{0,110}\b(?:offline|paper|manual|traditional)\b[^.!?\n]{0,110}\b(?:digitali[sz]\w*|online|digital)\b[^.!?\n]{0,110}/i;
+  const statedOutcomePattern = /\b(?:this|it|the app|the product)\s+(?:helps?|will help|aims? to|is intended to)\s+[^.!?\n]{5,220}/i;
+  const purposePattern = /\b(?:for|with)\s+(?:educational|learning|academic|business|healthcare|medical|retail|financial|community|government|logistics|hospitality)\s+purposes?\b/i;
+  const explicitGoalPattern = /\b(?:purpose|goal|objective|aim)\s+(?:of\s+(?:this|the)\s+(?:app|product|platform)\s+)?(?:is|:|will be)\s+[^.!?\n]{5,220}/i;
+  for (const message of messages) {
+    const transition = sentenceContaining(message, problemPattern);
+    const outcome = sentenceContaining(message, statedOutcomePattern);
+    const goal = sentenceContaining(message, explicitGoalPattern);
+    const purpose = firstMatch(message, purposePattern);
+    if (transition) {
+      spec.problem = /\bstudents?\b/i.test(transition)
+        ? 'Help students move from traditional offline processes to digital student profiles.'
+        : 'Move the stated offline process into a digital workflow.';
+      spec.fieldStatus.problem = 'confirmed';
+      spec.evidence.problem = transition;
+    } else if (outcome || goal) {
+      spec.problem = cleanText(outcome || goal, 260);
+      spec.fieldStatus.problem = 'confirmed';
+      spec.evidence.problem = outcome || goal;
+    } else if (purpose && !spec.problem && (spec.targetUsers.length || spec.capabilities.length)) {
+      const audience = spec.targetUsers.length ? spec.targetUsers.join(', ').toLowerCase() : 'users';
+      const features = spec.capabilities.length ? spec.capabilities.slice(0, 3).join(', ').toLowerCase() : 'the stated educational information';
+      spec.problem = `Provide a ${purpose[0].replace(/^for /i, '').replace(/ purposes?$/i, '')} digital experience for ${audience} to use ${features}.`;
+      spec.fieldStatus.problem = 'inferred';
+      spec.evidence.problem = purpose[0];
+    }
+  }
+
+  return spec;
+}
+
+/** Build an acknowledgement only; the server chooses the sole next question. */
+export function buildDiscoveryAcknowledgement(spec = {}, readiness = {}) {
+  const captured = [];
+  if (spec.problem) captured.push(`goal: ${cleanText(spec.problem, 180)}`);
+  if (Array.isArray(spec.targetUsers) && spec.targetUsers.length) captured.push(`users: ${spec.targetUsers.join(', ')}`);
+  if (spec.scale) captured.push(`scale: ${cleanText(spec.scale, 120)}`);
+  if (Array.isArray(spec.capabilities) && spec.capabilities.length) captured.push(`features: ${spec.capabilities.join(', ')}`);
+  if (Array.isArray(spec.workflows) && spec.workflows.length) captured.push(`workflow: ${spec.workflows[0]}`);
+  if (spec.dataDecision) captured.push(spec.fieldStatus?.dataDecision === 'confirmed' ? 'the record source and update approach' : 'that the app needs these records, with their source/update process still to clarify');
+  if (spec.securityDecision) captured.push('the sign-in and access approach');
+
+  if (!captured.length) return 'I understand you are describing a software project. I’ll capture each detail as you provide it.';
+  const summary = captured.slice(0, 5).join('; ');
+  return readiness.ready
+    ? `I’ve captured ${summary}. These details are retained in your requirement brief, which is ready for your review. I won’t ask you to repeat them.`
+    : `I’ve captured ${summary}. I’ll keep these details and ask only about something that is still missing.`;
+}
+
+const DISCOVERY_QUESTION_VARIANTS = Object.freeze({
+  problem: [
+    'What problem should this product solve, or what outcome should it help people achieve?',
+    'What should become easier or better for the people using this product?',
+    'What should a successful first version help users accomplish?'
+  ],
+  targetUsers: [
+    'Who will use this product most often?',
+    'Which types of people need to use or sign in to this product?',
+    'Who needs access to the app in the first version?'
+  ],
+  capabilities: [
+    'What are the main things users must be able to do in the app?',
+    'What are the first few tasks a user should complete in the app?',
+    'Which actions are essential for the first version?'
+  ],
+  workflows: [
+    'Who creates or updates these records, and what does a typical user do with them?',
+    'What does a typical user do from the moment they open the app to completing their main task?',
+    'Who does what in the normal day-to-day process?'
+  ],
+  dataDecision: [
+    'Who will provide and update the student records—will teachers or administrators enter them in this app, or should it connect to an existing school system?',
+    'Where should the app’s information come from, and who is responsible for keeping it current?',
+    'Should the first version let staff add records directly, import them, or connect to another system?'
+  ],
+  securityDecision: [
+    'Should each user see only their own information, and do different roles need separate access?',
+    'Which information must remain private, and who is allowed to view or change it?',
+    'Can I assume standard account sign-in and role-based access for the first version?'
+  ]
+});
+
+function discoveryQuestionField(value = '') {
+  const text = cleanText(value, 420).toLowerCase();
+  if (!text.includes('?')) return null;
+  if (/problem|outcome|solve|purpose|easier|better|accomplish/.test(text)) return 'problem';
+  if (/who will use|target user|audience|types of people|who needs access/.test(text)) return 'targetUsers';
+  if (/capabilit|feature|must be able|main things|first few tasks|actions are essential/.test(text)) return 'capabilities';
+  if (/workflow|steps|typical user|day.to.day|moment they open/.test(text)) return 'workflows';
+  if (/data|store|save|persist|record|import|source|update|staff enter|existing system/.test(text)) return 'dataDecision';
+  if (/security|sign.?in|privacy|access|credentials|private|role/.test(text)) return 'securityDecision';
+  return null;
+}
+
+export function chooseNextDiscoveryQuestion(readiness = {}, proposedQuestion = '', history = []) {
+  if (readiness.ready) return '';
+  const firstMissing = readiness.missingFields?.[0];
+  if (!firstMissing) return '';
+  const priorQuestions = (Array.isArray(history) ? history : [])
+    .filter(item => item?.role === 'assistant' && typeof item.content === 'string')
+    .flatMap(item => item.content.split(/\n+/).map(part => part.trim()).filter(part => part.includes('?')));
+  const priorForField = priorQuestions.filter(question => discoveryQuestionField(question) === firstMissing);
+  const proposed = cleanText(proposedQuestion, 420);
+  const proposedField = discoveryQuestionField(proposed);
+
+  if (!priorForField.length && proposed && proposedField === firstMissing) return proposed;
+  const variants = DISCOVERY_QUESTION_VARIANTS[firstMissing] || [];
+  const variantIndex = Math.min(priorForField.length, Math.max(0, variants.length - 1));
+  const selected = variants[variantIndex] || 'What is the most important remaining detail about how this product should work?';
+  if (priorForField.includes(selected)) {
+    return variants.find(question => !priorForField.includes(question)) || 'Would you like CloudWise to use a conservative default for this detail, or would you prefer to specify it?';
+  }
+  return selected;
+}
+
+export function assessDiscoveryReadiness(spec = {}) {
+  const accepted = new Set(Array.isArray(spec?.acceptedAssumptions) && spec?.acceptedAssumptionEvidence
+    ? spec.acceptedAssumptions
+    : []);
+  const missing = DISCOVERY_REQUIRED_FIELDS.filter(field => {
+    const value = Array.isArray(spec?.[field]) ? spec[field].length > 0 : Boolean(cleanText(spec?.[field]));
+    const confirmed = spec?.fieldStatus?.[field] === 'confirmed';
+    const acceptedAssumption = spec?.fieldStatus?.[field] === 'assumed' && accepted.has(field);
+    return !value || (!confirmed && !acceptedAssumption);
+  });
+  const labels = {
+    problem: 'the problem or outcome the product should address',
+    targetUsers: 'the people who will use the product',
+    capabilities: 'the core things users must be able to do',
+    workflows: 'the main user workflow',
+    dataDecision: 'what information the app needs to store (or confirmation that it stores none)',
+    securityDecision: 'sign-in, roles and privacy expectations'
+  };
+  const confirmedFields = DISCOVERY_REQUIRED_FIELDS.filter(field => spec?.fieldStatus?.[field] === 'confirmed').length;
+  const resolvedFields = DISCOVERY_REQUIRED_FIELDS.length - missing.length;
+  return {
+    ready: missing.length === 0,
+    missingFields: missing,
+    blockingGaps: missing.map(field => labels[field]),
+    requiredFields: DISCOVERY_REQUIRED_FIELDS.length,
+    confirmedFields,
+    resolvedFields,
+    acceptedAssumptionFields: DISCOVERY_REQUIRED_FIELDS.filter(field => accepted.has(field) && spec?.fieldStatus?.[field] === 'assumed')
+  };
+}
+
+export function buildArchitectureRequirementBrief(spec = {}) {
+  const readiness = assessDiscoveryReadiness(spec);
+  if (!readiness.ready) throw new Error('The requirement specification is not ready for architecture generation.');
+  const confirmed = {};
+  const acceptedAssumptions = {};
+  const optional = {};
+  const accepted = new Set(spec.acceptedAssumptions || []);
+  for (const field of ALL_FIELDS) {
+    const value = spec[field];
+    if (value === '' || (Array.isArray(value) && value.length === 0)) continue;
+    if (spec.fieldStatus?.[field] === 'confirmed') confirmed[field] = value;
+    else if (accepted.has(field)) acceptedAssumptions[field] = value;
+    else optional[field] = { value, status: spec.fieldStatus?.[field] || 'unknown' };
+  }
+  return JSON.stringify({
+    confirmedRequirements: confirmed,
+    userAcceptedAssumptions: acceptedAssumptions,
+    unconfirmedContext: optional,
+    assumptionsToReview: cleanList(spec.assumptions)
+  }, null, 2);
+}

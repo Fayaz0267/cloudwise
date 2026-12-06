@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Turn app ideas into beginner-friendly AWS architecture, diagrams and cost scenarios.">
+  <title>CloudWise — Build with clarity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup"><div class="brand-mark"><span class="cloud-glyph">☁</span><i></i></div><span class="brand-name">cloudwise<span class="brand-period">.</span></span><span class="brand-divider"></span><span class="brand-tagline">Build with clarity</span></div>
+      <div class="topbar-right"><div class="region-pill"><span class="region-pulse"></span><span>Mumbai</span><span class="region-code">ap-south-1</span><span class="chevron">⌄</span></div><button id="savedProjectsBtn" class="saved-projects-btn" type="button"><span>▤</span> Saved projects <b id="savedProjectCount">0</b></button><button id="howBtn" class="topbar-help">ⓘ <span>How it works</span></button><div class="avatar">CW</div></div>
+    </header>
+    <main class="main-wrap">
+      <section class="intro-row">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR IDEA, CLOUD-READY</div><h1>Big idea. <span>Clear architecture.</span></h1><p class="intro-copy">Tell us what you want to build or ask. We will clarify the requirements before creating an AWS blueprint.</p></div>
+        <div class="intro-actions"><div class="region-caption"><span class="india-flag">IN</span><span>Planning for AWS Mumbai</span></div><div class="secure-caption">♧ No AWS account needed for the demo</div></div>
+      </section>
+      <section class="workspace-grid">
+        <aside class="left-column">
+          <div class="panel idea-panel">
+            <div class="panel-heading"><div class="panel-icon lilac">✣</div><div><div class="panel-title">Start a conversation</div><div class="panel-subtitle">Share a product idea or ask a cloud question.</div></div></div>
+            <label class="field-label" for="ideaInput">WHAT DO YOU WANT TO BUILD OR UNDERSTAND?</label>
+            <textarea id="ideaInput" class="idea-input" maxlength="1200" placeholder="Example: I want to build an app where citizens can submit complaints and track their status… Or ask a cloud question.">A student task tracker where users sign in, create tasks, set due dates, and receive reminders.</textarea>
+            <div id="ideaFeedback" class="idea-feedback hidden" role="alert" aria-live="polite"></div>
+            <div class="input-footer"><span id="charCount">0/1,200</span><button id="copyIdea" class="text-button">▢ Copy idea</button></div>
+            <button id="generateBtn" class="primary-button"><span>✧</span><span>Start guided discovery</span><b>→</b></button>
+            <div class="privacy-note">♙ Successful architectures are saved in this browser. No AWS resources are deployed.</div>
+            <div class="example-separator"><span></span> OR TRY A STARTER IDEA <span></span></div>
+            <div id="exampleList" class="example-list"></div>
+          </div>
+          <div class="panel coach-panel"><div class="coach-top"><div class="coach-icon">♧</div><span class="coach-label">CLOUDWISE COACH</span><span class="coach-live">GUIDED MODE</span></div><div class="coach-headline">Start small. Scale when it makes sense.</div><p>We favour managed services and explain what you can safely postpone. No over-engineering just to make a diagram look impressive.</p><div class="coach-foot"><span>✓ Beginner-friendly</span><span>✓ Cost-aware</span></div></div>
+        </aside>
+        <section class="right-column">
+          <section id="discoveryPanel" class="panel discovery-panel hidden" aria-live="polite">
+            <div class="discovery-header"><div><div class="discovery-eyebrow">CLOUDWISE REQUIREMENT DISCOVERY</div><div class="panel-title">Let’s understand the product first</div><div class="panel-subtitle">One focused question at a time. Each reply uses Bedrock; architecture waits until you confirm the brief.</div></div><button id="discoveryClose" class="discovery-close" type="button" aria-label="Close discovery">×</button></div>
+            <div id="discoveryMessages" class="discovery-messages"></div>
+            <div id="discoveryAlert" class="discovery-alert hidden" role="status"></div>
+            <div id="discoveryReview" class="discovery-review hidden"></div>
+            <div class="discovery-composer"><textarea id="discoveryReply" maxlength="1200" rows="2" placeholder="Type your answer…"></textarea><button id="discoverySend" type="button" class="discovery-send">Send answer <span>→</span></button></div>
+            <div class="discovery-footer"><span id="discoveryStatus">Discovery in progress</span><button id="discoveryConfirm" type="button" class="discovery-confirm" disabled>Confirm requirements & generate ↗</button></div>
+          </section>
+          <div class="panel architecture-panel">
+            <div class="canvas-topline"><div class="canvas-heading"><div class="panel-icon blue">⌘</div><div><div class="panel-title">Your architecture</div><div class="panel-subtitle">A visual map of how the pieces work together.</div></div></div><div class="canvas-actions"><span id="modeTag" class="live-tag"><i></i> DEMO PREVIEW</span><button id="saveProjectBtn" class="save-project-btn" type="button">Save project</button><button id="exportBtn" class="icon-button" title="Export architecture JSON">⇩</button></div></div>
+            <div class="canvas-meta-row"><div class="arch-name"><span class="arch-name-mark">⌘</span><strong id="appName">Task tracker</strong><span class="meta-divider"></span><span id="architectureStyle">Serverless-first</span></div><div class="canvas-hint"><span class="hint-dot"></span> Select a block or connection to learn more</div></div>
+            <div class="flow-wrap"><div id="diagram" class="diagram-stage" aria-label="Interactive architecture diagram"></div><div class="canvas-region"><span class="region-pulse"></span> ap-south-1 · Mumbai</div><div class="diagram-controls"><button id="zoomOut" title="Zoom out">−</button><button id="zoomReset" title="Reset view">⟲</button><button id="zoomIn" title="Zoom in">+</button></div></div>
+            <div class="canvas-bottom"><div class="canvas-legend"><span><i class="legend-dot user-dot"></i>Frontend</span><span><i class="legend-dot compute-dot"></i>Compute</span><span><i class="legend-dot data-dot"></i>Data</span><span><i class="legend-dot ai-dot"></i>AI / integrations</span></div><button id="exportBlueprint" class="text-button">▤ Export blueprint</button></div><div id="architectureActions" class="architecture-actions hidden"><div class="architecture-action-copy"><strong>Working with this architecture</strong><span>Try another AI version or ask CloudWise to improve this design. Each action calls Bedrock and uses model tokens.</span></div><div class="architecture-action-buttons"><button id="regenerateBtn" type="button" class="secondary-action-btn">↻ Regenerate alternative</button><button id="improveBtn" type="button" class="primary-action-btn">✦ Improve existing</button></div></div>
+          </div>
+          <section id="requirementsPanel" class="panel requirements-panel hidden" aria-live="polite"></section>
+          <div class="below-grid">
+            <div class="panel explain-panel"><div class="section-heading"><div><div class="panel-title" id="detailsTitle">Understand your building blocks</div><div class="panel-subtitle" id="detailsSubtitle">The selected service, its role, and the connections around it.</div></div><span id="serviceCount" class="selected-count">4 services</span></div><div id="serviceDetail" class="selected-service-card"></div><div class="service-strip"><span>IN THIS DESIGN</span><div id="servicePills" class="service-pills"></div></div></div>
+            <div class="panel cost-panel"><div class="cost-head"><div><div class="panel-title">Monthly cost outlook</div><div class="panel-subtitle">Explore how usage changes the picture.</div></div><button id="refreshPricing" class="pricing-refresh" type="button">Fetch live AWS prices</button></div><div id="scenarioTabs" class="scenario-tabs" role="tablist"><button data-scenario="low" class="active">Prototype</button><button data-scenario="medium">Small launch</button><button data-scenario="growth">Growing app</button></div><div id="pricingOptionControls" class="pricing-option-controls hidden"><div id="snsTopicTypeControl" class="pricing-option-row hidden"><label for="snsTopicTypeSelect">SNS topic type</label><select id="snsTopicTypeSelect"><option value="">Choose Standard or FIFO</option><option value="standard">Standard topic</option><option value="fifo">FIFO topic</option></select><small>Request pricing differs for Standard and FIFO topics. CloudWise will not infer the topic type.</small></div><div id="snsEndpointControl" class="pricing-option-row hidden"><label for="snsEndpointSelect">SNS delivery endpoint (Standard topics)</label><select id="snsEndpointSelect"><option value="">Choose endpoint to price delivery</option><option value="lambda">AWS Lambda subscriber</option><option value="http">HTTP/HTTPS subscriber</option><option value="sqs">Amazon SQS subscriber</option><option value="apns">Apple push (APNS)</option><option value="gcm">Android push (GCM)</option><option value="smtp">Email/SMTP subscriber</option><option value="sms">SMS (carrier fees excluded)</option></select><small>Assumes one subscription delivery per publish and a 1 KB average payload (one 64 KB billing chunk). Standard endpoint delivery is priced separately; SMS carrier fees and FIFO subscription-message/payload charges are excluded.</small></div><div id="sesPlanControl" class="pricing-option-row hidden"><label for="sesPlanSelect">Amazon SES pricing plan</label><select id="sesPlanSelect"><option value="">Select the account's SES plan</option><option value="Essentials">Essentials</option><option value="Pro">Pro</option><option value="Enterprise">Enterprise</option></select><small>Select the actual account/Region plan. Essentials has no fixed monthly plan fee; Pro adds $105/month and Enterprise adds $500/month per account per Region. Outbound-email usage is priced separately.</small></div></div><div class="cost-amount-row"><div><span class="currency">USD / MONTH · KNOWN-PRICE SUBTOTAL</span><div id="costAmount" class="cost-amount">—<span> / mo</span></div></div><span id="estimateBadge" class="estimate-badge">Not fetched</span></div><div class="cost-meter"><div id="costMeterFill"></div></div><div class="cost-volume">◷ <span id="costVolume">1,000 API calls / month</span></div><div id="costBreakdown" class="cost-breakdown"></div><button id="assumptionToggle" class="assumption-toggle">View estimate assumptions <span id="assumptionChevron">⌄</span></button><div id="assumptionsBox" class="assumptions-box hidden"></div><div class="price-disclaimer">ⓘ <span id="priceDisclaimerText">No pricing has been fetched. Use “Fetch live AWS prices” to query the official AWS Price List for Mumbai.</span></div></div>
+          </div>
+          <div id="designChecks" class="design-checks hidden" aria-live="polite"></div>
+        </section>
+      </section>
+      <section class="learning-row"><div class="learning-title"><div class="learning-icon">➤</div><div><strong>Your next steps</strong><span>A sensible path from idea to first deployment.</span></div></div><div id="learningSteps" class="learning-steps"></div><button id="learningGuide" class="learning-more">Explore guide <span>→</span></button></section>
+      <footer class="footer"><span>cloudwise<span class="brand-period">.</span> <span class="footer-muted">A clearer way to learn cloud architecture.</span></span><span class="footer-links"><a href="https://aws.amazon.com/pricing/" target="_blank" rel="noreferrer">AWS pricing ↗</a><span>Local MVP · v1.3.0</span></span></footer>
+    </main>
+  </div>
+  <div id="savedProjectsModal" class="library-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="libraryTitle">
+    <div class="library-backdrop" data-close-library></div>
+    <section class="library-dialog">
+      <header class="library-dialog-header"><div><div class="library-eyebrow">YOUR WORKSPACE</div><h2 id="libraryTitle">Saved projects & history</h2><p>Reopen an architecture without calling Bedrock again.</p></div><button id="closeLibraryBtn" class="library-close-btn" type="button" aria-label="Close saved projects">×</button></header>
+      <div class="library-layout"><section class="library-project-pane"><div class="library-section-title">SAVED PROJECTS <span id="libraryProjectCount">0</span></div><div id="libraryProjectList" class="library-project-list"></div><div id="libraryEmpty" class="library-empty hidden"><strong>No saved projects yet</strong><span>Generate an architecture or save the current preview to start your project history.</span></div></section><section class="library-version-pane"><div id="librarySelectionHeader" class="library-selection-header"><strong>Select a project</strong><span>Its saved architecture versions will appear here.</span></div><div id="libraryVersionList" class="library-version-list"></div><div class="library-storage-note">Saved projects are stored in this browser on this device. They are not uploaded to AWS or synced across browsers yet.</div></section></div>
+    </section>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script>window.CLOUDWISE_API_URL = '';</script>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
