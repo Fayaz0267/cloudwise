@@ -9,7 +9,7 @@ import { acceptCurrentInterpretation, assessDiscoveryReadiness, buildArchitectur
 import { DISCOVERY_TOOL_CONFIG, extractDiscoveryToolInput } from './discovery-model-output.mjs';
 import { buildLocalDiscoveryFallback, classifyLocalDiscoveryIntent, sanitizeDiscoveryHistory, sendWithBoundedRetry, toConverseMessages } from './discovery-reliability.mjs';
 
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.3.2';
 const REGION = process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || 'ap-south-1';
 const MODEL_ID = process.env.BEDROCK_MODEL_ID || 'apac.amazon.nova-lite-v1:0';
 const MAX_IDEA_LENGTH = 1200;

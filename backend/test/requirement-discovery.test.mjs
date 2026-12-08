@@ -242,7 +242,11 @@ test('a later problem clarification preserves known users/features and asks only
   assert.ok(spec.capabilities.length >= 4);
   assert.equal(readiness.ready, false);
   assert.deepEqual(readiness.missingFields, ['dataDecision']);
-  const nextQuestion = chooseNextDiscoveryQuestion(readiness, 'Who will use this product?');
+  const nextQuestion = chooseNextDiscoveryQuestion(
+  readiness,
+  'Who will use this product?',
+  messages.map(content => ({ role: 'user', content }))
+);
   assert.match(nextQuestion, /who will provide and update the student records/i);
   assert.doesNotMatch(nextQuestion, /who will use|main things users must be able/i);
   const acknowledgement = buildDiscoveryAcknowledgement(spec, readiness);
@@ -256,4 +260,103 @@ test('a later problem clarification preserves known users/features and asks only
   assert.equal(completed.fieldStatus.dataDecision, 'confirmed');
   assert.equal(completedReadiness.ready, true);
   assert.deepEqual(completedReadiness.missingFields, []);
+});
+
+
+// ---- Cross-domain discovery regressions ------------------------------------
+
+test('inferred capability updates cannot erase previously captured capabilities', () => {
+  const messages = [
+    'I want a task management app.',
+    'Users should be able to create new tasks, view their personal task list, edit existing tasks, delete tasks and mark tasks as complete.'
+  ];
+
+  const previous = normalizeRequirementSpec({
+    capabilities: [
+      'Create new tasks',
+      'View personal task list',
+      'Edit existing tasks',
+      'Delete tasks',
+      'Mark tasks as complete'
+    ],
+    fieldStatus: { capabilities: 'inferred' }
+  }, messages);
+
+  const merged = mergeRequirementSpecs(previous, {
+    capabilities: ['Edit existing tasks', 'Delete tasks'],
+    fieldStatus: { capabilities: 'inferred' }
+  }, messages);
+
+  assert.deepEqual(merged.capabilities, [
+    'Create new tasks',
+    'View personal task list',
+    'Edit existing tasks',
+    'Delete tasks',
+    'Mark tasks as complete'
+  ]);
+});
+
+test('extracts all five capabilities from a numbered action list', async () => {
+  const { extractExplicitRequirementsFromMessages } =
+    await import('../src/requirement-discovery.mjs');
+
+  const message = `Users should be able to:
+1. Create new tasks.
+2. View their personal task list.
+3. Edit existing tasks.
+4. Delete tasks.
+5. Mark tasks as complete.`;
+
+  const spec = normalizeRequirementSpec(
+    extractExplicitRequirementsFromMessages([message]),
+    [message]
+  );
+
+  assert.deepEqual(spec.capabilities, [
+    'Create new tasks',
+    'View their personal task list',
+    'Edit existing tasks',
+    'Delete tasks',
+    'Mark tasks as complete'
+  ]);
+
+  assert.equal(spec.fieldStatus.capabilities, 'confirmed');
+});
+
+test('extracts a general user workflow and per-user privacy requirements', async () => {
+  const { extractExplicitRequirementsFromMessages } =
+    await import('../src/requirement-discovery.mjs');
+
+  const workflow = `1. The user opens their personal task dashboard.
+2. They create a task by entering its title and optional description.
+3. The new task appears in their personal task list.
+4. They can edit the task whenever details change.
+5. They can mark a task as complete when finished.
+6. They can delete tasks they no longer need.`;
+
+  const privacy = 'Each user must only access their own tasks.';
+
+  const spec = normalizeRequirementSpec(
+    extractExplicitRequirementsFromMessages([workflow, privacy]),
+    [workflow, privacy]
+  );
+
+  assert.equal(spec.fieldStatus.workflows, 'confirmed');
+  assert.ok(spec.workflows.length > 0);
+  assert.equal(spec.fieldStatus.securityDecision, 'confirmed');
+  assert.match(spec.securityDecision, /own tasks|private/i);
+  assert.doesNotMatch(spec.securityDecision, /Cognito|Firebase|OAuth/i);
+});
+
+test('data discovery questions are domain-neutral', () => {
+  const question = chooseNextDiscoveryQuestion({
+    ready: false,
+    missingFields: ['dataDecision']
+  });
+
+  assert.doesNotMatch(
+    question,
+    /students?|teachers?|school system|administrators/i
+  );
+  assert.match(question, /information|data|records|store/i);
 });
