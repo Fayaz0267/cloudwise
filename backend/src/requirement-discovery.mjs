@@ -1,11 +1,14 @@
-
 const MAX_TEXT = 700;
 const MAX_ITEMS = 12;
 const STATUS_VALUES = new Set(['confirmed', 'inferred', 'assumed', 'unknown']);
 
 export const DISCOVERY_REQUIRED_FIELDS = Object.freeze([
-  'problem', 'targetUsers', 'capabilities', 'workflows',
-  'dataDecision', 'securityDecision'
+  'problem',
+  'targetUsers',
+  'capabilities',
+  'workflows',
+  'dataDecision',
+  'securityDecision'
 ]);
 
 const TEXT_FIELDS = [
@@ -31,6 +34,8 @@ function cleanList(value) {
   return [...new Set(value.map(item => cleanText(item, 240)).filter(Boolean))].slice(0, MAX_ITEMS);
 }
 
+// Compare source quotes without letting punctuation, apostrophes or line breaks
+// cause an otherwise verbatim quote to fail validation.
 function comparable(value) {
   return cleanText(value, 1600)
     .normalize('NFKC')
@@ -40,6 +45,8 @@ function comparable(value) {
     .trim();
 }
 
+// v1.3.1: a quote must match whole words (so "ai" cannot be "found" inside "email") and be at
+// least 3 characters long (so a one-letter "quote" cannot confirm a requirement).
 function hasSourceEvidence(quote, messages) {
   const normalizedQuote = comparable(quote);
   if (normalizedQuote.length < 3) return false;
@@ -47,6 +54,9 @@ function hasSourceEvidence(quote, messages) {
   return messages.some(message => ` ${comparable(message)} `.includes(padded));
 }
 
+// Negation must directly govern the action ("do not start building", "wait, don't use defaults").
+// An unrelated negative earlier in the sentence ("I do not know the budget, just start building")
+// is not a refusal. "don't wait" is an instruction to proceed, so it is neutralised first.
 const NEGATED_PROCEED = /\b(?:do not|don t|dont|never|stop|wait|hold off|not yet|no need to)\b(?:\s+\w+){0,2}?\s+(?:start|starting|build|building|proceed|proceeding|go ahead|use|using|defaults?)\b/;
 const POSITIVE_PROCEED = /\b(nothing more|nothing else|no more (?:questions|details|requirements)|that s all|thats all|just start(?: building)?|start building|build it|go ahead|proceed|use (?:the )?defaults?|you decide|your choice|whatever you recommend|no additional requirements)\b/;
 
@@ -78,7 +88,8 @@ export function normalizeRequirementSpec(raw = {}, userMessages = []) {
     const proposed = STATUS_VALUES.has(raw?.fieldStatus?.[field]) ? raw.fieldStatus[field] : 'unknown';
     const evidence = cleanText(raw?.evidence?.[field], 260);
     const hasEvidence = hasSourceEvidence(evidence, users);
-
+    // A model may mark a field confirmed only when it supplies a verifiable
+    // quote from a user's message. Punctuation/formatting differences are OK.
     spec.fieldStatus[field] = proposed === 'confirmed' && hasEvidence
       ? 'confirmed'
       : proposed === 'confirmed' ? 'inferred' : proposed;
@@ -98,6 +109,11 @@ export function normalizeRequirementSpec(raw = {}, userMessages = []) {
   return spec;
 }
 
+/**
+ * Merge the model's latest proposal with the previous structured notes.
+ * A model omission or downgrade must not erase a previously confirmed field.
+ * A new, source-grounded confirmation may replace an older value (a correction).
+ */
 export function mergeRequirementSpecs(previousRaw = {}, candidateRaw = {}, userMessages = []) {
   const previous = normalizeRequirementSpec(previousRaw, userMessages);
   const candidate = normalizeRequirementSpec(candidateRaw, userMessages);
@@ -134,6 +150,9 @@ export function mergeRequirementSpecs(previousRaw = {}, candidateRaw = {}, userM
       merged.fieldStatus[field] = 'assumed';
       merged.evidence[field] = '';
     } else if (candidateHasValue) {
+      // Partial array updates are additive by default, regardless of
+      // whether the model classified the new information as inferred
+      // or confirmed. Only an explicit replacement may discard old items.
       if (
         Array.isArray(previousValue) &&
         Array.isArray(candidateValue) &&
@@ -145,6 +164,7 @@ export function mergeRequirementSpecs(previousRaw = {}, candidateRaw = {}, userM
         merged[field] = candidateValue;
       }
 
+      // A weaker model response must not downgrade an earlier status.
       const statusRank = {
         unknown: 0,
         inferred: 1,
@@ -174,6 +194,12 @@ export function mergeRequirementSpecs(previousRaw = {}, candidateRaw = {}, userM
   return merged;
 }
 
+/**
+ * A clear proceed/defaults reply accepts the coach's current interpretation,
+ * but does not pretend the user specified every implementation detail. Any
+ * unresolved field with a proposed value becomes an accepted assumption. Data
+ * and security get conservative defaults only when the coach has no proposal.
+ */
 export function acceptCurrentInterpretation(specRaw = {}, message, userMessages = []) {
   const spec = normalizeRequirementSpec(specRaw, userMessages);
   if (!hasExplicitProceedIntent(message)) return spec;
@@ -256,26 +282,6 @@ function sentenceContaining(message, pattern) {
   return cleanText(sentence || '', 260);
 }
 
-function evidenceExcerpt(message, max = 260) {
-  const units = String(message || '')
-    .split(/\r?\n/)
-    .flatMap(line => line.match(/[^.!?]+(?:[.!?]|$)/g) || [line])
-    .map(part => part.trim())
-    .filter(Boolean);
-
-  const selected = [];
-
-  for (const unit of units) {
-    const candidate = [...selected, unit].join(' ');
-
-    if (candidate.length > max) break;
-
-    selected.push(unit);
-  }
-
-  return selected.join(' ');
-}
-
 const DISCOVERY_ACTION_VERBS =
   'create|add|view|see|list|browse|access|track|monitor|edit|update|modify|delete|remove|mark|complete|finish|search|filter|sort|assign|submit|book|schedule|approve|upload|download|share|comment|message|export|import|request|review|publish|follow';
 
@@ -286,11 +292,14 @@ function extractExplicitActionPhrases(message = '') {
     let line = rawLine.trim().replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '');
     if (!line) continue;
 
+    // Remove common user and instruction prefixes.
     line = line.replace(
       /^(?:(?:the\s+)?(?:users?|people|members?|customers?|they|individuals?)\s+)?(?:(?:should|must|can|need\s+to|needs\s+to|will|would|may)\s+)*(?:be\s+able\s+to\s+)?/i,
       ''
     ).trim();
 
+    // Also support actions embedded in a sentence:
+    // "I want an app where users can create and edit tasks."
     if (!new RegExp(`^(?:${DISCOVERY_ACTION_VERBS})\\b`, 'i').test(line)) {
       const contextualAction = rawLine.match(
         /\b(?:users?|people|members?|customers?|they|the user)\s+(?:can|should|must|need to|will be able to)\s+(.+)$/i
@@ -305,18 +314,20 @@ function extractExplicitActionPhrases(message = '') {
       'gi'
     );
 
-    const allActionMatches = [...line.matchAll(actionPattern)];
+    const actionMatches = [...line.matchAll(actionPattern)].filter(match => {
+      const verb = match[0].toLowerCase();
 
-    const actionMatches = allActionMatches.filter((match, index) => {
-      if (index === 0) return true;
+      // "Mark tasks as complete" is one capability, not two.
+      if (
+        verb === 'complete' &&
+        /\bmark\b[^.!?]{0,70}\bas\s*$/i.test(line.slice(0, match.index))
+      ) {
+        return false;
+      }
 
-      const previous = allActionMatches[index - 1];
-      const separator = line.slice(
-        previous.index + previous[0].length,
-        match.index
-      );
-
-      return /(?:[,;]\s*(?:(?:and|or|then)\s*)?|\b(?:and|or|then)\s*)$/i.test(separator);
+      // Do not extract explicitly prohibited actions.
+      const prefix = line.slice(Math.max(0, match.index - 40), match.index);
+      return !/\b(?:do not|don't|don t|dont|never|without|not)\s*$/i.test(prefix);
     });
 
     if (!actionMatches.length || actionMatches[0].index !== 0) continue;
@@ -350,11 +361,177 @@ function extractNumberedWorkflow(message = '') {
 
   const combined = steps.join(' ');
 
+  // Require sequencing evidence so a numbered feature list is not
+  // automatically mistaken for a workflow.
   if (!/\b(?:opens?|appears?|then|after|once|when|finished|finally|no longer|next)\b/i.test(combined)) {
     return '';
   }
 
   return cleanText(steps.join(' → '), MAX_TEXT);
+}
+
+function applyDomainNeutralRequirementExtraction(spec, messages = []) {
+  const storageVerbPattern =
+    /\b(?:store|save|persist|record|capture|retain|collect|maintain)\b/i;
+
+  const dataScopePattern =
+    /\b(?:each|every|per|data|information|records?|fields?|attributes?|title|name|description|status|owner|identifier|email|phone|address|amount|date|time|file|document)\b/i;
+
+  const manualEntryPattern =
+    /\b(?:users?|people|members?|customers?|employees?|patients?|students?|admins?|staff)\b[^.!?]{0,120}\b(?:enter|create|add|submit|upload|manage|maintain|update)\b[^.!?]{0,100}\b(?:directly|in (?:the|this) app|within (?:the|this) app)\b/i;
+
+  const noExternalSourcePattern =
+    /\bno\b[^.!?]{0,140}\b(?:external\s+)?(?:data\s+sources?|integrations?|third[- ]party\s+(?:services?|systems?)|external\s+systems?)\b|\b(?:without|does not need|doesn't need|do not need|don't need|not required)\b[^.!?]{0,100}\b(?:external\s+)?(?:data\s+sources?|integrations?|third[- ]party\s+(?:services?|systems?))\b/i;
+
+  const noStoredDataPattern =
+    /\b(?:no|zero)\s+(?:user\s+)?(?:data|information|records?)\b[^.!?]{0,100}\b(?:store|save|persist|retain|collect)\b|\b(?:do not|don't|does not|doesn't)\s+(?:need to\s+)?(?:store|save|persist|retain|collect)\b/i;
+
+  const workflowLabelPattern =
+    /\b(?:workflow|user journey|process flow)\b\s*(?:(?:is|looks like|goes as follows)\s*)?(?::|—|-)|\b(?:workflow|user journey|process flow)\b\s+(?:is|looks like|goes as follows)\s+\S/i;
+
+  const dataDecisionSentences = [];
+  let dataEvidence = '';
+  const extractedEntities = [];
+
+  for (const message of messages) {
+    if (typeof message !== 'string' || !message.trim()) continue;
+
+    // Explicit audience: do not confuse a model suggestion with user evidence.
+    const individualUser = firstMatch(
+      message,
+      /\b(?:individual|personal|solo)\s+users?\b/i
+    );
+
+    if (individualUser) {
+      spec.targetUsers = cleanList([
+        ...spec.targetUsers,
+        'Individual users'
+      ]);
+      spec.roles = cleanList([
+        ...spec.roles,
+        'Individual users'
+      ]);
+      spec.fieldStatus.targetUsers = 'confirmed';
+      spec.evidence.targetUsers = individualUser[0];
+    }
+
+    // Capture a naturally written, explicitly labelled workflow.
+    const workflowSentence = sentenceContaining(
+      message,
+      workflowLabelPattern
+    );
+
+    if (workflowSentence) {
+      spec.workflows = cleanList([
+        ...spec.workflows,
+        workflowSentence
+      ]);
+      spec.fieldStatus.workflows = 'confirmed';
+      spec.evidence.workflows = workflowSentence;
+    }
+
+    const sentences = message
+      .split(/(?<=[.!?])\s+|\r?\n+/)
+      .map(sentence => sentence.trim())
+      .filter(Boolean);
+
+    for (const sentence of sentences) {
+      const explicitlyStoresData =
+        storageVerbPattern.test(sentence) &&
+        dataScopePattern.test(sentence);
+
+      const explicitlyEntersData =
+        manualEntryPattern.test(sentence);
+
+      const explicitlyHasNoExternalSource =
+        noExternalSourcePattern.test(sentence);
+
+      const explicitlyStoresNoData =
+        noStoredDataPattern.test(sentence);
+
+      if (
+        explicitlyStoresData ||
+        explicitlyEntersData ||
+        explicitlyHasNoExternalSource ||
+        explicitlyStoresNoData
+      ) {
+        dataDecisionSentences.push(sentence);
+      }
+
+      // Keep the evidence tied to an actual data definition or explicit
+      // statement that no data is stored. Manual entry alone does not
+      // establish which information the app must store.
+      if (
+        !dataEvidence &&
+        (explicitlyStoresData || explicitlyStoresNoData)
+      ) {
+        dataEvidence = sentence;
+      }
+
+      // Generic entity-field extraction, for example:
+      // "each task's title, optional description and completion status".
+      const entityMatch = sentence.match(
+        /\b(?:each|every|per)\s+([a-z][a-z0-9_-]{0,35})['’]s\s+(.+?)(?:[.!?]|$)/i
+      );
+
+      if (entityMatch) {
+        const entityName =
+          entityMatch[1].charAt(0).toUpperCase() +
+          entityMatch[1].slice(1);
+
+        const fields = cleanText(entityMatch[2], 220);
+
+        if (fields) {
+          extractedEntities.push(`${entityName}: ${fields}`);
+
+          if (!dataEvidence) dataEvidence = sentence;
+        }
+      }
+
+      // Preserve explicit exclusions without inventing integrations.
+      if (explicitlyHasNoExternalSource) {
+        spec.outOfScope = cleanList([
+          ...spec.outOfScope,
+          sentence
+        ]);
+        spec.fieldStatus.outOfScope = 'confirmed';
+        spec.evidence.outOfScope = sentence;
+      }
+
+      const excludedRoles = sentenceContaining(
+        sentence,
+        /\b(?:no|without)\b[^.!?]{0,100}\b(?:admin(?:istrator)?s?|team|staff|moderator|manager|supervisor)\b[^.!?]{0,50}\broles?\b/i
+      );
+
+      if (excludedRoles) {
+        spec.outOfScope = cleanList([
+          ...spec.outOfScope,
+          excludedRoles
+        ]);
+        spec.fieldStatus.outOfScope = 'confirmed';
+        spec.evidence.outOfScope = excludedRoles;
+      }
+    }
+  }
+
+  spec.dataEntities = cleanList([
+    ...spec.dataEntities,
+    ...extractedEntities
+  ]);
+
+  const decision = cleanText(
+    [...new Set(dataDecisionSentences)].join(' '),
+    MAX_TEXT
+  );
+
+  if (decision) {
+    spec.dataDecision = decision;
+  }
+
+  if (dataEvidence) {
+    spec.fieldStatus.dataDecision = 'confirmed';
+    spec.evidence.dataDecision = cleanText(dataEvidence, 260);
+  }
 }
 
 export function extractExplicitRequirementsFromMessages(userMessages = []) {
@@ -524,6 +701,7 @@ export function extractExplicitRequirementsFromMessages(userMessages = []) {
     }
   }
 
+  // General-purpose capability extraction across all product domains.
   const explicitActions = [];
   let actionEvidence = '';
 
@@ -548,15 +726,18 @@ export function extractExplicitRequirementsFromMessages(userMessages = []) {
       actionEvidence || spec.evidence.capabilities;
   }
 
+  // Recognize sequential workflows expressed as numbered or bullet lists.
   for (const message of messages) {
     const workflow = extractNumberedWorkflow(message);
     if (!workflow) continue;
 
     spec.workflows = cleanList([...spec.workflows, workflow]);
     spec.fieldStatus.workflows = 'confirmed';
-    spec.evidence.workflows = evidenceExcerpt(message, 260);
+    spec.evidence.workflows = cleanText(message, 260);
   }
 
+  // Capture explicit per-user privacy boundaries independently
+  // of the authentication mechanism.
   const privacyPattern =
     /\b(?:each|every|individual)\s+(?:user|member|customer|employee)\b[^.!?\n]{0,140}\b(?:only\s+(?:access|see|view|manage)|their own|private|isolated|cannot access)\b[^.!?\n]*/i;
 
@@ -575,9 +756,12 @@ export function extractExplicitRequirementsFromMessages(userMessages = []) {
     spec.evidence.securityDecision = privacy;
   }
 
+  applyDomainNeutralRequirementExtraction(spec, messages);
+
   return spec;
 }
 
+/** Build an acknowledgement only; the server chooses the sole next question. */
 export function buildDiscoveryAcknowledgement(spec = {}, readiness = {}) {
   const captured = [];
   if (spec.problem) captured.push(`goal: ${cleanText(spec.problem, 180)}`);
@@ -612,27 +796,23 @@ const DISCOVERY_QUESTION_VARIANTS = Object.freeze({
     'Which actions are essential for the first version?'
   ],
   workflows: [
-    'Who creates or updates these records, and what does a typical user do with them?',
     'What is the typical sequence from opening the app to completing its main task?',
-    'Who does what in the normal day-to-day process?'
+    'What happens during a normal user session?',
+    'Who does what in the main day-to-day process?'
   ],
+
   dataDecision: [
     'What information should the app store for each user or item, and who will create or update it?',
     'Which details need to be saved for the app to work?',
     'Will information be entered by users, imported, or supplied by another system?'
   ],
+
   securityDecision: [
     'Should each user see only their own information, or is shared access required?',
     'Which information must remain private, and who can view or change it?',
     'Do different users need different access permissions?'
   ]
 });
-
-const EDUCATION_DATA_QUESTION_VARIANTS = [
-  'Who will provide and update the student records—will teachers or administrators enter them in this app, or should it connect to an existing school system?',
-  'Where should student information come from, and who is responsible for keeping it current?',
-  'Should the first version let staff add records directly, import them, or connect to another system?'
-];
 
 function discoveryQuestionField(value = '') {
   const text = cleanText(value, 420).toLowerCase();
@@ -658,21 +838,7 @@ export function chooseNextDiscoveryQuestion(readiness = {}, proposedQuestion = '
   const proposedField = discoveryQuestionField(proposed);
 
   if (!priorForField.length && proposed && proposedField === firstMissing) return proposed;
-
-  const userTranscript = (Array.isArray(history) ? history : [])
-    .filter(item => item?.role === 'user' && typeof item.content === 'string')
-    .map(item => item.content)
-    .join(' ');
-
-  const isEducationProject =
-    /\b(?:students?|teachers?|schools?|faculty|academic|attendance|school system)\b/i
-      .test(userTranscript);
-
-  const variants =
-    firstMissing === 'dataDecision' && isEducationProject
-      ? EDUCATION_DATA_QUESTION_VARIANTS
-      : (DISCOVERY_QUESTION_VARIANTS[firstMissing] || []);
-
+  const variants = DISCOVERY_QUESTION_VARIANTS[firstMissing] || [];
   const variantIndex = Math.min(priorForField.length, Math.max(0, variants.length - 1));
   const selected = variants[variantIndex] || 'What is the most important remaining detail about how this product should work?';
   if (priorForField.includes(selected)) {
@@ -733,33 +899,3 @@ export function buildArchitectureRequirementBrief(spec = {}) {
     assumptionsToReview: cleanList(spec.assumptions)
   }, null, 2);
 }
-  const {
-    extractExplicitRequirementsFromMessages
-  } = await import('../src/requirement-discovery.mjs');
-
-  const messages = [
-    "The app should store each task's title, optional description, completion status (pending or completed), and ownership information so each user can access only their own tasks.",
-    'Users will enter and manage their tasks directly in the app. No external data source or integration is needed for the first version.'
-  ];
-
-  const extracted = extractExplicitRequirementsFromMessages(messages);
-  const spec = normalizeRequirementSpec(extracted, messages);
-
-  assert.equal(spec.fieldStatus.dataDecision, 'confirmed');
-  assert.match(spec.dataDecision, /task|title|description|completion|ownership/i);
-  assert.match(spec.evidence.dataDecision, /task/i);
-
-  assert.equal(spec.integrations.length, 0);
-
-  assert.equal(
-    assessDiscoveryReadiness({
-      ...completeRaw,
-      ...spec,
-      fieldStatus: {
-        ...completeRaw.fieldStatus,
-        ...spec.fieldStatus,
-        dataDecision: spec.fieldStatus.dataDecision
-      }
-    }).missingFields.includes('dataDecision'),
-    false
-  );
