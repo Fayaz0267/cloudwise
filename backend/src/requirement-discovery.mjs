@@ -733,7 +733,6 @@ export function buildArchitectureRequirementBrief(spec = {}) {
     assumptionsToReview: cleanList(spec.assumptions)
   }, null, 2);
 }
-test('extracts explicit task data scope and does not ask for it again', async () => {
   const {
     extractExplicitRequirementsFromMessages
   } = await import('../src/requirement-discovery.mjs');
@@ -764,4 +763,3 @@ test('extracts explicit task data scope and does not ask for it again', async ()
     }).missingFields.includes('dataDecision'),
     false
   );
-});
