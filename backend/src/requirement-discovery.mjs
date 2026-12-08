@@ -733,3 +733,35 @@ export function buildArchitectureRequirementBrief(spec = {}) {
     assumptionsToReview: cleanList(spec.assumptions)
   }, null, 2);
 }
+test('extracts explicit task data scope and does not ask for it again', async () => {
+  const {
+    extractExplicitRequirementsFromMessages
+  } = await import('../src/requirement-discovery.mjs');
+
+  const messages = [
+    "The app should store each task's title, optional description, completion status (pending or completed), and ownership information so each user can access only their own tasks.",
+    'Users will enter and manage their tasks directly in the app. No external data source or integration is needed for the first version.'
+  ];
+
+  const extracted = extractExplicitRequirementsFromMessages(messages);
+  const spec = normalizeRequirementSpec(extracted, messages);
+
+  assert.equal(spec.fieldStatus.dataDecision, 'confirmed');
+  assert.match(spec.dataDecision, /task|title|description|completion|ownership/i);
+  assert.match(spec.evidence.dataDecision, /task/i);
+
+  assert.equal(spec.integrations.length, 0);
+
+  assert.equal(
+    assessDiscoveryReadiness({
+      ...completeRaw,
+      ...spec,
+      fieldStatus: {
+        ...completeRaw.fieldStatus,
+        ...spec.fieldStatus,
+        dataDecision: spec.fieldStatus.dataDecision
+      }
+    }).missingFields.includes('dataDecision'),
+    false
+  );
+});
